@@ -1,5 +1,5 @@
 {
- "count": 2665,
+ "count": 2671,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -56772,6 +56772,40 @@
    "retreat": 1,
    "detail": true
   },
+  "50692": {
+   "name": "ガラル ニャース",
+   "set": "M6a",
+   "number": "080/103",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M6a/050692_P_GARARU.jpg",
+   "id": "50692",
+   "stage": "たね",
+   "hp": 70,
+   "type": "鋼",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ネコにこばん",
+     "cost": [
+      "無"
+     ],
+     "damage": "10",
+     "effect": "自分の山札を1枚引く。"
+    },
+    {
+     "name": "おたからラッシュ",
+     "cost": [
+      "鋼"
+     ],
+     "damage": "10×",
+     "effect": "自分の手札の枚数×10ダメージ。"
+    }
+   ],
+   "weakness": "炎×2",
+   "resistance": "草－30",
+   "retreat": 1,
+   "detail": true
+  },
   "50693": {
    "name": "ジラーチex",
    "set": "M6a",
@@ -56805,6 +56839,33 @@
    ],
    "weakness": "炎×2",
    "resistance": "草－30",
+   "retreat": 1,
+   "detail": true
+  },
+  "50704": {
+   "name": "ニャース",
+   "set": "M6a",
+   "number": "092/103",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M6a/050704_P_NIXYASU.jpg",
+   "id": "50704",
+   "stage": "たね",
+   "hp": 60,
+   "type": "無",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ネコにこばん",
+     "cost": [
+      "無",
+      "無"
+     ],
+     "damage": "30",
+     "effect": "自分の山札を1枚引く。"
+    }
+   ],
+   "weakness": "闘×2",
+   "resistance": "",
    "retreat": 1,
    "detail": true
   },
@@ -57606,6 +57667,41 @@
    "retreat": 2,
    "detail": true
   },
+  "50902": {
+   "name": "タイレーツ",
+   "set": "M7",
+   "number": "047/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050902_P_TAIRETSU.jpg",
+   "id": "50902",
+   "stage": "たね",
+   "hp": 90,
+   "type": "闘",
+   "abilities": [
+    {
+     "name": "だんけつのじん",
+     "cost": [],
+     "damage": "",
+     "effect": "このポケモンがバトル場にいるなら、自分の番に1回使える。名前に「タイレーツ」とつく自分のベンチポケモン全員に、山札から「基本闘エネルギー」を1枚ずつつける。そして山札を切る。"
+    }
+   ],
+   "attacks": [
+    {
+     "name": "ストロングアタック",
+     "cost": [
+      "闘",
+      "闘",
+      "闘"
+     ],
+     "damage": "120",
+     "effect": "このポケモンについているエネルギーを1個選び、トラッシュする。"
+    }
+   ],
+   "weakness": "超×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
   "50912": {
    "name": "メガルカリオZex",
    "set": "M7",
@@ -57640,6 +57736,77 @@
    "retreat": 2,
    "detail": true
   },
+  "50924": {
+   "name": "ニャース",
+   "set": "M7",
+   "number": "069/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050924_P_NIXYASU.jpg",
+   "id": "50924",
+   "stage": "たね",
+   "hp": 80,
+   "type": "無",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ネコにこばん",
+     "cost": [
+      "無"
+     ],
+     "damage": "10",
+     "effect": "自分の山札を1枚引く。"
+    },
+    {
+     "name": "ひっかく",
+     "cost": [
+      "無",
+      "無",
+      "無"
+     ],
+     "damage": "40",
+     "effect": ""
+    }
+   ],
+   "weakness": "闘×2",
+   "resistance": "",
+   "retreat": 2,
+   "detail": true
+  },
+  "50925": {
+   "name": "ペルシアン",
+   "set": "M7",
+   "number": "070/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050925_P_PERUSHIAN.jpg",
+   "id": "50925",
+   "stage": "1 進化",
+   "hp": 100,
+   "type": "無",
+   "abilities": [
+    {
+     "name": "おおばんこばん",
+     "cost": [],
+     "damage": "",
+     "effect": "自分の場に、ワザ「ネコにこばん」を持つポケモンが2匹以上いるなら、自分の番に1回使える。自分の山札を2枚引く。"
+    }
+   ],
+   "attacks": [
+    {
+     "name": "よくばりスラッシュ",
+     "cost": [
+      "無",
+      "無",
+      "無"
+     ],
+     "damage": "20×",
+     "effect": "自分の手札の枚数×20ダメージ。"
+    }
+   ],
+   "weakness": "闘×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
   "50929": {
    "name": "きずなのタスキ",
    "section": "ポケモンのどうぐ",
@@ -57660,6 +57827,17 @@
    "abilities": [],
    "attacks": [],
    "text": "この番、自分の「メガシンカex」が使うワザの、相手のバトルポケモンへのダメージは、相手がすでにとったサイド1枚につき「+20」される。",
+   "detail": true
+  },
+  "50933": {
+   "name": "ファイトアリーナ",
+   "section": "スタジアム",
+   "image": "/assets/images/card_images/large/M7/050933_T_FUAITOARINA.jpg",
+   "id": "50933",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "おたがいのプレイヤーは、自分の番ごとに1回、自分のポケモン（「ルールを持つポケモン」をのぞく）全員のHPを、それぞれ「20」回復してよい。",
    "detail": true
   },
   "6": {
