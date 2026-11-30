@@ -1,5 +1,5 @@
 {
- "count": 2671,
+ "count": 2679,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -10834,6 +10834,41 @@
    "number": "040/064",
    "section": "ポケモン",
    "image": "/assets/images/card_images/large/SV6a/045915_P_GENOSEKUTO.jpg",
+   "detail": true
+  },
+  "45918": {
+   "name": "ブロロン",
+   "set": "SV6a",
+   "number": "043/064",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/SV6a/045918_P_BURORON.jpg",
+   "id": "45918",
+   "stage": "たね",
+   "hp": 70,
+   "type": "鋼",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "こうちょく",
+     "cost": [
+      "鋼"
+     ],
+     "damage": "",
+     "effect": "次の相手の番、このポケモンが受けるワザのダメージは「-30」される。"
+    },
+    {
+     "name": "とびだしヘッド",
+     "cost": [
+      "鋼",
+      "鋼"
+     ],
+     "damage": "20",
+     "effect": ""
+    }
+   ],
+   "weakness": "炎×2",
+   "resistance": "草－30",
+   "retreat": 1,
    "detail": true
   },
   "45922": {
@@ -56436,6 +56471,43 @@
    "retreat": 1,
    "detail": true
   },
+  "50620": {
+   "name": "レシラム",
+   "set": "M6a",
+   "number": "008/103",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M6a/050620_P_RESHIRAMU.jpg",
+   "id": "50620",
+   "stage": "たね",
+   "hp": 130,
+   "type": "炎",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "きりさく",
+     "cost": [
+      "炎",
+      "無"
+     ],
+     "damage": "50",
+     "effect": ""
+    },
+    {
+     "name": "レーザーフレイム",
+     "cost": [
+      "炎",
+      "無",
+      "無"
+     ],
+     "damage": "80＋",
+     "effect": "このポケモンに雷エネルギーがついているなら、80ダメージ追加。"
+    }
+   ],
+   "weakness": "水×2",
+   "resistance": "",
+   "retreat": 2,
+   "detail": true
+  },
   "50624": {
    "name": "フリーザー",
    "set": "M6a",
@@ -57244,6 +57316,59 @@
    "text": "自分のトラッシュから基本エネルギーを5枚まで選び、相手に見せて、山札にもどして切る。",
    "detail": true
   },
+  "50787": {
+   "name": "ゼニガメ",
+   "set": "M-P",
+   "number": "103/M-P",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M-P/050787_P_ZENIGAME.jpg",
+   "id": "50787",
+   "stage": "たね",
+   "hp": 80,
+   "type": "水",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "あわ",
+     "cost": [
+      "水"
+     ],
+     "damage": "10",
+     "effect": "コインを1回投げオモテなら、相手のバトルポケモンをマヒにする。"
+    }
+   ],
+   "weakness": "雷×2",
+   "resistance": "",
+   "retreat": 2,
+   "detail": true
+  },
+  "50788": {
+   "name": "チコリータ",
+   "set": "M-P",
+   "number": "104/M-P",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M-P/050788_P_CHIKORITA.jpg",
+   "id": "50788",
+   "stage": "たね",
+   "hp": 70,
+   "type": "草",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "はっぱカッター",
+     "cost": [
+      "草",
+      "無"
+     ],
+     "damage": "30",
+     "effect": ""
+    }
+   ],
+   "weakness": "炎×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
   "50806": {
    "name": "サルノリ",
    "set": "M-P",
@@ -57612,6 +57737,41 @@
    "retreat": 1,
    "detail": true
   },
+  "50871": {
+   "name": "カメックス",
+   "set": "M7",
+   "number": "016/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050871_P_KAMEKKUSU.jpg",
+   "id": "50871",
+   "stage": "2 進化",
+   "hp": 170,
+   "type": "水",
+   "abilities": [
+    {
+     "name": "ぞうすいポンプ",
+     "cost": [],
+     "damage": "",
+     "effect": "このポケモンがいるかぎり、自分の水ポケモンが使うワザの、相手のベンチポケモンへのダメージは「+30」される。この特性の効果は重ならない。"
+    }
+   ],
+   "attacks": [
+    {
+     "name": "ヘビースプラッシュ",
+     "cost": [
+      "水",
+      "水",
+      "水"
+     ],
+     "damage": "140",
+     "effect": ""
+    }
+   ],
+   "weakness": "雷×2",
+   "resistance": "",
+   "retreat": 3,
+   "detail": true
+  },
   "50885": {
    "name": "メガアブソルZex",
    "set": "M7",
@@ -57736,6 +57896,77 @@
    "retreat": 2,
    "detail": true
   },
+  "50914": {
+   "name": "トゲデマルex",
+   "set": "M7",
+   "number": "059/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050914_P_TOGEDEMARUIEKKUSU.jpg",
+   "id": "50914",
+   "stage": "たね",
+   "hp": 170,
+   "type": "鋼",
+   "abilities": [
+    {
+     "name": "ダブルタイプ",
+     "cost": [],
+     "damage": "",
+     "effect": "このポケモンは、場にいるかぎり雷と鋼の2つのタイプになる。"
+    }
+   ],
+   "attacks": [
+    {
+     "name": "ぜんりょくニードル",
+     "cost": [
+      "鋼",
+      "鋼",
+      "無"
+     ],
+     "damage": "180",
+     "effect": "次の自分の番、このポケモンの「ぜんりょくニードル」のダメージは「60」になる。"
+    }
+   ],
+   "weakness": "炎×2",
+   "resistance": "草－30",
+   "retreat": 1,
+   "detail": true
+  },
+  "50916": {
+   "name": "ブロロローム",
+   "set": "M7",
+   "number": "061/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050916_P_BUROROROMU.jpg",
+   "id": "50916",
+   "stage": "1 進化",
+   "hp": 140,
+   "type": "鋼",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ガスでつつむ",
+     "cost": [
+      "鋼"
+     ],
+     "damage": "30",
+     "effect": ""
+    },
+    {
+     "name": "ロングドライブ",
+     "cost": [
+      "鋼",
+      "鋼",
+      "鋼"
+     ],
+     "damage": "100",
+     "effect": "このポケモンについているエネルギーをすべてトラッシュし、相手のベンチポケモン1匹にも、100ダメージ。［ベンチは弱点・抵抗力を計算しない。］"
+    }
+   ],
+   "weakness": "炎×2",
+   "resistance": "草－30",
+   "retreat": 2,
+   "detail": true
+  },
   "50924": {
    "name": "ニャース",
    "set": "M7",
@@ -57827,6 +58058,17 @@
    "abilities": [],
    "attacks": [],
    "text": "この番、自分の「メガシンカex」が使うワザの、相手のバトルポケモンへのダメージは、相手がすでにとったサイド1枚につき「+20」される。",
+   "detail": true
+  },
+  "50931": {
+   "name": "マキシの熱血",
+   "section": "サポート",
+   "image": "/assets/images/card_images/large/M7/050931_T_MAKISHINONEKKETSU.jpg",
+   "id": "50931",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分の場の水ポケモンを1匹選び、そのポケモンと、ついているすべてのカードを、山札にもどして切る。",
    "detail": true
   },
   "50933": {
