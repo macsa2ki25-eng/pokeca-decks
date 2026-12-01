@@ -1,5 +1,5 @@
 {
- "count": 2679,
+ "count": 2681,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -57640,6 +57640,79 @@
    "weakness": "炎×2",
    "resistance": "",
    "retreat": 3,
+   "detail": true
+  },
+  "50859": {
+   "name": "ヤンヤンマ",
+   "set": "M7",
+   "number": "004/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050859_P_YANYANMA.jpg",
+   "id": "50859",
+   "stage": "たね",
+   "hp": 60,
+   "type": "草",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ぶつかる",
+     "cost": [
+      "草"
+     ],
+     "damage": "10",
+     "effect": ""
+    },
+    {
+     "name": "かぜおこし",
+     "cost": [
+      "草",
+      "無",
+      "無"
+     ],
+     "damage": "40",
+     "effect": ""
+    }
+   ],
+   "weakness": "雷×2",
+   "resistance": "闘－30",
+   "retreat": 0,
+   "detail": true
+  },
+  "50860": {
+   "name": "メガヤンマ",
+   "set": "M7",
+   "number": "005/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050860_P_MYANMA.jpg",
+   "id": "50860",
+   "stage": "1 進化",
+   "hp": 130,
+   "type": "草",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ダメージビート",
+     "cost": [
+      "草"
+     ],
+     "damage": "20×",
+     "effect": "相手のバトルポケモンにのっているダメカンの数×20ダメージ。"
+    },
+    {
+     "name": "むしのさざめき",
+     "cost": [
+      "草",
+      "無",
+      "無",
+      "無"
+     ],
+     "damage": "140",
+     "effect": ""
+    }
+   ],
+   "weakness": "雷×2",
+   "resistance": "闘－30",
+   "retreat": 0,
    "detail": true
   },
   "50861": {
