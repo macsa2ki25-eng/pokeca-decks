@@ -1,5 +1,5 @@
 {
- "count": 2681,
+ "count": 2692,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -17646,6 +17646,41 @@
    "image": "/assets/images/card_images/large/SV8a/046774_P_BURIJIXYURASU.jpg",
    "detail": true
   },
+  "46775": {
+   "name": "ブロロン",
+   "set": "SV8a",
+   "number": "114/187",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/SV8a/046775_P_BURORON.jpg",
+   "id": "46775",
+   "stage": "たね",
+   "hp": 70,
+   "type": "鋼",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "こうちょく",
+     "cost": [
+      "鋼"
+     ],
+     "damage": "",
+     "effect": "次の相手の番、このポケモンが受けるワザのダメージは「-30」される。"
+    },
+    {
+     "name": "とびだしヘッド",
+     "cost": [
+      "鋼",
+      "鋼"
+     ],
+     "damage": "20",
+     "effect": ""
+    }
+   ],
+   "weakness": "炎×2",
+   "resistance": "草－30",
+   "retreat": 1,
+   "detail": true
+  },
   "46779": {
    "id": "46779",
    "name": "ドラメシヤ",
@@ -18458,6 +18493,17 @@
    "text": "このカードは、相手のサイドの残り枚数が2枚のときにしか使えない。この番、自分の「テラスタル」のポケモンが使うワザのダメージで、相手のバトルポケモンがきぜつしたなら、サイドを1枚多くとる。",
    "section": "サポート",
    "image": "/assets/images/card_images/large/SV8a/046837_T_BURAIA.jpg",
+   "detail": true
+  },
+  "46838": {
+   "name": "ベルのまごころ",
+   "section": "サポート",
+   "image": "/assets/images/card_images/large/SV8a/046838_T_BERUNOMAGOKORO.jpg",
+   "id": "46838",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "残りHPが「30」以下の自分のポケモン1匹のHPを、すべて回復する。",
    "detail": true
   },
   "46839": {
@@ -56739,6 +56785,30 @@
    "retreat": 3,
    "detail": true
   },
+  "50687": {
+   "name": "アローラ ニャース",
+   "set": "M6a",
+   "number": "075/103",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M6a/050687_P_ARORANIXYASU.jpg",
+   "id": "50687",
+   "stage": "たね",
+   "hp": 60,
+   "type": "悪",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ネコにこばん",
+     "cost": [],
+     "damage": "10",
+     "effect": "自分の山札を1枚引く。"
+    }
+   ],
+   "weakness": "草×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
   "50688": {
    "name": "ゲンガーex",
    "set": "M6a",
@@ -57935,6 +58005,69 @@
    "retreat": 1,
    "detail": true
   },
+  "50908": {
+   "name": "キラーメ",
+   "set": "M7",
+   "number": "053/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050908_P_KIRAME.jpg",
+   "id": "50908",
+   "stage": "たね",
+   "hp": 70,
+   "type": "悪",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "どくをとばす",
+     "cost": [
+      "悪"
+     ],
+     "damage": "10",
+     "effect": "相手のバトルポケモンをどくにする。"
+    }
+   ],
+   "weakness": "闘×2",
+   "resistance": "",
+   "retreat": 2,
+   "detail": true
+  },
+  "50909": {
+   "name": "メガキラフロルex",
+   "set": "M7",
+   "number": "054/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050909_P_MKIRAFURORUIEKKUSU.jpg",
+   "id": "50909",
+   "stage": "1 進化",
+   "hp": 320,
+   "type": "悪",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "トキシックジェム",
+     "cost": [
+      "悪",
+      "悪"
+     ],
+     "damage": "",
+     "effect": "相手のポケモン2匹に、それぞれ残りHPが「60」になるように、ダメカンをのせる。"
+    },
+    {
+     "name": "だいかいてん",
+     "cost": [
+      "悪",
+      "悪",
+      "無"
+     ],
+     "damage": "250",
+     "effect": "次の自分の番、このポケモンはワザが使えない。"
+    }
+   ],
+   "weakness": "闘×2",
+   "resistance": "",
+   "retreat": 3,
+   "detail": true
+  },
   "50912": {
    "name": "メガルカリオZex",
    "set": "M7",
@@ -58004,6 +58137,32 @@
    "retreat": 1,
    "detail": true
   },
+  "50915": {
+   "name": "ブロロン",
+   "set": "M7",
+   "number": "060/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050915_P_BURORON.jpg",
+   "id": "50915",
+   "stage": "たね",
+   "hp": 80,
+   "type": "鋼",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ふむ",
+     "cost": [
+      "鋼"
+     ],
+     "damage": "20",
+     "effect": ""
+    }
+   ],
+   "weakness": "炎×2",
+   "resistance": "草－30",
+   "retreat": 2,
+   "detail": true
+  },
   "50916": {
    "name": "ブロロローム",
    "set": "M7",
@@ -58038,6 +58197,131 @@
    "weakness": "炎×2",
    "resistance": "草－30",
    "retreat": 2,
+   "detail": true
+  },
+  "50918": {
+   "name": "ビブラーバ",
+   "set": "M7",
+   "number": "063/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050918_P_BIBURABA.jpg",
+   "id": "50918",
+   "stage": "1 進化",
+   "hp": 90,
+   "type": "竜",
+   "abilities": [
+    {
+     "name": "ふるえるはね",
+     "cost": [],
+     "damage": "",
+     "effect": "このカードが手札にあるなら、自分の番に1回使えて、使ったなら、このカードをトラッシュする。自分の山札を上から1枚見て、もとにもどす。"
+    }
+   ],
+   "attacks": [
+    {
+     "name": "すなしぶき",
+     "cost": [
+      "草",
+      "闘"
+     ],
+     "damage": "60",
+     "effect": ""
+    }
+   ],
+   "weakness": "",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
+  "50920": {
+   "name": "フカマル",
+   "set": "M7",
+   "number": "065/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050920_P_FUKAMARU.jpg",
+   "id": "50920",
+   "stage": "たね",
+   "hp": 70,
+   "type": "竜",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "りゅうのはどう",
+     "cost": [
+      "水",
+      "闘"
+     ],
+     "damage": "40",
+     "effect": "自分の山札を上から1枚トラッシュする。"
+    }
+   ],
+   "weakness": "",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
+  "50921": {
+   "name": "ガバイト",
+   "set": "M7",
+   "number": "066/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050921_P_GABAITO.jpg",
+   "id": "50921",
+   "stage": "1 進化",
+   "hp": 100,
+   "type": "竜",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "りゅうのはどう",
+     "cost": [
+      "水",
+      "闘"
+     ],
+     "damage": "90",
+     "effect": "自分の山札を上から2枚トラッシュする。"
+    }
+   ],
+   "weakness": "",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
+  "50922": {
+   "name": "メガガブリアスZex",
+   "set": "M7",
+   "number": "067/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050922_P_MGABURIASUZETTOIEKKUSU.jpg",
+   "id": "50922",
+   "stage": "2 進化",
+   "hp": 360,
+   "type": "竜",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ドラゴアベンジャー",
+     "cost": [
+      "水",
+      "闘"
+     ],
+     "damage": "30×",
+     "effect": "自分のトラッシュにある竜ポケモンの枚数×30ダメージ。"
+    },
+    {
+     "name": "ソニックエッジ",
+     "cost": [
+      "水",
+      "闘",
+      "無"
+     ],
+     "damage": "240",
+     "effect": "このワザのダメージは、相手のバトルポケモンにかかっている効果を計算しない。"
+    }
+   ],
+   "weakness": "",
+   "resistance": "",
+   "retreat": 1,
    "detail": true
   },
   "50924": {
@@ -58142,6 +58426,17 @@
    "abilities": [],
    "attacks": [],
    "text": "自分の場の水ポケモンを1匹選び、そのポケモンと、ついているすべてのカードを、山札にもどして切る。",
+   "detail": true
+  },
+  "50932": {
+   "name": "レポーター",
+   "section": "サポート",
+   "image": "/assets/images/card_images/large/M7/050932_T_REPOTA.jpg",
+   "id": "50932",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分の山札を2枚引く。相手の手札を見る。相手の山札を上から1枚見て、もとにもどす。",
    "detail": true
   },
   "50933": {
