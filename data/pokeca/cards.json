@@ -1,5 +1,5 @@
 {
- "count": 2692,
+ "count": 2696,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -57913,6 +57913,129 @@
    "weakness": "雷×2",
    "resistance": "",
    "retreat": 3,
+   "detail": true
+  },
+  "50872": {
+   "name": "ウパー",
+   "set": "M7",
+   "number": "017/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050872_P_UPA.jpg",
+   "id": "50872",
+   "stage": "たね",
+   "hp": 70,
+   "type": "水",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ずつき",
+     "cost": [
+      "水"
+     ],
+     "damage": "20",
+     "effect": ""
+    }
+   ],
+   "weakness": "雷×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
+  "50873": {
+   "name": "ヌオー",
+   "set": "M7",
+   "number": "018/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050873_P_NUO.jpg",
+   "id": "50873",
+   "stage": "1 進化",
+   "hp": 130,
+   "type": "水",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ねっけつヘッド",
+     "cost": [
+      "水"
+     ],
+     "damage": "20＋",
+     "effect": "のぞむなら、自分の手札から「マキシの熱血」を1枚選び、相手に見せる。その場合、120ダメージ追加。"
+    }
+   ],
+   "weakness": "雷×2",
+   "resistance": "",
+   "retreat": 3,
+   "detail": true
+  },
+  "50874": {
+   "name": "ブイゼル",
+   "set": "M7",
+   "number": "019/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050874_P_BUIZERU.jpg",
+   "id": "50874",
+   "stage": "たね",
+   "hp": 70,
+   "type": "水",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "みちびく",
+     "cost": [
+      "無"
+     ],
+     "damage": "",
+     "effect": "自分の山札からサポートを1枚選び、相手に見せて、手札に加える。そして山札を切る。"
+    },
+    {
+     "name": "かみつく",
+     "cost": [
+      "水"
+     ],
+     "damage": "10",
+     "effect": ""
+    }
+   ],
+   "weakness": "雷×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
+  "50875": {
+   "name": "フローゼルex",
+   "set": "M7",
+   "number": "020/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050875_P_FUROZERUIEKKUSU.jpg",
+   "id": "50875",
+   "stage": "1 進化",
+   "hp": 260,
+   "type": "水",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ハッスルスクリュー",
+     "cost": [
+      "水",
+      "無"
+     ],
+     "damage": "40＋",
+     "effect": "自分の手札から「マキシの熱血」を好きなだけ相手に見せて、その枚数×100ダメージ追加。その後、見せた「マキシの熱血」を山札にもどして切る。"
+    },
+    {
+     "name": "たきのぼり",
+     "cost": [
+      "水",
+      "無",
+      "無"
+     ],
+     "damage": "150",
+     "effect": ""
+    }
+   ],
+   "weakness": "雷×2",
+   "resistance": "",
+   "retreat": 1,
    "detail": true
   },
   "50885": {
