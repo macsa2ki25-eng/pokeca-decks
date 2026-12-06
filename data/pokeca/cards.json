@@ -1,5 +1,5 @@
 {
- "count": 2696,
+ "count": 2711,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -587,6 +587,17 @@
    "text": "このカードは、自分の手札を2枚トラッシュしなければ使えない。自分の山札からポケモンを1枚選び、相手に見せてから、手札に加える。そして山札を切る。",
    "detail": true
   },
+  "27633": {
+   "name": "ハイパーボール",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/BKZ/027633_T_HAIPABORU.jpg",
+   "id": "27633",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "このカードは、自分の手札を2枚トラッシュしなければ使えない。自分の山札からポケモンを1枚選び、相手に見せてから、手札に加える。そして山札を切る。",
+   "detail": true
+  },
   "27660": {
    "name": "基本草エネルギー",
    "section": "エネルギー",
@@ -1127,6 +1138,17 @@
    "image": "/assets/images/card_images/large/MMB-P/031230_E_KIHONAKUENERUGI.jpg",
    "detail": true
   },
+  "3124": {
+   "name": "ポケモンいれかえ",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/DP3/003124_T_POKEMONIREKAE.jpg",
+   "id": "3124",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分のバトルポケモン1匹を、自分のベンチポケモンと入れ替える。",
+   "detail": true
+  },
   "31262": {
    "name": "ハイパーボール",
    "section": "グッズ",
@@ -1645,6 +1667,17 @@
    "image": "/assets/images/card_images/large/SMA/033168_T_HAIPABORU.jpg",
    "detail": true
   },
+  "33169": {
+   "name": "ふしぎなアメ",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/SMA/033169_T_FUSHIGINAAME.jpg",
+   "id": "33169",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分の手札にある2進化ポケモンを1枚、そのポケモンへと進化する自分の場のたねポケモンにのせて進化させる。（最初の自分の番と、この番出したばかりのたねポケモンには使えない。）",
+   "detail": true
+  },
   "33170": {
    "id": "33170",
    "name": "ポケモンいれかえ",
@@ -1980,6 +2013,16 @@
    "text": "このカードは、自分の手札を2枚トラッシュしなければ使えない。自分の山札にあるポケモンを1枚、相手に見せてから、手札に加える。そして山札を切る。",
    "section": "グッズ",
    "image": "/assets/images/card_images/large/SMF/034517_T_HAIPABORU.jpg",
+   "detail": true
+  },
+  "34553": {
+   "name": "基本草エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/SMP/034553_E_KIHONKUSAENERUGI.jpg",
+   "id": "34553",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
    "detail": true
   },
   "34554": {
@@ -4800,6 +4843,16 @@
    "image": "/assets/images/card_images/large/S-P/042936_E_KIHONKUSAENERUGI.jpg",
    "detail": true
   },
+  "42937": {
+   "name": "基本炎エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/S-P/042937_E_KIHONHONOOENERUGI.jpg",
+   "id": "42937",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "42941": {
    "name": "基本闘エネルギー",
    "section": "エネルギー",
@@ -5456,6 +5509,17 @@
    "text": "相手のベンチポケモンを1匹選び、バトルポケモンと入れ替える。",
    "section": "サポート",
    "image": "/assets/images/card_images/large/SV4a/044704_T_BOSUNOSHIREI.jpg",
+   "detail": true
+  },
+  "44812": {
+   "name": "ハイパーボール",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/SV4a/044812_T_HAIPABORU.jpg",
+   "id": "44812",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "このカードは、自分の手札を2枚トラッシュしなければ使えない。自分の山札からポケモンを1枚選び、相手に見せて、手札に加える。そして山札を切る。",
    "detail": true
   },
   "44861": {
@@ -7071,6 +7135,16 @@
    "attacks": [],
    "section": "エネルギー",
    "image": "/assets/images/card_images/large/SVI/045513_P_KIHONTOUENERUGI.jpg",
+   "detail": true
+  },
+  "45514": {
+   "name": "基本鋼エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/SVI/045514_P_KIHONHAGANEENERUGI.jpg",
+   "id": "45514",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
    "detail": true
   },
   "45517": {
@@ -52562,6 +52636,39 @@
    "retreat": 1,
    "detail": true
   },
+  "50216": {
+   "name": "チラチーノex",
+   "set": "M4",
+   "number": "117/083",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M4/050216_P_CHIRACHINOEX.jpg",
+   "id": "50216",
+   "stage": "1 進化",
+   "hp": 240,
+   "type": "無",
+   "abilities": [
+    {
+     "name": "なめらかコート",
+     "cost": [],
+     "damage": "",
+     "effect": "このポケモンがワザのダメージを受けるとき、自分はコインを1回投げる。オモテなら、このポケモンはそのダメージを受けない。"
+    }
+   ],
+   "attacks": [
+    {
+     "name": "エナジービンタ",
+     "cost": [
+      "無"
+     ],
+     "damage": "40×",
+     "effect": "このポケモンについているエネルギーの数×40ダメージ。"
+    }
+   ],
+   "weakness": "闘×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
   "50217": {
    "name": "AZの安らぎ",
    "section": "サポート",
@@ -56348,6 +56455,17 @@
    "text": "おたがいのプレイヤーは、それぞれ手札をすべて山札にもどして切る。その後、それぞれ山札を4枚引く。",
    "detail": true
   },
+  "50605": {
+   "name": "タケシのスカウト",
+   "section": "サポート",
+   "image": "/assets/images/card_images/large/MF/050605_T_TAKESHINOSUKAUTO.jpg",
+   "id": "50605",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分の山札からたねポケモンを2枚まで、または進化ポケモンを1枚選び、相手に見せて、手札に加える。そして山札を切る。",
+   "detail": true
+  },
   "50606": {
    "name": "ボスの指令",
    "section": "サポート",
@@ -58066,6 +58184,41 @@
    "retreat": 1,
    "detail": true
   },
+  "50886": {
+   "name": "シンボラーex",
+   "set": "M7",
+   "number": "031/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050886_P_SHINBORAIEKKUSU.jpg",
+   "id": "50886",
+   "stage": "たね",
+   "hp": 210,
+   "type": "超",
+   "abilities": [
+    {
+     "name": "メガプロテクター",
+     "cost": [],
+     "damage": "",
+     "effect": "このポケモンは、相手の「メガシンカex」からワザのダメージを受けない。"
+    }
+   ],
+   "attacks": [
+    {
+     "name": "パワーサイクロン",
+     "cost": [
+      "無",
+      "無",
+      "無"
+     ],
+     "damage": "140",
+     "effect": "このポケモンについているエネルギーを1個選び、ベンチポケモンにつけ替える。"
+    }
+   ],
+   "weakness": "悪×2",
+   "resistance": "闘－30",
+   "retreat": 1,
+   "detail": true
+  },
   "50899": {
    "name": "リオル",
    "set": "M7",
@@ -58571,6 +58724,105 @@
    "abilities": [],
    "attacks": [],
    "text": "おたがいのプレイヤーは、自分の番ごとに1回、自分のポケモン（「ルールを持つポケモン」をのぞく）全員のHPを、それぞれ「20」回復してよい。",
+   "detail": true
+  },
+  "50959": {
+   "name": "ミュウex",
+   "set": "M6a",
+   "number": "129/103",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M6a/050959_P_MIXYUUIEKKUSU.jpg",
+   "id": "50959",
+   "stage": "たね",
+   "hp": 160,
+   "type": "超",
+   "abilities": [
+    {
+     "name": "きおくのらせん",
+     "cost": [],
+     "damage": "",
+     "effect": "このポケモンは、自分のベンチポケモンが持つワザを、すべて使える。［ワザを使うためのエネルギーは必要。］"
+    }
+   ],
+   "attacks": [
+    {
+     "name": "テレポートブレイク",
+     "cost": [
+      "超"
+     ],
+     "damage": "30",
+     "effect": "のぞむなら、このポケモンをベンチポケモンと入れ替える。"
+    }
+   ],
+   "weakness": "悪×2",
+   "resistance": "闘－30",
+   "retreat": 0,
+   "detail": true
+  },
+  "50965": {
+   "name": "ミュウex",
+   "set": "M6a",
+   "number": "135/103",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M6a/050965_P_MIXYUUIEKKUSU.jpg",
+   "id": "50965",
+   "stage": "たね",
+   "hp": 160,
+   "type": "超",
+   "abilities": [
+    {
+     "name": "きおくのらせん",
+     "cost": [],
+     "damage": "",
+     "effect": "このポケモンは、自分のベンチポケモンが持つワザを、すべて使える。［ワザを使うためのエネルギーは必要。］"
+    }
+   ],
+   "attacks": [
+    {
+     "name": "テレポートブレイク",
+     "cost": [
+      "超"
+     ],
+     "damage": "30",
+     "effect": "のぞむなら、このポケモンをベンチポケモンと入れ替える。"
+    }
+   ],
+   "weakness": "悪×2",
+   "resistance": "闘－30",
+   "retreat": 0,
+   "detail": true
+  },
+  "50967": {
+   "name": "ハイパーボール",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/M-P/050967_T_HAIPABORU.jpg",
+   "id": "50967",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "このカードは、自分の手札を2枚トラッシュしなければ使えない。自分の山札からポケモンを1枚選び、相手に見せて、手札に加える。そして山札を切る。",
+   "detail": true
+  },
+  "50972": {
+   "name": "タケシのスカウト",
+   "section": "サポート",
+   "image": "/assets/images/card_images/large/M-P/050972_T_TAKESHINOSUKAUTO.jpg",
+   "id": "50972",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分の山札からたねポケモンを2枚まで、または進化ポケモンを1枚選び、相手に見せて、手札に加える。そして山札を切る。",
+   "detail": true
+  },
+  "50973": {
+   "name": "ボスの指令",
+   "section": "サポート",
+   "image": "/assets/images/card_images/large/M-P/050973_T_BOSUNOSHIREI.jpg",
+   "id": "50973",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "相手のベンチポケモンを1匹選び、バトルポケモンと入れ替える。",
    "detail": true
   },
   "6": {
