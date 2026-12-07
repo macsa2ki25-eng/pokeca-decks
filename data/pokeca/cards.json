@@ -1,5 +1,5 @@
 {
- "count": 2711,
+ "count": 2730,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -1064,6 +1064,17 @@
    "attacks": [],
    "detail": true
   },
+  "31045": {
+   "name": "ラッキーメット",
+   "section": "ポケモンのどうぐ",
+   "image": "/assets/images/card_images/large/XY7-B/031045_T_RAKKIMETTO.jpg",
+   "id": "31045",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "ポケモンのどうぐは、自分のポケモンにつけて使う。ポケモン1匹につき1枚だけつけられ、つけたままにする。",
+   "detail": true
+  },
   "31075": {
    "name": "ふしぎなアメ",
    "section": "グッズ",
@@ -1540,6 +1551,16 @@
    "attacks": [],
    "section": "エネルギー",
    "image": "/assets/images/card_images/large/XYP/032333_E_KIHONAKUENERUGI.jpg",
+   "detail": true
+  },
+  "32334": {
+   "name": "基本鋼エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/XYP/032334_E_KIHONKOUENERUGI.jpg",
+   "id": "32334",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
    "detail": true
   },
   "32362": {
@@ -2549,6 +2570,16 @@
    "image": "/assets/images/card_images/large/SML/036488_T_POKEMONKYACCHA.jpg",
    "detail": true
   },
+  "36493": {
+   "name": "基本草エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/SML/036493_E_KIHONKUSAENERUGI.jpg",
+   "id": "36493",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "36494": {
    "name": "基本炎エネルギー",
    "section": "エネルギー",
@@ -2568,6 +2599,17 @@
    "abilities": [],
    "attacks": [],
    "text": "コインを1回投げオモテなら、相手の場のポケモンについているエネルギーを、1個トラッシュする。",
+   "detail": true
+  },
+  "36533": {
+   "name": "ポケモンいれかえ",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/SML/036533_T_POKEMONIREKAE.jpg",
+   "id": "36533",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分のバトルポケモンをベンチポケモンと入れ替える。",
    "detail": true
   },
   "36609": {
@@ -3225,6 +3267,17 @@
    "image": "/assets/images/card_images/large/SEK/038861_T_BOSUNOSHIREIFURADARI.jpg",
    "detail": true
   },
+  "38882": {
+   "name": "ボスの指令",
+   "section": "サポート",
+   "image": "/assets/images/card_images/large/SEF/038882_T_BOSUNOSHIREIFURADARI.jpg",
+   "id": "38882",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "相手のベンチポケモンを1匹選び、バトルポケモンと入れ替える。",
+   "detail": true
+  },
   "38899": {
    "name": "ポケギア3.0",
    "section": "グッズ",
@@ -3740,6 +3793,17 @@
    "image": "/assets/images/card_images/large/SI/040843_T_HAIPABORU.jpg",
    "detail": true
   },
+  "40844": {
+   "name": "ふしぎなアメ",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/SI/040844_T_FUSHIGINAAME.jpg",
+   "id": "40844",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分の手札から2進化ポケモンを1枚選び、そのポケモンへと進化する自分の場のたねポケモンにのせ、1進化をとばして進化させる。（最初の自分の番と、この番出したばかりのポケモンには使えない。）",
+   "detail": true
+  },
   "40846": {
    "id": "40846",
    "name": "ポケモンキャッチャー",
@@ -3798,6 +3862,16 @@
    "section": "エネルギー",
    "image": "/assets/images/card_images/large/SI/040886_E_KIHONCHIXYOUENERUGI.jpg",
    "id": "40886",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
+  "40887": {
+   "name": "基本闘エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/SI/040887_E_KIHONTOUENERUGI.jpg",
+   "id": "40887",
    "type": "",
    "abilities": [],
    "attacks": [],
@@ -5192,6 +5266,17 @@
    "abilities": [],
    "attacks": [],
    "text": "このカードは、自分の手札を2枚トラッシュしなければ使えない。自分の山札からポケモンを1枚選び、相手に見せて、手札に加える。そして山札を切る。",
+   "detail": true
+  },
+  "44017": {
+   "name": "ジャッジマン",
+   "section": "サポート",
+   "image": "/assets/images/card_images/large/WCS23/044017_T_JIXYAJJIMAN.jpg",
+   "id": "44017",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "おたがいのプレイヤーは、それぞれ手札をすべて山札にもどして切る。その後、それぞれ山札を4枚引く。",
    "detail": true
   },
   "44024": {
@@ -21834,6 +21919,43 @@
    "image": "/assets/images/card_images/large/SV8a/047146_P_GACHIGUMAAKATSUKIEX.jpg",
    "detail": true
   },
+  "47147": {
+   "name": "テラパゴスex",
+   "set": "SV8a",
+   "number": "226/187",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/SV8a/047147_P_TERAPAGOSUEX.jpg",
+   "id": "47147",
+   "stage": "たね",
+   "hp": 230,
+   "type": "無",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ユニオンビート",
+     "cost": [
+      "無",
+      "無"
+     ],
+     "damage": "30×",
+     "effect": "このワザは、後攻プレイヤーの最初の番には使えない。自分のベンチポケモンの数×30ダメージ。"
+    },
+    {
+     "name": "クラウンオパール",
+     "cost": [
+      "草",
+      "水",
+      "雷"
+     ],
+     "damage": "180",
+     "effect": "次の相手の番、このポケモンはたねポケモン（無ポケモンをのぞく）からワザのダメージを受けない。"
+    }
+   ],
+   "weakness": "闘×2",
+   "resistance": "",
+   "retreat": 2,
+   "detail": true
+  },
   "47148": {
    "id": "47148",
    "name": "アカマツ",
@@ -32621,6 +32743,41 @@
    "number": "089/080",
    "section": "ポケモン",
    "image": "/assets/images/card_images/large/M2/048495_P_SUTORINDA.jpg",
+   "detail": true
+  },
+  "48501": {
+   "name": "オドリドリex",
+   "set": "M2",
+   "number": "095/080",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M2/048501_P_ODORIDORIEX.jpg",
+   "id": "48501",
+   "stage": "たね",
+   "hp": 190,
+   "type": "炎",
+   "abilities": [
+    {
+     "name": "エキサイトターボ",
+     "cost": [],
+     "damage": "",
+     "effect": "自分の場に炎タイプの「メガシンカex」がいるなら、自分の番に何回でも使える。自分の手札から「基本炎エネルギー」を1枚選び、ベンチの炎ポケモンにつける。"
+    }
+   ],
+   "attacks": [
+    {
+     "name": "ほのおのつばさ",
+     "cost": [
+      "炎",
+      "炎",
+      "無"
+     ],
+     "damage": "110",
+     "effect": ""
+    }
+   ],
+   "weakness": "水×2",
+   "resistance": "",
+   "retreat": 1,
    "detail": true
   },
   "48504": {
@@ -45193,6 +45350,41 @@
    "image": "/assets/images/card_images/large/MC/049546_P_GENOSEKUTOEX.jpg",
    "detail": true
   },
+  "49552": {
+   "name": "イーブイ",
+   "set": "MC",
+   "number": "564/742",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/MC/049552_P_IBUI.jpg",
+   "id": "49552",
+   "stage": "たね",
+   "hp": 60,
+   "type": "無",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "なかまをよぶ",
+     "cost": [
+      "無"
+     ],
+     "damage": "",
+     "effect": "自分の山札からたねポケモンを1枚選び、ベンチに出す。そして山札を切る。"
+    },
+    {
+     "name": "かじる",
+     "cost": [
+      "無",
+      "無"
+     ],
+     "damage": "20",
+     "effect": ""
+    }
+   ],
+   "weakness": "闘×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
   "49558": {
    "id": "49558",
    "name": "ミミロル",
@@ -47554,6 +47746,32 @@
    "image": "/assets/images/card_images/large/M2a/049746_P_ROKETTODANNOFURIZA.jpg",
    "detail": true
   },
+  "49747": {
+   "name": "ユキワラシ",
+   "set": "M2a",
+   "number": "035/193",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M2a/049747_P_YUKIWARASHI.jpg",
+   "id": "49747",
+   "stage": "たね",
+   "hp": 70,
+   "type": "水",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ひんやり",
+     "cost": [
+      "水"
+     ],
+     "damage": "10",
+     "effect": ""
+    }
+   ],
+   "weakness": "鋼×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
   "49754": {
    "id": "49754",
    "name": "パオジアン",
@@ -49257,6 +49475,42 @@
    "image": "/assets/images/card_images/large/M2a/049927_P_NNOZOROA.jpg",
    "detail": true
   },
+  "49934": {
+   "name": "ジュラルドン",
+   "set": "M2a",
+   "number": "121/193",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M2a/049934_P_JIXYURARUDON.jpg",
+   "id": "49934",
+   "stage": "たね",
+   "hp": 130,
+   "type": "鋼",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ぶちかます",
+     "cost": [
+      "鋼"
+     ],
+     "damage": "30",
+     "effect": ""
+    },
+    {
+     "name": "レイジングハンマー",
+     "cost": [
+      "鋼",
+      "鋼",
+      "無"
+     ],
+     "damage": "80＋",
+     "effect": "このポケモンにのっているダメカンの数×10ダメージ追加。"
+    }
+   ],
+   "weakness": "炎×2",
+   "resistance": "草－30",
+   "retreat": 2,
+   "detail": true
+  },
   "49939": {
    "name": "Nのゼクロム",
    "set": "M2a",
@@ -50100,6 +50354,40 @@
    "number": "237/193",
    "section": "ポケモン",
    "image": "/assets/images/card_images/large/M2a/049997_P_ROKETTODANNOMIXYUUTSUEX.jpg",
+   "detail": true
+  },
+  "49998": {
+   "name": "メガディアンシーex",
+   "set": "M2a",
+   "number": "238/193",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M2a/049998_P_MDEIANSHIEX.jpg",
+   "id": "49998",
+   "stage": "たね",
+   "hp": 270,
+   "type": "超",
+   "abilities": [
+    {
+     "name": "ダイヤコート",
+     "cost": [],
+     "damage": "",
+     "effect": "このポケモンが受けるワザのダメージは「-30」される。"
+    }
+   ],
+   "attacks": [
+    {
+     "name": "ガーランドレイ",
+     "cost": [
+      "超",
+      "超"
+     ],
+     "damage": "120×",
+     "effect": "このポケモンについているエネルギーを2枚までトラッシュし、その枚数×120ダメージ。"
+    }
+   ],
+   "weakness": "鋼×2",
+   "resistance": "",
+   "retreat": 1,
    "detail": true
   },
   "5": {
@@ -56241,6 +56529,41 @@
    "text": "自分のバトルポケモンをベンチポケモンと入れ替える。その後、ベンチに入れ替えたポケモンについているエネルギーを1個選び、新しいバトルポケモンにつけ替える。",
    "detail": true
   },
+  "50554": {
+   "name": "メガレックウザex",
+   "set": "M6",
+   "number": "113/076",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M6/050554_P_MREKKUUZAIEKKUSU.jpg",
+   "id": "50554",
+   "stage": "たね",
+   "hp": 280,
+   "type": "無",
+   "abilities": [
+    {
+     "name": "はしゃのほうこう",
+     "cost": [],
+     "damage": "",
+     "effect": "自分の番に、このカードを手札からベンチに出したとき、1回使える。自分の山札を上から4枚見て、その中から基本エネルギーを1枚選び、このポケモンにつける。残りのカードはウラにして切り、山札の下にもどす。"
+    }
+   ],
+   "attacks": [
+    {
+     "name": "ストームエメラルダ",
+     "cost": [
+      "炎",
+      "雷",
+      "無"
+     ],
+     "damage": "50×",
+     "effect": "自分のポケモン全員についている炎と雷エネルギーの数×50ダメージ。"
+    }
+   ],
+   "weakness": "雷×2",
+   "resistance": "闘－30",
+   "retreat": 2,
+   "detail": true
+  },
   "50560": {
    "name": "ゲッコウガex",
    "set": "M-P",
@@ -57504,6 +57827,17 @@
    "text": "自分のトラッシュから基本エネルギーを5枚まで選び、相手に見せて、山札にもどして切る。",
    "detail": true
   },
+  "50784": {
+   "name": "ムク",
+   "section": "サポート",
+   "image": "/assets/images/card_images/large/M-P/050784_T_MUKU.jpg",
+   "id": "50784",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分の手札からポケモン（「ルールを持つポケモン」をのぞく）を2枚までトラッシュし、その枚数×3枚ぶん、山札を引く。",
+   "detail": true
+  },
   "50787": {
    "name": "ゼニガメ",
    "set": "M-P",
@@ -58726,6 +59060,67 @@
    "text": "おたがいのプレイヤーは、自分の番ごとに1回、自分のポケモン（「ルールを持つポケモン」をのぞく）全員のHPを、それぞれ「20」回復してよい。",
    "detail": true
   },
+  "50947": {
+   "name": "ガラル ニャース",
+   "set": "M6a",
+   "number": "117/103",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M6a/050947_P_GARARU.jpg",
+   "id": "50947",
+   "stage": "たね",
+   "hp": 70,
+   "type": "鋼",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ネコにこばん",
+     "cost": [
+      "無"
+     ],
+     "damage": "10",
+     "effect": "自分の山札を1枚引く。"
+    },
+    {
+     "name": "おたからラッシュ",
+     "cost": [
+      "鋼"
+     ],
+     "damage": "10×",
+     "effect": "自分の手札の枚数×10ダメージ。"
+    }
+   ],
+   "weakness": "炎×2",
+   "resistance": "草－30",
+   "retreat": 1,
+   "detail": true
+  },
+  "50950": {
+   "name": "ニャース",
+   "set": "M6a",
+   "number": "120/103",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M6a/050950_P_NIXYASU.jpg",
+   "id": "50950",
+   "stage": "たね",
+   "hp": 60,
+   "type": "無",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ネコにこばん",
+     "cost": [
+      "無",
+      "無"
+     ],
+     "damage": "30",
+     "effect": "自分の山札を1枚引く。"
+    }
+   ],
+   "weakness": "闘×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
   "50959": {
    "name": "ミュウex",
    "set": "M6a",
@@ -58850,6 +59245,16 @@
    "section": "エネルギー",
    "image": "/assets/images/card_images/large/ENE/000008_E_KOUENERUGI.jpg",
    "id": "8",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
+  "9008": {
+   "name": "基本鋼エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/DPP/009008_E_KOUENERUGI.jpg",
+   "id": "9008",
    "type": "",
    "abilities": [],
    "attacks": [],
