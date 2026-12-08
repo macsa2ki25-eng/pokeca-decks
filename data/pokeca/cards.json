@@ -1,5 +1,5 @@
 {
- "count": 2730,
+ "count": 2736,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -2945,6 +2945,17 @@
    "text": "自分のトラッシュから基本エネルギーを2枚まで選び、相手に見せて、手札に加える。",
    "section": "グッズ",
    "image": "/assets/images/card_images/large/SA/037562_T_ENERUGIKAISHUU.jpg",
+   "detail": true
+  },
+  "37591": {
+   "name": "ポケギア3.0",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/SA/037591_T_POKEGIA.jpg",
+   "id": "37591",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分の山札を上から7枚見る。その中からサポートを1枚選び、相手に見せて、手札に加える。残りのカードは山札にもどして切る。",
    "detail": true
   },
   "37600": {
@@ -58553,6 +58564,104 @@
    "retreat": 1,
    "detail": true
   },
+  "50892": {
+   "name": "ワンリキー",
+   "set": "M7",
+   "number": "037/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050892_P_WANRIKI.jpg",
+   "id": "50892",
+   "stage": "たね",
+   "hp": 80,
+   "type": "闘",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "なぐる",
+     "cost": [
+      "闘"
+     ],
+     "damage": "10",
+     "effect": ""
+    }
+   ],
+   "weakness": "超×2",
+   "resistance": "",
+   "retreat": 2,
+   "detail": true
+  },
+  "50893": {
+   "name": "ゴーリキー",
+   "set": "M7",
+   "number": "038/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050893_P_GORIKI.jpg",
+   "id": "50893",
+   "stage": "1 進化",
+   "hp": 110,
+   "type": "闘",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "げんこつ",
+     "cost": [
+      "闘"
+     ],
+     "damage": "30",
+     "effect": ""
+    },
+    {
+     "name": "ぶちかます",
+     "cost": [
+      "闘",
+      "無",
+      "無"
+     ],
+     "damage": "80",
+     "effect": ""
+    }
+   ],
+   "weakness": "超×2",
+   "resistance": "",
+   "retreat": 3,
+   "detail": true
+  },
+  "50894": {
+   "name": "カイリキー",
+   "set": "M7",
+   "number": "039/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050894_P_KAIRIKI.jpg",
+   "id": "50894",
+   "stage": "2 進化",
+   "hp": 180,
+   "type": "闘",
+   "abilities": [
+    {
+     "name": "きたえたうで",
+     "cost": [],
+     "damage": "",
+     "effect": "このポケモンが使うワザのダメージは、抵抗力と、相手のバトルポケモンにかかっている効果を計算しない。"
+    }
+   ],
+   "attacks": [
+    {
+     "name": "ガッツファイト",
+     "cost": [
+      "闘",
+      "無",
+      "無",
+      "無"
+     ],
+     "damage": "250",
+     "effect": "このポケモンにも20ダメージ。"
+    }
+   ],
+   "weakness": "超×2",
+   "resistance": "",
+   "retreat": 3,
+   "detail": true
+  },
   "50899": {
    "name": "リオル",
    "set": "M7",
@@ -58578,6 +58687,76 @@
    "weakness": "超×2",
    "resistance": "",
    "retreat": 2,
+   "detail": true
+  },
+  "50900": {
+   "name": "ナゲキ",
+   "set": "M7",
+   "number": "045/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050900_P_NAGEKI.jpg",
+   "id": "50900",
+   "stage": "たね",
+   "hp": 130,
+   "type": "闘",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ともえなげ",
+     "cost": [
+      "闘"
+     ],
+     "damage": "20",
+     "effect": "相手のバトルポケモンをベンチポケモンと入れ替える。［バトル場に出すポケモンは相手が選ぶ。］"
+    },
+    {
+     "name": "ガッツファイト",
+     "cost": [
+      "無",
+      "無",
+      "無"
+     ],
+     "damage": "110",
+     "effect": "このポケモンにも20ダメージ。"
+    }
+   ],
+   "weakness": "超×2",
+   "resistance": "",
+   "retreat": 3,
+   "detail": true
+  },
+  "50901": {
+   "name": "ルチャブル",
+   "set": "M7",
+   "number": "046/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050901_P_RUCHIXYABURU.jpg",
+   "id": "50901",
+   "stage": "たね",
+   "hp": 80,
+   "type": "闘",
+   "abilities": [
+    {
+     "name": "みなぎるおうえん",
+     "cost": [],
+     "damage": "",
+     "effect": "このポケモンがいるかぎり、自分のポケモンは、ワザ「ガッツファイト」を使うためのエネルギーが、無エネルギー1個ぶん少なくなる。"
+    }
+   ],
+   "attacks": [
+    {
+     "name": "どつく",
+     "cost": [
+      "闘",
+      "無"
+     ],
+     "damage": "40",
+     "effect": ""
+    }
+   ],
+   "weakness": "超×2",
+   "resistance": "",
+   "retreat": 1,
    "detail": true
   },
   "50902": {
