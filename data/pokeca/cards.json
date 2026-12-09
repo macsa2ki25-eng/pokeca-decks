@@ -1,5 +1,5 @@
 {
- "count": 2736,
+ "count": 2740,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -9847,6 +9847,42 @@
    "text": "このカードは、ポケモンについているかぎり、すべてのタイプのエネルギー1個ぶんとしてはたらく。このカードをつけているポケモンが、相手のポケモンからワザのダメージを受けてきぜつしたとき、とられるサイドは1枚少なくなる。対戦中、自分の「レガシーエネルギー」のこの効果は、1回しかはたらかない。",
    "section": "エネルギー",
    "image": "/assets/images/card_images/large/SV6/045792_E_REGASHIENERUGI.jpg",
+   "detail": true
+  },
+  "45797": {
+   "name": "ズルズキン",
+   "set": "SV-P",
+   "number": "158/SV-P",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/SV-P/045797_P_ZURUZUKIN.jpg",
+   "id": "45797",
+   "stage": "1 進化",
+   "hp": 120,
+   "type": "悪",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "かっぱらう",
+     "cost": [
+      "無"
+     ],
+     "damage": "",
+     "effect": "自分のベンチポケモンの数ぶんまで、自分の山札から好きなカードを選び、手札に加える。そして山札を切る。"
+    },
+    {
+     "name": "とびひざげり",
+     "cost": [
+      "悪",
+      "無",
+      "無"
+     ],
+     "damage": "100",
+     "effect": ""
+    }
+   ],
+   "weakness": "草×2",
+   "resistance": "",
+   "retreat": 1,
    "detail": true
   },
   "45798": {
@@ -23754,6 +23790,42 @@
    "number": "010/063",
    "section": "ポケモン",
    "image": "/assets/images/card_images/large/SV9a/047305_P_KAMITCHIXYU.jpg",
+   "detail": true
+  },
+  "47306": {
+   "name": "カミツオロチ",
+   "set": "SV9a",
+   "number": "011/063",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/SV9a/047306_P_KAMITSUOROCHI.jpg",
+   "id": "47306",
+   "stage": "2 進化",
+   "hp": 170,
+   "type": "草",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "オロチブレス",
+     "cost": [
+      "草"
+     ],
+     "damage": "",
+     "effect": "自分の手札から「基本草エネルギー」を6枚トラッシュし、相手のバトルポケモンをきぜつさせる。6枚トラッシュできないなら、このワザは失敗。"
+    },
+    {
+     "name": "ウィップスマッシュ",
+     "cost": [
+      "草",
+      "無",
+      "無"
+     ],
+     "damage": "140",
+     "effect": ""
+    }
+   ],
+   "weakness": "炎×2",
+   "resistance": "",
+   "retreat": 3,
    "detail": true
   },
   "47310": {
@@ -57331,6 +57403,41 @@
    "retreat": 1,
    "detail": true
   },
+  "50690": {
+   "name": "ズルッグ",
+   "set": "M6a",
+   "number": "078/103",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M6a/050690_P_ZURUGGU.jpg",
+   "id": "50690",
+   "stage": "たね",
+   "hp": 80,
+   "type": "悪",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "けちをつける",
+     "cost": [
+      "悪"
+     ],
+     "damage": "",
+     "effect": "相手は相手自身の手札をすべて山札にもどして切る。その後、相手は山札を4枚引く。"
+    },
+    {
+     "name": "どつく",
+     "cost": [
+      "悪",
+      "無"
+     ],
+     "damage": "30",
+     "effect": ""
+    }
+   ],
+   "weakness": "草×2",
+   "resistance": "",
+   "retreat": 2,
+   "detail": true
+  },
   "50691": {
    "name": "イベルタル",
    "set": "M6a",
@@ -57898,6 +58005,33 @@
     }
    ],
    "weakness": "炎×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
+  "50802": {
+   "name": "ケロマツ",
+   "set": "M-P",
+   "number": "118/M-P",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M-P/050802_P_KEROMATSU.jpg",
+   "id": "50802",
+   "stage": "たね",
+   "hp": 70,
+   "type": "水",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "はたく",
+     "cost": [
+      "無",
+      "無"
+     ],
+     "damage": "20",
+     "effect": ""
+    }
+   ],
+   "weakness": "雷×2",
    "resistance": "",
    "retreat": 1,
    "detail": true
