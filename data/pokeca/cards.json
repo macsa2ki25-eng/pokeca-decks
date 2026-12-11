@@ -1,5 +1,5 @@
 {
- "count": 2740,
+ "count": 2752,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -320,6 +320,16 @@
    "section": "エネルギー",
    "image": "/assets/images/card_images/large/LP/025290_E_AKUENERUGI.gif",
    "id": "25290",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
+  "25291": {
+   "name": "基本鋼エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/LP/025291_E_KOUENERUGI.gif",
+   "id": "25291",
    "type": "",
    "abilities": [],
    "attacks": [],
@@ -882,6 +892,17 @@
    "text": "このカードは、自分の手札を2枚トラッシュしなければ使えない。自分の山札からポケモンを1枚選び、相手に見せてから、手札に加える。そして山札を切る。",
    "section": "グッズ",
    "image": "/assets/images/card_images/large/KK/028662_T_HAIPABORU.jpg",
+   "detail": true
+  },
+  "28663": {
+   "name": "ふしぎなアメ",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/KK/028663_T_FUSHIGINAAME.jpg",
+   "id": "28663",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分のたねポケモン1匹から進化する1進化の上の2進化ポケモンを、手札から1枚選び、そのたねポケモンにのせて進化させる。[最初の自分の番と、この番出したばかりのたねポケモンには使えない。]",
    "detail": true
   },
   "28784": {
@@ -1675,6 +1696,17 @@
    "text": "自分の場のポケモンについている基本エネルギーを1個、自分の別のポケモンにつけ替える。",
    "section": "グッズ",
    "image": "/assets/images/card_images/large/SMA/033161_T_ENERUGITSUKEKAE.jpg",
+   "detail": true
+  },
+  "33164": {
+   "name": "クラッシュハンマー",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/SMA/033164_T_KURASSHUHANMA.jpg",
+   "id": "33164",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "コインを1回投げオモテなら、相手の場のポケモンについているエネルギーを、1個トラッシュする。",
    "detail": true
   },
   "33168": {
@@ -8268,6 +8300,16 @@
    "image": "/assets/images/card_images/large/XY-P/045652_E_KIHONMIZUENERUGI.jpg",
    "detail": true
   },
+  "45653": {
+   "name": "基本雷エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/XY-P/045653_E_KIHONKAMINARIENERUGI.jpg",
+   "id": "45653",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "45654": {
    "id": "45654",
    "name": "基本超エネルギー",
@@ -10142,6 +10184,42 @@
    "image": "/assets/images/card_images/large/SV6/045854_P_SHIXYARITATSU.jpg",
    "detail": true
   },
+  "45855": {
+   "name": "ラッキー",
+   "set": "SV6",
+   "number": "113/101",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/SV6/045855_P_RAKKI.jpg",
+   "id": "45855",
+   "stage": "たね",
+   "hp": 120,
+   "type": "無",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ラッキーアタッチ",
+     "cost": [
+      "無"
+     ],
+     "damage": "",
+     "effect": "自分の手札から基本エネルギーを1枚選び、自分のポケモンにつける。"
+    },
+    {
+     "name": "そこぢから",
+     "cost": [
+      "無",
+      "無",
+      "無"
+     ],
+     "damage": "80",
+     "effect": "次の自分の番、このポケモンはワザが使えない。"
+    }
+   ],
+   "weakness": "闘×2",
+   "resistance": "",
+   "retreat": 2,
+   "detail": true
+  },
   "45856": {
    "id": "45856",
    "name": "オーガポン みどりのめんex",
@@ -10314,6 +10392,41 @@
    "number": "120/101",
    "section": "ポケモン",
    "image": "/assets/images/card_images/large/SV6/045862_P_DORAPARUTOEX.jpg",
+   "detail": true
+  },
+  "45863": {
+   "name": "ハピナスex",
+   "set": "SV6",
+   "number": "121/101",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/SV6/045863_P_HAPINASUEX.jpg",
+   "id": "45863",
+   "stage": "1 進化",
+   "hp": 300,
+   "type": "無",
+   "abilities": [
+    {
+     "name": "ハッピースイッチ",
+     "cost": [],
+     "damage": "",
+     "effect": "自分の番に1回使える。自分の場のポケモンについている基本エネルギーを1個選び、自分の別のポケモンにつけ替える。"
+    }
+   ],
+   "attacks": [
+    {
+     "name": "おんがえし",
+     "cost": [
+      "無",
+      "無",
+      "無"
+     ],
+     "damage": "180",
+     "effect": "のぞむなら、自分の手札が6枚になるように、山札を引く。"
+    }
+   ],
+   "weakness": "闘×2",
+   "resistance": "",
+   "retreat": 4,
    "detail": true
   },
   "45864": {
@@ -34993,6 +35106,40 @@
    "retreat": 1,
    "detail": true
   },
+  "48606": {
+   "name": "アサナン",
+   "set": "M2a",
+   "number": "084/193",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M2a/048606_P_ASANAN.jpg",
+   "id": "48606",
+   "stage": "たね",
+   "hp": 70,
+   "type": "闘",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "もってくる",
+     "cost": [
+      "無"
+     ],
+     "damage": "",
+     "effect": "自分の山札を1枚引く。"
+    },
+    {
+     "name": "ひっぱたく",
+     "cost": [
+      "闘"
+     ],
+     "damage": "10",
+     "effect": ""
+    }
+   ],
+   "weakness": "超×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
   "48608": {
    "id": "48608",
    "name": "ルナトーン",
@@ -52574,6 +52721,17 @@
    "image": "/assets/images/card_images/large/M4/050160_T_JIPUSO.jpg",
    "detail": true
   },
+  "50162": {
+   "name": "マチエール",
+   "section": "サポート",
+   "image": "/assets/images/card_images/large/M4/050162_T_MACHIERU.jpg",
+   "id": "50162",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "相手の手札を見て、その中にあるポケモンの枚数ぶん、自分の山札を引く。",
+   "detail": true
+  },
   "50163": {
    "id": "50163",
    "name": "アンジュフラエッテ",
@@ -55603,6 +55761,17 @@
    "image": "/assets/images/card_images/large/M6/050404_T_MREKKUUZAKIXYAPPU.jpg",
    "detail": true
   },
+  "50405": {
+   "name": "MCの盛り上げ",
+   "section": "サポート",
+   "image": "/assets/images/card_images/large/M6/050405_T_EMUSHINOMORIAGE.jpg",
+   "id": "50405",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分の山札を2枚引く。相手のサイドの残り枚数が3枚以下なら、さらに2枚引く。",
+   "detail": true
+  },
   "50406": {
    "id": "50406",
    "name": "ギリー",
@@ -58089,6 +58258,67 @@
    "retreat": 1,
    "detail": true
   },
+  "50836": {
+   "name": "ミニリュウ",
+   "set": "MG",
+   "number": "020/038",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/MG/050836_P_MINIRIXYUU.jpg",
+   "id": "50836",
+   "stage": "たね",
+   "hp": 80,
+   "type": "竜",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ずつき",
+     "cost": [
+      "水",
+      "雷"
+     ],
+     "damage": "30",
+     "effect": ""
+    }
+   ],
+   "weakness": "",
+   "resistance": "",
+   "retreat": 2,
+   "detail": true
+  },
+  "50838": {
+   "name": "ハクリュー",
+   "set": "MG",
+   "number": "021/038",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/MG/050838_P_HAKURIXYU.jpg",
+   "id": "50838",
+   "stage": "1 進化",
+   "hp": 100,
+   "type": "竜",
+   "abilities": [
+    {
+     "name": "しんかのみちびき",
+     "cost": [],
+     "damage": "",
+     "effect": "このポケモンにエネルギーがついているなら、自分の番に1回使える。自分の山札から進化ポケモンを1枚選び、相手に見せて、手札に加える。そして山札を切る。"
+    }
+   ],
+   "attacks": [
+    {
+     "name": "しっぽのムチ",
+     "cost": [
+      "水",
+      "雷"
+     ],
+     "damage": "60",
+     "effect": ""
+    }
+   ],
+   "weakness": "",
+   "resistance": "",
+   "retreat": 2,
+   "detail": true
+  },
   "50843": {
    "name": "ハイパーボール",
    "section": "グッズ",
@@ -58632,6 +58862,42 @@
    ],
    "weakness": "雷×2",
    "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
+  "50884": {
+   "name": "チャーレム",
+   "set": "M7",
+   "number": "029/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050884_P_CHIXYAREMU.jpg",
+   "id": "50884",
+   "stage": "1 進化",
+   "hp": 120,
+   "type": "超",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ヨガパワー",
+     "cost": [
+      "超"
+     ],
+     "damage": "",
+     "effect": "ダメカン3個を、相手のポケモンに好きなようにのせる。"
+    },
+    {
+     "name": "ガッツファイト",
+     "cost": [
+      "無",
+      "無",
+      "無"
+     ],
+     "damage": "140",
+     "effect": "このポケモンにも20ダメージ。"
+    }
+   ],
+   "weakness": "悪×2",
+   "resistance": "闘－30",
    "retreat": 1,
    "detail": true
   },
