@@ -1,5 +1,5 @@
 {
- "count": 2752,
+ "count": 2766,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -118,6 +118,17 @@
    "abilities": [],
    "attacks": [],
    "text": "自分のポケモンの基本エネルギーを1個、自分の別のポケモンにつけ替える。",
+   "detail": true
+  },
+  "23020": {
+   "name": "ポケモンいれかえ",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/DPt3-Sg/023020_T_POKEMONIREKAE.jpg",
+   "id": "23020",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分のバトルポケモン1匹を、自分のベンチポケモンと入れ替える。",
    "detail": true
   },
   "23270": {
@@ -1075,6 +1086,16 @@
    "text": "このカードは、自分の手札を2枚トラッシュしなければ使えない。自分の山札からポケモンを1枚選び、相手に見せてから、手札に加える。そして山札を切る。",
    "detail": true
   },
+  "30952": {
+   "name": "基本炎エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/XYD/030952_E_KIHONHONOOENERUGI.jpg",
+   "id": "30952",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "30967": {
    "name": "基本水エネルギー",
    "section": "エネルギー",
@@ -1917,6 +1938,17 @@
    "attacks": [],
    "section": "エネルギー",
    "image": "/assets/images/card_images/large/SM1p/033283_P_KIHONCHOUENERUGI.jpg",
+   "detail": true
+  },
+  "33299": {
+   "name": "ふしぎなアメ",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/SMP/033299_T_FUSHIGINAAME.jpg",
+   "id": "33299",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分の手札にある2進化ポケモンを1枚、そのポケモンへと進化する自分の場のたねポケモンにのせて進化させる。（最初の自分の番と、この番出したばかりのたねポケモンには使えない。）",
    "detail": true
   },
   "33300": {
@@ -2852,6 +2884,16 @@
    "image": "/assets/images/card_images/large/SM12a/037472_E_KIHONMIZUENERUGI.jpg",
    "detail": true
   },
+  "37473": {
+   "name": "基本雷エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/SM12a/037473_E_KIHONKAMINARIENERUGI.jpg",
+   "id": "37473",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "37474": {
    "id": "37474",
    "name": "基本超エネルギー",
@@ -3536,6 +3578,16 @@
    "attacks": [],
    "detail": true
   },
+  "40095": {
+   "name": "基本超エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/S8a/040095_E_KIHONCHIXYOUENERUGI.jpg",
+   "id": "40095",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "40097": {
    "id": "40097",
    "name": "基本悪エネルギー",
@@ -3925,6 +3977,16 @@
    "section": "エネルギー",
    "image": "/assets/images/card_images/large/SI/040888_E_KIHONAKUENERUGI.jpg",
    "id": "40888",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
+  "40889": {
+   "name": "基本鋼エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/SI/040889_E_KIHONHAGANEENERUGI.jpg",
+   "id": "40889",
    "type": "",
    "abilities": [],
    "attacks": [],
@@ -27567,6 +27629,16 @@
    "attacks": [],
    "detail": true
   },
+  "47720": {
+   "name": "基本雷エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/SV-P/047720_E_KIHONKAMINARIENERUGI.jpg",
+   "id": "47720",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "47721": {
    "name": "基本超エネルギー",
    "section": "エネルギー",
@@ -27867,6 +27939,79 @@
    "number": "010/063",
    "section": "ポケモン",
    "image": "/assets/images/card_images/large/M1L/047743_P_ROKON.jpg",
+   "detail": true
+  },
+  "47745": {
+   "name": "ドンメル",
+   "set": "M1L",
+   "number": "012/063",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M1L/047745_P_DONMERU.jpg",
+   "id": "47745",
+   "stage": "たね",
+   "hp": 80,
+   "type": "炎",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "なかまをよぶ",
+     "cost": [
+      "炎"
+     ],
+     "damage": "",
+     "effect": "自分の山札からたねポケモンを2枚まで選び、ベンチに出す。そして山札を切る。"
+    },
+    {
+     "name": "ほのお",
+     "cost": [
+      "炎",
+      "無",
+      "無"
+     ],
+     "damage": "30",
+     "effect": ""
+    }
+   ],
+   "weakness": "水×2",
+   "resistance": "",
+   "retreat": 2,
+   "detail": true
+  },
+  "47746": {
+   "name": "メガバクーダex",
+   "set": "M1L",
+   "number": "013/063",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M1L/047746_P_MBAKUDAEX.jpg",
+   "id": "47746",
+   "stage": "1 進化",
+   "hp": 340,
+   "type": "炎",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "あぶりやき",
+     "cost": [
+      "炎"
+     ],
+     "damage": "80＋",
+     "effect": "相手のバトルポケモンがやけどなら、160ダメージ追加。"
+    },
+    {
+     "name": "ボルケーノメテオ",
+     "cost": [
+      "炎",
+      "無",
+      "無",
+      "無"
+     ],
+     "damage": "280",
+     "effect": "このポケモンについているエネルギーを2個選び、トラッシュする。"
+    }
+   ],
+   "weakness": "水×2",
+   "resistance": "",
+   "retreat": 4,
    "detail": true
   },
   "47749": {
@@ -30181,6 +30326,42 @@
    "text": "自分の山札から進化ポケモンとエネルギーを1枚ずつ選び、相手に見せて、手札に加える。そして山札を切る。",
    "section": "サポート",
    "image": "/assets/images/card_images/large/SV11W/048085_T_TOUKO.jpg",
+   "detail": true
+  },
+  "48126": {
+   "name": "リグレー",
+   "set": "SV11B",
+   "number": "043/086",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/SV11B/048126_P_RIGURE.jpg",
+   "id": "48126",
+   "stage": "たね",
+   "hp": 60,
+   "type": "超",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ちょっとずらす",
+     "cost": [
+      "超"
+     ],
+     "damage": "",
+     "effect": "相手の場のポケモンについているエネルギーを1個選び、相手の別のポケモンにつけ替える。"
+    },
+    {
+     "name": "ビーム",
+     "cost": [
+      "無",
+      "無",
+      "無"
+     ],
+     "damage": "40",
+     "effect": ""
+    }
+   ],
+   "weakness": "悪×2",
+   "resistance": "闘－30",
+   "retreat": 1,
    "detail": true
   },
   "48161": {
@@ -33716,6 +33897,43 @@
    "number": "021/193",
    "section": "ポケモン",
    "image": "/assets/images/card_images/large/M2a/048543_P_HIBIKINOHOUOUEX.jpg",
+   "detail": true
+  },
+  "48545": {
+   "name": "バクーダ",
+   "set": "M2a",
+   "number": "023/193",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M2a/048545_P_BAKUDA.jpg",
+   "id": "48545",
+   "stage": "1 進化",
+   "hp": 140,
+   "type": "炎",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "やけどあぶり",
+     "cost": [
+      "炎"
+     ],
+     "damage": "110",
+     "effect": "相手のバトルポケモンがやけどでないなら、このワザは失敗。"
+    },
+    {
+     "name": "パワースタンプ",
+     "cost": [
+      "炎",
+      "無",
+      "無",
+      "無"
+     ],
+     "damage": "170",
+     "effect": "このポケモンについているエネルギーを2個選び、トラッシュする。"
+    }
+   ],
+   "weakness": "水×2",
+   "resistance": "",
+   "retreat": 3,
    "detail": true
   },
   "48546": {
@@ -49165,6 +49383,32 @@
    "image": "/assets/images/card_images/large/M2a/049864_P_ROKETTODANNOFURIZA.jpg",
    "detail": true
   },
+  "49865": {
+   "name": "ユキワラシ",
+   "set": "M2a",
+   "number": "035/193",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M2a/049865_P_YUKIWARASHI.jpg",
+   "id": "49865",
+   "stage": "たね",
+   "hp": 70,
+   "type": "水",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ひんやり",
+     "cost": [
+      "水"
+     ],
+     "damage": "10",
+     "effect": ""
+    }
+   ],
+   "weakness": "鋼×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
   "49872": {
    "id": "49872",
    "name": "パオジアン",
@@ -54879,6 +55123,17 @@
    "text": "おたがいのバトルポケモン（悪ポケモンをのぞく）を、それぞれこんらんにする。",
    "detail": true
   },
+  "50326": {
+   "name": "ごうかいボム",
+   "section": "ポケモンのどうぐ",
+   "image": "/assets/images/card_images/large/M5/050326_T_GOUKAIBOMU.jpg",
+   "id": "50326",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "このカードをつけているポケモン（「メガシンカex」をのぞく）が、バトル場で相手の「メガシンカex」から「240」以上のワザのダメージを受けたとき、ワザを使ったポケモンにダメカンを12個のせる。その後、このカードをトラッシュする。",
+   "detail": true
+  },
   "50327": {
    "name": "ブレイブバングル",
    "section": "ポケモンのどうぐ",
@@ -59824,6 +60079,16 @@
    "section": "エネルギー",
    "image": "/assets/images/card_images/large/ENE/000008_E_KOUENERUGI.jpg",
    "id": "8",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
+  "9005": {
+   "name": "基本超エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/DPP/009005_E_CHOUENERUGI.jpg",
+   "id": "9005",
    "type": "",
    "abilities": [],
    "attacks": [],
