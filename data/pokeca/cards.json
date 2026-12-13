@@ -1,5 +1,5 @@
 {
- "count": 2766,
+ "count": 2775,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -107,6 +107,17 @@
    "abilities": [],
    "attacks": [],
    "text": "自分の山札の下からカードを7枚見て、ポケモンを1枚選び、相手プレイヤーに見せてから、手札に加える。その後、山札を切る。",
+   "detail": true
+  },
+  "21566": {
+   "name": "ポケモンいれかえ",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/DPt-GBpo/021566_T_POKEMONIREKAE.jpg",
+   "id": "21566",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分のバトルポケモン1匹を、自分のベンチポケモンと入れ替える。",
    "detail": true
   },
   "23018": {
@@ -1191,6 +1202,16 @@
    "image": "/assets/images/card_images/large/MMB-P/031230_E_KIHONAKUENERUGI.jpg",
    "detail": true
   },
+  "31231": {
+   "name": "基本鋼エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/MMB-P/031231_E_KIHONKOUENERUGI.jpg",
+   "id": "31231",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "3124": {
    "name": "ポケモンいれかえ",
    "section": "グッズ",
@@ -1430,6 +1451,26 @@
    "attacks": [],
    "section": "エネルギー",
    "image": "/assets/images/card_images/large/CP4/031998_E_KIHONHONOOENERUGI.jpg",
+   "detail": true
+  },
+  "31999": {
+   "name": "基本水エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/CP4/031999_E_KIHONMIZUENERUGI.jpg",
+   "id": "31999",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
+  "32000": {
+   "name": "基本雷エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/CP4/032000_E_KIHONKAMINARIENERUGI.jpg",
+   "id": "32000",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
    "detail": true
   },
   "32001": {
@@ -7557,6 +7598,41 @@
    "image": "/assets/images/card_images/large/SV5K/045540_T_MATSUBANOKAKUSHIN.jpg",
    "detail": true
   },
+  "45543": {
+   "name": "タケルライコex",
+   "set": "SV5K",
+   "number": "100/071",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/SV5K/045543_P_TAKERURAIKOEX.jpg",
+   "id": "45543",
+   "stage": "たね",
+   "hp": 240,
+   "type": "竜",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "はじけるほうこう",
+     "cost": [
+      "無"
+     ],
+     "damage": "",
+     "effect": "自分の手札をすべてトラッシュし、山札を6枚引く。"
+    },
+    {
+     "name": "きょくらいごう",
+     "cost": [
+      "雷",
+      "闘"
+     ],
+     "damage": "70×",
+     "effect": "自分の場のポケモンについている基本エネルギーを好きなだけトラッシュし、その枚数×70ダメージ。"
+    }
+   ],
+   "weakness": "",
+   "resistance": "",
+   "retreat": 3,
+   "detail": true
+  },
   "45544": {
    "id": "45544",
    "name": "ダーテング",
@@ -8319,6 +8395,17 @@
    "number": "SPEC",
    "section": "ポケモンのどうぐ",
    "image": "/assets/images/card_images/large/SV5a/045642_T_SABAIBUGIPUSU.jpg",
+   "detail": true
+  },
+  "45645": {
+   "name": "エネルギー回収",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/XY-P/045645_T_ENERUGIKAISHIXYUU.jpg",
+   "id": "45645",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分のトラッシュから基本エネルギーを2枚選び、相手に見せてから、手札に加える。",
    "detail": true
   },
   "45646": {
@@ -31070,6 +31157,16 @@
    "image": "/assets/images/card_images/large/M-P/048310_E_KIHONMIZUENERUGI.jpg",
    "detail": true
   },
+  "48312": {
+   "name": "基本超エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/M-P/048312_E_KIHONCHIXYOUENERUGI.jpg",
+   "id": "48312",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "48314": {
    "id": "48314",
    "name": "基本悪エネルギー",
@@ -33225,6 +33322,41 @@
    "number": "099/080",
    "section": "ポケモン",
    "image": "/assets/images/card_images/large/M2/048505_P_ENPERUTOEX.jpg",
+   "detail": true
+  },
+  "48506": {
+   "name": "メガミミロップex",
+   "set": "M2",
+   "number": "100/080",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M2/048506_P_MMIMIROPPUEX.jpg",
+   "id": "48506",
+   "stage": "1 進化",
+   "hp": 330,
+   "type": "無",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "しっぷうづき",
+     "cost": [
+      "無"
+     ],
+     "damage": "60＋",
+     "effect": "この番に、このポケモンがベンチからバトル場に出ていたなら、170ダメージ追加。"
+    },
+    {
+     "name": "スパイクホッパー",
+     "cost": [
+      "無",
+      "無"
+     ],
+     "damage": "160",
+     "effect": "このワザのダメージは、相手のバトルポケモンにかかっている効果を計算しない。"
+    }
+   ],
+   "weakness": "闘×2",
+   "resistance": "",
+   "retreat": 1,
    "detail": true
   },
   "48507": {
@@ -53340,6 +53472,17 @@
    "abilities": [],
    "attacks": [],
    "text": "おたがいの場のポケモンについている「ポケモンのどうぐ」を2枚まで選び、トラッシュする。",
+   "detail": true
+  },
+  "50207": {
+   "name": "AZの安らぎ",
+   "section": "サポート",
+   "image": "/assets/images/card_images/large/M4/050207_T_AZNOYASURAGI.jpg",
+   "id": "50207",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分のバトルポケモンをベンチポケモンと入れ替える。「ポケモンex」をベンチに入れ替えた場合、そのポケモンのHPを「80」回復する。",
    "detail": true
   },
   "50208": {
