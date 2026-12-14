@@ -1,5 +1,5 @@
 {
- "count": 2775,
+ "count": 2783,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -1010,6 +1010,16 @@
    "text": "このカードは、自分の手札を2枚トラッシュしなければ使えない。自分の山札からポケモンを1枚選び、相手に見せてから、手札に加える。そして山札を切る。",
    "section": "グッズ",
    "image": "/assets/images/card_images/large/XYA/030323_T_HAIPABORU.jpg",
+   "detail": true
+  },
+  "30333": {
+   "name": "基本炎エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/XYA/030333_E_KIHONHONOOENERUGI.jpg",
+   "id": "30333",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
    "detail": true
   },
   "30349": {
@@ -7315,6 +7325,17 @@
    "section": "サポート",
    "image": "/assets/images/card_images/large/SVI/045459_T_JIXYAJJIMAN.jpg",
    "id": "45459",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "おたがいのプレイヤーは、それぞれ手札をすべて山札にもどして切る。その後、それぞれ山札を4枚引く。",
+   "detail": true
+  },
+  "45483": {
+   "name": "ジャッジマン",
+   "section": "サポート",
+   "image": "/assets/images/card_images/large/SVI/045483_T_JIXYAJJIMAN.jpg",
+   "id": "45483",
    "type": "",
    "abilities": [],
    "attacks": [],
@@ -21259,6 +21280,78 @@
    "image": "/assets/images/card_images/large/SV9/047077_P_HOPPUNOZASHIANEX.jpg",
    "detail": true
   },
+  "47078": {
+   "name": "タツベイ",
+   "set": "SV9",
+   "number": "070/100",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/SV9/047078_P_TATSUBEI.jpg",
+   "id": "47078",
+   "stage": "たね",
+   "hp": 70,
+   "type": "竜",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "かみつく",
+     "cost": [
+      "無"
+     ],
+     "damage": "10",
+     "effect": ""
+    },
+    {
+     "name": "とつげき",
+     "cost": [
+      "炎",
+      "水"
+     ],
+     "damage": "50",
+     "effect": "このポケモンにも10ダメージ。"
+    }
+   ],
+   "weakness": "",
+   "resistance": "",
+   "retreat": 2,
+   "detail": true
+  },
+  "47079": {
+   "name": "コモルー",
+   "set": "SV9",
+   "number": "071/100",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/SV9/047079_P_KOMORU.jpg",
+   "id": "47079",
+   "stage": "1 進化",
+   "hp": 100,
+   "type": "竜",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ガードプレス",
+     "cost": [
+      "無",
+      "無"
+     ],
+     "damage": "30",
+     "effect": "次の相手の番、このポケモンが受けるワザのダメージは「-30」される。"
+    },
+    {
+     "name": "ヘビーインパクト",
+     "cost": [
+      "炎",
+      "水",
+      "無"
+     ],
+     "damage": "80",
+     "effect": ""
+    }
+   ],
+   "weakness": "",
+   "resistance": "",
+   "retreat": 2,
+   "detail": true
+  },
   "47082": {
    "id": "47082",
    "name": "Nのレシラム",
@@ -27584,6 +27677,81 @@
    "number": "059/086",
    "section": "ポケモン",
    "image": "/assets/images/card_images/large/SV11W/047681_P_ZOROAKU.jpg",
+   "detail": true
+  },
+  "47682": {
+   "name": "モノズ",
+   "set": "SV11W",
+   "number": "060/086",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/SV11W/047682_P_MONOZU.jpg",
+   "id": "47682",
+   "stage": "たね",
+   "hp": 80,
+   "type": "悪",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "のしかかり",
+     "cost": [
+      "無",
+      "無"
+     ],
+     "damage": "20",
+     "effect": "コインを1回投げオモテなら、相手のバトルポケモンをマヒにする。"
+    },
+    {
+     "name": "やみのキバ",
+     "cost": [
+      "悪",
+      "無",
+      "無"
+     ],
+     "damage": "50",
+     "effect": ""
+    }
+   ],
+   "weakness": "草×2",
+   "resistance": "",
+   "retreat": 2,
+   "detail": true
+  },
+  "47683": {
+   "name": "ジヘッド",
+   "set": "SV11W",
+   "number": "061/086",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/SV11W/047683_P_JIHEDDO.jpg",
+   "id": "47683",
+   "stage": "1 進化",
+   "hp": 110,
+   "type": "悪",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ダブルアタック",
+     "cost": [
+      "無",
+      "無"
+     ],
+     "damage": "40×",
+     "effect": "コインを2回投げ、オモテの数×40ダメージ。"
+    },
+    {
+     "name": "しっこくのキバ",
+     "cost": [
+      "悪",
+      "悪",
+      "無",
+      "無"
+     ],
+     "damage": "100",
+     "effect": ""
+    }
+   ],
+   "weakness": "草×2",
+   "resistance": "",
+   "retreat": 3,
    "detail": true
   },
   "47701": {
@@ -56963,6 +57131,16 @@
    "attacks": [],
    "detail": true
   },
+  "50500": {
+   "name": "基本鋼エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/M-P/050500_E_KIHONHAGANEENERUGI.jpg",
+   "id": "50500",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "50527": {
    "name": "ルリリ",
    "set": "M6",
@@ -58108,6 +58286,41 @@
    "weakness": "炎×2",
    "resistance": "草－30",
    "retreat": 1,
+   "detail": true
+  },
+  "50700": {
+   "name": "ボーマンダex",
+   "set": "M6a",
+   "number": "088/103",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M6a/050700_P_BOMANDAIEKKUSU.jpg",
+   "id": "50700",
+   "stage": "2 進化",
+   "hp": 330,
+   "type": "竜",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "とどろくよびごえ",
+     "cost": [
+      "無"
+     ],
+     "damage": "",
+     "effect": "自分のトラッシュから竜ポケモンを3枚まで選び、ベンチに出す。"
+    },
+    {
+     "name": "りゅうのはどう",
+     "cost": [
+      "炎",
+      "水"
+     ],
+     "damage": "240",
+     "effect": "自分の山札を上から2枚トラッシュする。"
+    }
+   ],
+   "weakness": "",
+   "resistance": "",
+   "retreat": 2,
    "detail": true
   },
   "50704": {
