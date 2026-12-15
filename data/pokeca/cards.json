@@ -1,5 +1,5 @@
 {
- "count": 2783,
+ "count": 2785,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -757,6 +757,17 @@
    "abilities": [],
    "attacks": [],
    "text": "自分のたねポケモン1匹から進化する1進化の上の2進化ポケモンを、手札から1枚選び、そのたねポケモンにのせて進化させる。[最初の自分の番と、この番出したばかりのたねポケモンには使えない。]",
+   "detail": true
+  },
+  "28090": {
+   "name": "ツールスクラッパー",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/BWP/028090_T_TSURUSUKURAPPA.jpg",
+   "id": "28090",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "おたがいの場のポケモンについている「ポケモンのどうぐ」を2枚まで選び、トラッシュする。",
    "detail": true
   },
   "28093": {
@@ -3357,6 +3368,17 @@
    "type": "",
    "abilities": [],
    "attacks": [],
+   "detail": true
+  },
+  "38808": {
+   "name": "ツールスクラッパー",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/S4a/038808_T_TSURUSUKURAPPA.jpg",
+   "id": "38808",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "おたがいの場のポケモンについている「ポケモンのどうぐ」を2枚まで選び、トラッシュする。",
    "detail": true
   },
   "38816": {
