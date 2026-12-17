@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T19:00:39+09:00",
-  "count": 2390,
+  "updated_at": "2026-12-17T11:55:12+09:00",
+  "count": 2394,
   "results": [
     {
       "date": "2026-12-14",
@@ -23,6 +23,24 @@
     {
       "date": "2026-12-14",
       "store": "シティリーグ12/16【水】",
+      "rank": 2,
+      "deck_name": "おまつりおんど",
+      "event_type": "city",
+      "prefecture": "",
+      "league": "",
+      "deck_code": "MyyMyX-IHn11H-SyRSME",
+      "image_url": "https://pokecabook.com/wp-content/uploads/2026/12/1_2_MyyMyX-IHn11H-SyRSME.png",
+      "source": "pokecabook",
+      "source_url": "https://pokecabook.com/archives/359613#toc8",
+      "event_url": "https://players.pokemon-card.com/event/detail/1170193/result",
+      "collected_at": "2026-12-17T11:54:26+09:00",
+      "deck_name_guessed": true,
+      "deck_key": "おまつりおんど",
+      "store_key": "シティリーグ12/16水"
+    },
+    {
+      "date": "2026-12-14",
+      "store": "シティリーグ12/16【水】",
       "rank": 1,
       "deck_name": "ドラパルトex",
       "event_type": "city",
@@ -36,6 +54,24 @@
       "collected_at": "2026-12-16T18:59:36+09:00",
       "deck_name_guessed": true,
       "deck_key": "ドラパルトex",
+      "store_key": "シティリーグ12/16水"
+    },
+    {
+      "date": "2026-12-14",
+      "store": "シティリーグ12/16【水】",
+      "rank": 1,
+      "deck_name": "タケルライコex",
+      "event_type": "city",
+      "prefecture": "",
+      "league": "",
+      "deck_code": "8xxxx8-BS1JCX-8JGxYc",
+      "image_url": "https://pokecabook.com/wp-content/uploads/2026/12/1_1_8xxxx8-BS1JCX-8JGxYc.png",
+      "source": "pokecabook",
+      "source_url": "https://pokecabook.com/archives/359613#toc8",
+      "event_url": "https://players.pokemon-card.com/event/detail/1170193/result",
+      "collected_at": "2026-12-17T11:54:26+09:00",
+      "deck_name_guessed": true,
+      "deck_key": "タケルライコex",
       "store_key": "シティリーグ12/16水"
     },
     {
@@ -3150,6 +3186,42 @@
       "collected_at": "2026-12-16T19:00:14+09:00",
       "deck_name_guessed": false,
       "deck_key": "スピアーex",
+      "store_key": ""
+    },
+    {
+      "date": "2026-12-12",
+      "store": "",
+      "rank": 1,
+      "deck_name": "ブリジュラスex",
+      "event_type": "gym",
+      "prefecture": "",
+      "league": "",
+      "deck_code": "n9niLg-6MTRNu-NHLnQg",
+      "image_url": "https://pokecabook.com/wp-content/uploads/2026/12/image-52.png",
+      "source": "deckindex",
+      "source_url": "https://pokecabook.com/archives/145480",
+      "event_url": "",
+      "collected_at": "2026-12-17T11:55:04+09:00",
+      "deck_name_guessed": false,
+      "deck_key": "ブリジュラスex",
+      "store_key": ""
+    },
+    {
+      "date": "2026-12-12",
+      "store": "",
+      "rank": 1,
+      "deck_name": "メガサーナイトex",
+      "event_type": "gym",
+      "prefecture": "",
+      "league": "",
+      "deck_code": "cYc84G-riKHgB-xD8D8x",
+      "image_url": "https://pokecabook.com/wp-content/uploads/2026/12/image-60.png",
+      "source": "deckindex",
+      "source_url": "https://pokecabook.com/archives/33500",
+      "event_url": "",
+      "collected_at": "2026-12-17T11:55:04+09:00",
+      "deck_name_guessed": false,
+      "deck_key": "メガサーナイトex",
       "store_key": ""
     },
     {
