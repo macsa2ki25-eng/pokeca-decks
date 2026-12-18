@@ -1,5 +1,5 @@
 {
- "count": 2785,
+ "count": 2786,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -12971,6 +12971,17 @@
    "weakness": "雷×2",
    "resistance": "闘－30",
    "retreat": 1,
+   "detail": true
+  },
+  "46131": {
+   "name": "ビリオとネア",
+   "section": "サポート",
+   "image": "/assets/images/card_images/large/SV-P/046131_T_BIRIOTONEA.jpg",
+   "id": "46131",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分の山札を2枚引く。その後、自分の手札が10枚以上あるなら、さらに2枚引く。",
    "detail": true
   },
   "46132": {
