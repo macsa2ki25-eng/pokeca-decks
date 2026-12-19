@@ -1,5 +1,5 @@
 {
- "count": 2786,
+ "count": 2787,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -60340,6 +60340,41 @@
     }
    ],
    "weakness": "闘×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
+  "50955": {
+   "name": "ゲッコウガex",
+   "set": "M6a",
+   "number": "125/103",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M6a/050955_P_GEKKOUGAIEKKUSU.jpg",
+   "id": "50955",
+   "stage": "2 進化",
+   "hp": 300,
+   "type": "水",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "おんみつぎり",
+     "cost": [
+      "水"
+     ],
+     "damage": "",
+     "effect": "相手のポケモン1匹に、そのポケモンにのっているダメカンの数×30ダメージ。［ベンチは弱点・抵抗力を計算しない。］"
+    },
+    {
+     "name": "アクアエッジ",
+     "cost": [
+      "水",
+      "水"
+     ],
+     "damage": "160",
+     "effect": ""
+    }
+   ],
+   "weakness": "雷×2",
    "resistance": "",
    "retreat": 1,
    "detail": true
