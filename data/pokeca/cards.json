@@ -1,5 +1,5 @@
 {
- "count": 2787,
+ "count": 2800,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -533,6 +533,26 @@
    "image": "/assets/images/card_images/large/HSm/027060_T_ENERUGITSUKEKAE.jpg",
    "detail": true
   },
+  "27065": {
+   "name": "基本水エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/HSm/027065_E_KIHONMIZUENERUGI.jpg",
+   "id": "27065",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
+  "27066": {
+   "name": "基本超エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/HSm/027066_E_KIHONCHOUENERUGI.jpg",
+   "id": "27066",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "27148": {
    "id": "27148",
    "name": "エネルギー回収",
@@ -672,6 +692,16 @@
    "text": "自分のトラッシュから基本エネルギーを2枚選び、相手に見せてから、手札に加える。",
    "detail": true
   },
+  "27732": {
+   "name": "基本雷エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/HSPp/027732_E_KIHONKAMINARIENERUGI.jpg",
+   "id": "27732",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "27744": {
    "name": "ポケモンいれかえ",
    "section": "グッズ",
@@ -746,6 +776,16 @@
    "text": "自分の山札から基本エネルギーを1枚選び、相手に見せてから、手札に加える。そして山札を切る。",
    "section": "グッズ",
    "image": "/assets/images/card_images/large/KLD/028014_T_ENERUGITENSOU.jpg",
+   "detail": true
+  },
+  "28038": {
+   "name": "基本草エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/HSZt/028038_E_KIHONKUSAENERUGI.jpg",
+   "id": "28038",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
    "detail": true
   },
   "28089": {
@@ -2024,6 +2064,17 @@
    "image": "/assets/images/card_images/large/SMP/033300_T_FUSHIGINAAMEYUUSHOU.jpg",
    "detail": true
   },
+  "33382": {
+   "name": "ハイパーボール",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/SMC/033382_T_HAIPABORU.jpg",
+   "id": "33382",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "このカードは、自分の手札を2枚トラッシュしなければ使えない。自分の山札にあるポケモンを1枚、相手に見せてから、手札に加える。そして山札を切る。",
+   "detail": true
+  },
   "33517": {
    "id": "33517",
    "name": "基本水エネルギー",
@@ -2203,6 +2254,16 @@
    "image": "/assets/images/card_images/large/SMG/034627_T_HAIPABORU.jpg",
    "detail": true
   },
+  "34666": {
+   "name": "基本草エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/ENE/034666_E_KIHONKUSAENERUGI.jpg",
+   "id": "34666",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "34667": {
    "id": "34667",
    "name": "基本炎エネルギー",
@@ -2223,6 +2284,16 @@
    "attacks": [],
    "detail": true
   },
+  "34669": {
+   "name": "基本雷エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/ENE/034669_E_KIHONKAMINARIENERUGI.jpg",
+   "id": "34669",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "34670": {
    "id": "34670",
    "name": "基本超エネルギー",
@@ -2231,6 +2302,16 @@
    "attacks": [],
    "section": "エネルギー",
    "image": "/assets/images/card_images/large/ENE/034670_E_KIHONCHOUENERUGI.jpg",
+   "detail": true
+  },
+  "34671": {
+   "name": "基本闘エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/ENE/034671_E_KIHONTOUENERUGI.jpg",
+   "id": "34671",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
    "detail": true
   },
   "34672": {
@@ -2515,6 +2596,17 @@
    "abilities": [],
    "attacks": [],
    "text": "自分のバトルポケモンをベンチポケモンと入れ替える。",
+   "detail": true
+  },
+  "36243": {
+   "name": "ポケモンキャッチャー",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/SMK/036243_T_POKEMONKYACCHA.jpg",
+   "id": "36243",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "コインを1回投げオモテなら、相手のベンチポケモンを1匹選び、バトルポケモンと入れ替える。",
    "detail": true
   },
   "36307": {
@@ -2986,6 +3078,16 @@
    "image": "/assets/images/card_images/large/SM12a/037476_E_KIHONAKUENERUGI.jpg",
    "detail": true
   },
+  "37477": {
+   "name": "基本鋼エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/SM12a/037477_E_KIHONKOUENERUGI.jpg",
+   "id": "37477",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "37493": {
    "id": "37493",
    "name": "ポケギア3.0",
@@ -3445,6 +3547,17 @@
    "abilities": [],
    "attacks": [],
    "text": "自分の山札を上から7枚見る。その中からサポートを1枚選び、相手に見せて、手札に加える。残りのカードは山札にもどして切る。",
+   "detail": true
+  },
+  "39192": {
+   "name": "エネルギーリサイクル",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/S5R/039192_T_ENERUGIRISAIKURU.jpg",
+   "id": "39192",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分のトラッシュから基本エネルギーを5枚まで選び、相手に見せて、山札にもどして切る。",
    "detail": true
   },
   "39223": {
@@ -3926,6 +4039,17 @@
    "abilities": [],
    "attacks": [],
    "text": "自分の場のポケモンについている基本エネルギーを1個選び、自分の別のポケモンにつけ替える。",
+   "detail": true
+  },
+  "40835": {
+   "name": "エネルギー転送",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/SI/040835_T_ENERUGITENSOU.jpg",
+   "id": "40835",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分の山札から基本エネルギーを1枚選び、相手に見せて、手札に加える。そして山札を切る。",
    "detail": true
   },
   "40836": {
@@ -7218,6 +7342,17 @@
    "abilities": [],
    "attacks": [],
    "text": "自分の山札からポケモンを1枚選び、相手に見せて、手札に加える。そして山札を切る。",
+   "detail": true
+  },
+  "45334": {
+   "name": "ボスの指令",
+   "section": "サポート",
+   "image": "/assets/images/card_images/large/SVHK/045334_T_BOSUNOSHIREI.jpg",
+   "id": "45334",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "相手のベンチポケモンを1匹選び、バトルポケモンと入れ替える。",
    "detail": true
   },
   "45360": {
