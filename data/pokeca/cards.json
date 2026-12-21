@@ -1,5 +1,5 @@
 {
- "count": 2800,
+ "count": 2816,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -660,6 +660,16 @@
    "attacks": [],
    "detail": true
   },
+  "27661": {
+   "name": "基本水エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/BWP/027661_E_KIHONMIZUENERUGI.jpg",
+   "id": "27661",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "27665": {
    "id": "27665",
    "name": "基本炎エネルギー",
@@ -1007,6 +1017,17 @@
    "type": "",
    "abilities": [],
    "attacks": [],
+   "detail": true
+  },
+  "30169": {
+   "name": "ポケモンいれかえ",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/HXY/030169_T_POKEMONIREKAE.jpg",
+   "id": "30169",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分のバトルポケモンをベンチポケモンと入れ替える。",
    "detail": true
   },
   "30197": {
@@ -2433,6 +2454,17 @@
    "image": "/assets/images/card_images/large/SMH/035141_T_FUSHIGINAAME.jpg",
    "detail": true
   },
+  "35142": {
+   "name": "ポケモンいれかえ",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/SMH/035142_T_POKEMONIREKAE.jpg",
+   "id": "35142",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分のバトルポケモンをベンチポケモンと入れ替える。",
+   "detail": true
+  },
   "35143": {
    "id": "35143",
    "name": "ポケモンキャッチャー",
@@ -2541,6 +2573,17 @@
    "abilities": [],
    "attacks": [],
    "text": "おたがいのプレイヤーは、それぞれ手札をすべて山札にもどして切る。その後、それぞれ山札を4枚引く。",
+   "detail": true
+  },
+  "36025": {
+   "name": "ふしぎなアメ",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/SM9/036025_T_FUSHIGINAAME.jpg",
+   "id": "36025",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分の手札にある2進化ポケモンを1枚、そのポケモンへと進化する自分の場のたねポケモンにのせて進化させる。（最初の自分の番と、この番出したばかりのたねポケモンには使えない。）",
    "detail": true
   },
   "36029": {
@@ -5581,6 +5624,16 @@
    "text": "おたがいのプレイヤーは、それぞれ手札をすべて山札にもどして切る。その後、それぞれ山札を4枚引く。",
    "detail": true
   },
+  "44023": {
+   "name": "基本雷エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/WCS23/044023_E_KIHONKAMINARIENERUGI.jpg",
+   "id": "44023",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "44024": {
    "name": "基本闘エネルギー",
    "section": "エネルギー",
@@ -7454,6 +7507,17 @@
    "text": "自分の山札から、HPが「70」以下のたねポケモンを2枚まで選び、ベンチに出す。そして山札を切る。",
    "section": "グッズ",
    "image": "/assets/images/card_images/large/SV-P/045403_T_NAKAYOSHIPOFUIN.jpg",
+   "detail": true
+  },
+  "45435": {
+   "name": "ジャッジマン",
+   "section": "サポート",
+   "image": "/assets/images/card_images/large/SVI/045435_T_JIXYAJJIMAN.jpg",
+   "id": "45435",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "おたがいのプレイヤーは、それぞれ手札をすべて山札にもどして切る。その後、それぞれ山札を4枚引く。",
    "detail": true
   },
   "45440": {
@@ -13306,6 +13370,44 @@
    "number": "115/102",
    "section": "ポケモン",
    "image": "/assets/images/card_images/large/SV7/046163_P_KAMITSUOROCHIEX.jpg",
+   "detail": true
+  },
+  "46164": {
+   "name": "エースバーンex",
+   "set": "SV7",
+   "number": "116/102",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/SV7/046164_P_ESUBANEX.jpg",
+   "id": "46164",
+   "stage": "2 進化",
+   "hp": 320,
+   "type": "炎",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "フレアストライク",
+     "cost": [
+      "炎",
+      "無",
+      "無"
+     ],
+     "damage": "280",
+     "effect": "次の自分の番、このポケモンは「フレアストライク」が使えない。"
+    },
+    {
+     "name": "ガーネットボレー",
+     "cost": [
+      "炎",
+      "闘",
+      "悪"
+     ],
+     "damage": "",
+     "effect": "相手のポケモン1匹に、180ダメージ。［ベンチは弱点・抵抗力を計算しない。］"
+    }
+   ],
+   "weakness": "水×2",
+   "resistance": "",
+   "retreat": 0,
    "detail": true
   },
   "46169": {
@@ -30751,6 +30853,43 @@
    "image": "/assets/images/card_images/large/SV11W/048085_T_TOUKO.jpg",
    "detail": true
   },
+  "48086": {
+   "name": "レシラムex",
+   "set": "SV11W",
+   "number": "174/086",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/SV11W/048086_P_RESHIRAMUEX.jpg",
+   "id": "48086",
+   "stage": "たね",
+   "hp": 230,
+   "type": "炎",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "きりさく",
+     "cost": [
+      "無",
+      "無"
+     ],
+     "damage": "50",
+     "effect": ""
+    },
+    {
+     "name": "ブレイズバースト",
+     "cost": [
+      "炎",
+      "炎",
+      "無"
+     ],
+     "damage": "130＋",
+     "effect": "相手がすでにとったサイドの枚数×50ダメージ追加。このポケモンについているエネルギーを1個選び、トラッシュする。"
+    }
+   ],
+   "weakness": "水×2",
+   "resistance": "",
+   "retreat": 2,
+   "detail": true
+  },
   "48126": {
    "name": "リグレー",
    "set": "SV11B",
@@ -31652,6 +31791,16 @@
    "abilities": [],
    "attacks": [],
    "text": "このカードをつけているポケモン（「ルールを持つポケモン」をのぞく）が使うワザの、相手のバトル場の「ポケモンex」へのダメージは「+30」される。",
+   "detail": true
+  },
+  "48332": {
+   "name": "基本草エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/M-P/048332_E_KIHONKUSAENERUGI.jpg",
+   "id": "48332",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
    "detail": true
   },
   "48333": {
@@ -41135,6 +41284,43 @@
    "image": "/assets/images/card_images/large/MC/049037_P_DESUKAN.jpg",
    "detail": true
   },
+  "49038": {
+   "name": "デスカーン",
+   "set": "MC",
+   "number": "322/742",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/MC/049038_P_DESUKAN.jpg",
+   "id": "49038",
+   "stage": "1 進化",
+   "hp": 120,
+   "type": "超",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "のびるダメカーン",
+     "cost": [
+      "超",
+      "無"
+     ],
+     "damage": "",
+     "effect": "自分のベンチポケモンを1匹選び、選んだポケモンにのっているダメカンをすべて、相手のポケモン1匹にのせ替える。"
+    },
+    {
+     "name": "まどわす",
+     "cost": [
+      "超",
+      "無",
+      "無"
+     ],
+     "damage": "60",
+     "effect": "相手のバトルポケモンをこんらんにする。"
+    }
+   ],
+   "weakness": "悪×2",
+   "resistance": "闘－30",
+   "retreat": 2,
+   "detail": true
+  },
   "49039": {
    "id": "49039",
    "name": "ゴチム",
@@ -49782,6 +49968,32 @@
    "image": "/assets/images/card_images/large/M2a/049860_P_NNOHIHIDARUMA.jpg",
    "detail": true
   },
+  "49861": {
+   "name": "カルボウ",
+   "set": "M2a",
+   "number": "030/193",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M2a/049861_P_KARUBOU.jpg",
+   "id": "49861",
+   "stage": "たね",
+   "hp": 70,
+   "type": "炎",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "おにび",
+     "cost": [
+      "炎"
+     ],
+     "damage": "20",
+     "effect": ""
+    }
+   ],
+   "weakness": "水×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
   "49862": {
    "id": "49862",
    "name": "コダック",
@@ -51500,6 +51712,32 @@
    "text": "自分のバトルポケモンをベンチポケモンと入れ替える。その後、自分の手札が5枚になるように、山札を引く。",
    "section": "サポート",
    "image": "/assets/images/card_images/large/M2a/050009_T_SAFUA.jpg",
+   "detail": true
+  },
+  "50013": {
+   "name": "ヒバニー",
+   "set": "MC",
+   "number": "745/742",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/MC/050013_P_HIBANI.jpg",
+   "id": "50013",
+   "stage": "たね",
+   "hp": 70,
+   "type": "炎",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "でんこうせっか",
+     "cost": [
+      "無"
+     ],
+     "damage": "10＋",
+     "effect": "コインを1回投げオモテなら、10ダメージ追加。"
+    }
+   ],
+   "weakness": "水×2",
+   "resistance": "",
+   "retreat": 1,
    "detail": true
   },
   "50023": {
@@ -57191,6 +57429,16 @@
    "attacks": [],
    "detail": true
   },
+  "50483": {
+   "name": "基本悪エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/M-P/050483_E_KIHONAKUENERUGI.jpg",
+   "id": "50483",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "50486": {
    "name": "ポケパッド",
    "section": "グッズ",
@@ -59011,6 +59259,33 @@
    "retreat": 1,
    "detail": true
   },
+  "50807": {
+   "name": "ヒバニー",
+   "set": "M-P",
+   "number": "123/M-P",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M-P/050807_P_HIBANI.jpg",
+   "id": "50807",
+   "stage": "たね",
+   "hp": 70,
+   "type": "炎",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "にどげり",
+     "cost": [
+      "炎",
+      "無"
+     ],
+     "damage": "20×",
+     "effect": "コインを2回投げ、オモテの数×20ダメージ。"
+    }
+   ],
+   "weakness": "水×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
   "50826": {
    "name": "ゴース",
    "set": "MG",
@@ -59971,6 +60246,77 @@
    "weakness": "超×2",
    "resistance": "",
    "retreat": 1,
+   "detail": true
+  },
+  "50906": {
+   "name": "マーイーカ",
+   "set": "M7",
+   "number": "051/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050906_P_MAIKA.jpg",
+   "id": "50906",
+   "stage": "たね",
+   "hp": 60,
+   "type": "悪",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "つつく",
+     "cost": [
+      "無"
+     ],
+     "damage": "10",
+     "effect": ""
+    },
+    {
+     "name": "たいあたり",
+     "cost": [
+      "無",
+      "無"
+     ],
+     "damage": "20",
+     "effect": ""
+    }
+   ],
+   "weakness": "草×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
+  "50907": {
+   "name": "カラマネロ",
+   "set": "M7",
+   "number": "052/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050907_P_KARAMANERO.jpg",
+   "id": "50907",
+   "stage": "1 進化",
+   "hp": 110,
+   "type": "悪",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "スキルコントロール",
+     "cost": [
+      "無"
+     ],
+     "damage": "",
+     "effect": "相手のバトル場の「メガシンカex」が持つワザを1つ選び、このワザとして使う。"
+    },
+    {
+     "name": "ひっぱたく",
+     "cost": [
+      "無",
+      "無",
+      "無"
+     ],
+     "damage": "80",
+     "effect": ""
+    }
+   ],
+   "weakness": "草×2",
+   "resistance": "",
+   "retreat": 2,
    "detail": true
   },
   "50908": {
