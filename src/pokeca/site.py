@@ -745,6 +745,9 @@ rt{font-size:.5em;font-weight:400;opacity:.75;letter-spacing:0}
 .sec-warn b{color:#B3441E}
 .sec-vs{background:#EEF2FF;border:3px solid #C6D2FF}
 .sec-vs b{color:#3A4FB5}
+.adult{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin:-10px 0 8px;font-size:14px}
+.adult span{color:var(--muted)}
+.adult a{color:var(--ink);font-weight:700;padding:9px 0}
 footer{margin-top:28px;font-size:13px;color:var(--muted);line-height:1.8}
 footer a{color:var(--muted)}
 """
@@ -1399,6 +1402,11 @@ BODY = """
 <div class="wrap">
   <h1>きょうのポケカ</h1>
   <p class="updated" id="updated"></p>
+  <nav class="adult" aria-label="大人向けのページ">
+    <span>大人向け</span>
+    <a href="report.html">シティリーグ週報</a>
+    <a href="consult.html">デッキ相談室</a>
+  </nav>
 
   <div class="sample" id="sample" style="display:none">
     ⚠️ いまは練習用のサンプルデータです。

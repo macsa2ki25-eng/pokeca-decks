@@ -1,7 +1,8 @@
 """シティリーグの優勝・準優勝デッキを集めて子ども向けページを作る CLI。
 
     python -m src.pokeca.cli collect          # 収集して results.json を更新
-    python -m src.pokeca.cli build            # site/index.html を生成
+    python -m src.pokeca.cli build            # site/ のページを全部作る
+    python -m src.pokeca.cli scout-check      # muse が集めた話の形を確かめる
     python -m src.pokeca.cli list --rank 1    # 親がターミナルで確認する用
     python -m src.pokeca.cli rank --days 7    # ランキングを表示
     python -m src.pokeca.cli sample           # サンプルデータを入れて動作確認
@@ -10,11 +11,12 @@
 
 from __future__ import annotations
 
+import json
 import random
 import re
 import sys
 from collections import Counter
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import click
@@ -332,21 +334,77 @@ def cmd_season(do_apply: bool) -> None:
 # ------------------------------------------------------------------
 
 
+def _last_updated() -> str:
+    """結果を集めた日時。「2026/12/21 10:42」"""
+    try:
+        raw = json.loads(RESULTS_FILE.read_text(encoding="utf-8")).get("updated_at", "")
+        return datetime.fromisoformat(raw).strftime("%Y/%m/%d %H:%M")
+    except (OSError, ValueError, AttributeError):
+        return now_jst().strftime("%Y/%m/%d %H:%M")
+
+
+def _load_scout(results, cards):
+    """muse が集めた話。形がおかしいものは、理由を画面に出して飛ばす。"""
+    from src.pokeca import scout
+
+    names, families = scout.known_names(results, cards)
+    return scout.load(names, families, today=now_jst().date().isoformat())
+
+
+def build_adult_pages(results, decklists, cards, folder: Path) -> dict[str, str]:
+    """週報・デッキ相談室・AI向けの資料を作って書き出す。
+
+    Returns:
+        {folder からの道: 中身}。シティリーグの中身がまだ1件も無ければ空
+    """
+    from src.pokeca import brief, consult, report, scout
+
+    updated = _last_updated()
+    notes, problems = _load_scout(results, cards)
+    for text in problems:
+        console.print(f"  [yellow]scout[/yellow] {text}")
+    pages, facts = report.build(
+        results, decklists, cards,
+        today=now_jst().date().isoformat(), updated=updated,
+        notes=notes, readings=scout.load_readings(),
+    )
+    if not facts:
+        return {}
+    files = {
+        **pages,
+        **consult.build(results, decklists, cards, facts, updated=updated),
+        "ai/latest.md": brief.build(facts, cards, updated=updated, notes=notes, problems=problems),
+    }
+    for name, text in files.items():
+        target = folder / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+    # シーズンの区切りで消えた週のページを残さない
+    for old in folder.glob("report-[0-9]*.html"):
+        if old.name not in files:
+            old.unlink()
+    return files
+
+
 @main.command("build")
 @click.option("--out", type=click.Path(path_type=Path), default=None, help="出力先HTML")
 @click.option("--body-only", is_flag=True, help="body の中身だけ出力する")
 def cmd_build(out: Path | None, body_only: bool) -> None:
-    """results.json から子ども向けページを生成する。"""
+    """results.json から全部のページを生成する。
+
+    --out か --body-only を付けたときは、子ども向けページだけを作る。
+    """
     from src.pokeca.cardstore import load_cards, load_decklists
 
     results = load_results()
     is_sample = bool(results) and all(r.source == "sample" for r in results)
+    decklists, cards = load_decklists(), load_cards()
     # デッキの中身をまだ持っていなければ、従来どおり一覧とランキングだけになる
     data = site.build_data(
         results,
         is_sample=is_sample,
-        decklists=load_decklists(),
-        cards=load_cards(),
+        decklists=decklists,
+        cards=cards,
     )
     html = site.build_html(data, standalone=not body_only)
 
@@ -364,6 +422,24 @@ def cmd_build(out: Path | None, body_only: bool) -> None:
         )
     if is_sample:
         console.print("[yellow]※ サンプルデータで生成しています。[/yellow]")
+    if out is None and not body_only and not is_sample:
+        files = build_adult_pages(results, decklists, cards, SITE_DIR)
+        size = sum(len(text.encode("utf-8")) for text in files.values())
+        console.print(f"  週報・相談室・AI向けの資料 {len(files)} 個 ({size:,} バイト)")
+
+
+@main.command("scout-check")
+def cmd_scout_check() -> None:
+    """muse が集めた話 (data/pokeca/scout/*.yaml) の形を確かめる。"""
+    from src.pokeca.cardstore import load_cards
+
+    notes, problems = _load_scout(load_results(), load_cards())
+    for text in problems:
+        console.print(f"[yellow]{text}[/yellow]")
+    blocked = [p for p in problems if "確認:" not in p]
+    console.print(f"載るもの {len(notes)}件 / 直さないと載らないところ {len(blocked)}か所")
+    if blocked:
+        sys.exit(1)
 
 
 # ------------------------------------------------------------------
@@ -1003,8 +1079,6 @@ def cmd_dump_card(card_id: str) -> None:
     デッキの中身とカードの内容は別々の経路。片方が駄目でも、もう片方は
     生きているかもしれないので、分けて確認できるようにしておく。
     """
-    import json
-
     from src.pokeca import http
     from src.pokeca.sources import official_card
 

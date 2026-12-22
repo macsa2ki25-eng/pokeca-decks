@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>シティリーグ週報 10/19〜10/25</title>
+<style>
+/* 週報とデッキ相談室の見た目。
+   子ども向けのトップページ (site.py の STYLE) とは別にしてある。
+   こちらは数字を読むページなので、飾りを減らして表を読みやすくする。
+
+   図の色は、色の見え方がちがう人でも隣どうしを見分けられるか確かめた並び。
+   型の内訳のように色で分けるところは、必ず名前と数字を一緒に出す。 */
+:root{
+  color-scheme:light;
+  --page:#f9f9f9; --surface:#ffffff; --raised:#f4f4f2;
+  --ink:#191919; --ink2:#5c5c5c; --line:#e2e2e0; --axis:#c2c2c2;
+  --brand:#ffb703; --link:#1b64be; --focus:#257de0;
+  --s1:37 125 224; --s2:244 114 48; --s3:0 184 148; --s4:242 166 0; --s0:150 150 146;
+  --up:#006c10; --down:#b32425;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --page:#0b0b0b; --surface:#191919; --raised:#232323;
+    --ink:#efefef; --ink2:#a6a6a6; --line:#333333; --axis:#474747;
+    --link:#84b9f3; --focus:#338ced;
+    --s1:51 140 237; --s2:231 102 36; --s3:0 168 136; --s4:210 142 5; --s0:120 120 116;
+    --up:#53c556; --down:#f08a8a;
+  }
+}
+*{box-sizing:border-box}
+html{background:var(--page);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--page);color:var(--ink);
+  font-family:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN",
+    "Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+  font-size:16px;line-height:1.75;
+}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.top{border-top:5px solid var(--brand);background:var(--surface);border-bottom:1px solid var(--line)}
+.top nav{
+  max-width:760px;margin:0 auto;padding:6px 10px;display:flex;flex-wrap:wrap;gap:2px;
+}
+.top nav a{
+  color:var(--ink2);text-decoration:none;font-size:14px;font-weight:600;
+  padding:9px 8px;border-radius:8px;
+}
+.top nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--brand);border-radius:0}
+main{max-width:760px;margin:0 auto;padding:20px 16px 72px}
+h1{font-size:25px;line-height:1.35;margin:0 0 4px;text-wrap:balance}
+h2{font-size:20px;line-height:1.45;margin:44px 0 6px;text-wrap:balance}
+h3{font-size:17px;line-height:1.5;margin:24px 0 6px}
+h4{font-size:15px;line-height:1.5;margin:20px 0 6px;color:var(--ink)}
+p{margin:0 0 12px}
+.sub{color:var(--ink2);font-size:14px;line-height:1.7;margin:0 0 12px}
+small,.small{font-size:13px;color:var(--ink2)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;margin:0 0 12px;
+}
+.card>:last-child{margin-bottom:0}
+ul.points{margin:0;padding-left:1.2em}
+ul.points li{margin:0 0 8px}
+ul.points li:last-child{margin-bottom:0}
+.tag{
+  display:inline-block;font-size:12px;font-weight:700;line-height:1.5;
+  padding:1px 8px;border-radius:999px;border:1px solid var(--axis);color:var(--ink2);
+  white-space:nowrap;
+}
+.tag.up{color:var(--up);border-color:currentColor}
+.tag.down{color:var(--down);border-color:currentColor}
+.tag.first{background:var(--brand);border-color:var(--brand);color:#2b1d00}
+
+/* --- 週をまたぐ表。どの表も同じ読み方にする: 左が名前、右へ行くほど新しい --- */
+table.weeks{width:100%;border-collapse:separate;border-spacing:2px;margin:0 0 12px;table-layout:fixed}
+table.weeks th{font-weight:600;font-size:14px;line-height:1.4;text-align:left;padding:5px 4px 5px 0;overflow-wrap:anywhere}
+table.weeks thead th{font-size:12px;color:var(--ink2);text-align:center;padding:2px 0;font-weight:500;vertical-align:bottom}
+table.weeks thead th:first-child{text-align:left}
+table.weeks .name{width:var(--name,38%)}
+table.weeks td{
+  text-align:center;padding:5px 2px;border-radius:5px;line-height:1.25;
+  background:rgb(var(--s1) / var(--a,0));font-variant-numeric:tabular-nums;
+}
+table.weeks td b{display:block;font-size:14px}
+table.weeks td span{display:block;font-size:11px;color:var(--ink)}
+table.weeks td.none{background:none;color:var(--ink2)}
+table.weeks td.none b{font-size:13px;white-space:nowrap}
+table.weeks td b.up{color:var(--up)} table.weeks td b.down{color:var(--down)}
+table.weeks th small{font-weight:400;line-height:1.45}
+table.weeks .mark{display:block;font-size:12px;font-weight:700}
+
+/* --- 横棒 (入賞の分布) --- */
+.bars{margin:0 0 8px;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0}
+.bars .n{font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.bars .track{height:16px;position:relative}
+.bars .fill{display:block;height:100%;border-radius:0 4px 4px 0;background:rgb(var(--s1));min-width:2px}
+.bars .v{font-size:14px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;min-width:4em}
+.bars .v b{font-size:15px}
+
+/* --- 型の内訳 (1本を分ける棒) --- */
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px;padding:0;list-style:none;font-size:13px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:rgb(var(--c))}
+.split{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:6px 8px;align-items:center;margin:0 0 12px}
+.split .w{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.split .bar{display:flex;gap:2px;height:28px}
+.split .seg{
+  flex:var(--n) 1 0;min-width:0;background:rgb(var(--c));border-radius:4px;
+  font-size:13px;font-weight:700;line-height:28px;padding-left:7px;color:#fff;white-space:nowrap;
+}
+.split .seg.dark{color:#0b0b0b}
+.c1{--c:var(--s1)} .c2{--c:var(--s2)} .c3{--c:var(--s3)} .c4{--c:var(--s4)} .c0{--c:var(--s0)}
+
+/* --- 決勝の勝ち負け --- */
+.duel{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.duel .n{font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.duel .bar{display:flex;gap:2px;height:14px}
+.duel .bar i{display:block;border-radius:3px;min-width:0}
+.duel .bar .won{background:rgb(var(--s1));flex:var(--n) 1 0}
+.duel .bar .lost{background:rgb(var(--s0) / .45);flex:var(--n) 1 0}
+.duel .v{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.6em;text-align:right}
+
+/* --- デッキごとの折りたたみ --- */
+details.deck{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 10px}
+details.deck>summary{
+  list-style:none;cursor:pointer;padding:11px 16px;border-radius:12px;min-height:48px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:baseline;
+}
+details.deck>summary small{grid-column:1;line-height:1.6}
+details.deck>summary::-webkit-details-marker{display:none}
+details.deck>summary::after{
+  content:"開く";grid-column:2;grid-row:1 / span 2;align-self:center;font-size:14px;color:var(--link);
+}
+details.deck[open]>summary::after{content:"閉じる"}
+details.deck>summary b{font-size:17px;overflow-wrap:anywhere}
+details.deck>.inside{padding:2px 16px 16px;border-top:1px solid var(--line)}
+details.more>summary{cursor:pointer;color:var(--link);font-size:14px;padding:8px 0}
+
+/* --- 実物のデッキ --- */
+.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff;margin:8px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;
+  border-radius:10px;border:1px solid var(--axis);background:var(--surface);color:var(--ink);
+  font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;line-height:1.35;
+}
+.btn.main{background:var(--brand);border-color:var(--brand);color:#2b1d00}
+.fresh{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.fresh li{background:var(--raised);border-radius:8px;padding:4px 10px;font-size:14px;font-weight:600}
+.weeklist{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
+.weeklist a,.weeklist b{
+  display:inline-block;padding:7px 12px;border-radius:8px;border:1px solid var(--line);
+  background:var(--surface);font-size:14px;text-decoration:none;font-variant-numeric:tabular-nums;
+}
+.weeklist b{border-color:var(--ink);font-weight:700}
+.notice{border-left:4px solid var(--brand);background:var(--surface);padding:10px 14px;margin:0 0 16px;font-size:15px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2);line-height:1.8}
+@media (min-width:640px){
+  main{padding-top:28px}
+  h1{font-size:30px}
+  table.weeks .name{width:var(--name-wide,34%)}
+}
+@media print{.top,.actions,details.more>summary{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><nav aria-label="ページ"><a href="index.html">きょうのポケカ</a><a href="report.html" aria-current=page>週報</a><a href="consult.html">デッキ相談室</a></nav></header>
+<main>
+<h1>シティリーグ週報<br>10/19〜10/25</h1>
+<p class="sub">30th CELEBRATION環境で5週目のシティリーグ。優勝6件と準優勝6件。データは2026/12/21 10:42に集めたもの。</p>
+<p class="notice">この週に集まったのは12件だけ。1件で割合が大きく変わるので、割合は参考程度に。</p>
+<div class="card"><ul class="points"><li>一番多かったのは<b>ドラパルトex</b>で7件（58%）。先週は31%。</li><li>ほかに入賞の割合が動いたのは<b>メガドリュウズex</b>（3% → 3% → 3% → 7%）、<b>メガレックウザex</b>（0% → 3% → 3% → 4%）、<b>ばけがくれ</b>（7% → 3% → 3% → 1%）。まだ偶然でも起こりうる幅なので、来週も見る。</li><li>同じデッキの中で、採用が動いたと言えるカードは無い。</li><li>今までの入賞リストに無かったカードを入れたデッキが2件入賞した（うち優勝1件）。</li><li>同じ60枚で一番多く入賞しているのは<b>カミツオロチex</b>のリスト。この環境で3回、うち優勝1回。</li><li>この環境の決勝で一番よく勝っているのは<b>おまつりおんど</b>（17勝7敗）。入賞が一番多いドラパルトexは、決勝では65勝51敗。</li></ul></div>
+<h2>入賞したデッキの分布</h2>
+<p class="sub">優勝と準優勝、合わせて12件の内訳。使う人が多いデッキは入賞も増えるので、強さの順ではない。</p>
+<ul class="bars"><li><span class="n">ドラパルトex</span><span class="track"><span class="fill" style="width:100.0%" title="優勝4・準優勝3"></span></span><span class="v"><b>7</b> 58%</span></li><li><span class="n">メガドリュウズex</span><span class="track"><span class="fill" style="width:28.6%" title="優勝0・準優勝2"></span></span><span class="v"><b>2</b> 17%</span></li><li><span class="n">タケルライコex</span><span class="track"><span class="fill" style="width:14.3%" title="優勝1・準優勝0"></span></span><span class="v"><b>1</b> 8%</span></li><li><span class="n">メガレックウザex</span><span class="track"><span class="fill" style="width:14.3%" title="優勝0・準優勝1"></span></span><span class="v"><b>1</b> 8%</span></li><li><span class="n">マリィのオーロンゲex</span><span class="track"><span class="fill" style="width:14.3%" title="優勝1・準優勝0"></span></span><span class="v"><b>1</b> 8%</span></li></ul>
+<h3>週ごとの割合</h3>
+<table class="weeks" aria-label="デッキごとの週別の割合" style="--name:29%"><thead><tr><th class="name" scope=col>デッキ</th><th scope=col>9/21〜</th><th scope=col>9/28〜</th><th scope=col>10/5〜</th><th scope=col>10/12〜</th><th scope=col>10/19〜</th></tr></thead><tbody><tr><th scope=row>ドラパルトex</th><td style="--a:0.33"><b>32%</b><span>38/120</span></td><td style="--a:0.31"><b>30%</b><span>44/149</span></td><td style="--a:0.40"><b>38%</b><span>56/146</span></td><td style="--a:0.33"><b>31%</b><span>62/198</span></td><td style="--a:0.42"><b>58%</b><span>7/12</span></td></tr><tr><th scope=row>メガドリュウズex</th><td style="--a:0.03"><b>3%</b><span>3/120</span></td><td style="--a:0.04"><b>3%</b><span>5/149</span></td><td style="--a:0.03"><b>3%</b><span>4/146</span></td><td style="--a:0.07"><b>7%</b><span>13/198</span></td><td style="--a:0.17"><b>17%</b><span>2/12</span></td></tr><tr><th scope=row>タケルライコex</th><td style="--a:0.03"><b>3%</b><span>4/120</span></td><td style="--a:0.03"><b>3%</b><span>4/149</span></td><td style="--a:0.02"><b>2%</b><span>3/146</span></td><td style="--a:0.04"><b>4%</b><span>8/198</span></td><td style="--a:0.09"><b>8%</b><span>1/12</span></td></tr><tr><th scope=row>メガレックウザex</th><td style="--a:0.00"><b>0%</b><span>0/120</span></td><td style="--a:0.03"><b>3%</b><span>4/149</span></td><td style="--a:0.04"><b>3%</b><span>5/146</span></td><td style="--a:0.04"><b>4%</b><span>8/198</span></td><td style="--a:0.09"><b>8%</b><span>1/12</span></td></tr><tr><th scope=row>マリィのオーロンゲex</th><td style="--a:0.03"><b>3%</b><span>4/120</span></td><td style="--a:0.01"><b>1%</b><span>2/149</span></td><td style="--a:0.01"><b>1%</b><span>2/146</span></td><td style="--a:0.00"><b>0%</b><span>0/198</span></td><td style="--a:0.09"><b>8%</b><span>1/12</span></td></tr><tr><th scope=row>おまつりおんど</th><td style="--a:0.03"><b>3%</b><span>4/120</span></td><td style="--a:0.11"><b>11%</b><span>16/149</span></td><td style="--a:0.05"><b>5%</b><span>7/146</span></td><td style="--a:0.05"><b>5%</b><span>9/198</span></td><td style="--a:0.00"><b>0%</b><span>0/12</span></td></tr><tr><th scope=row>メガルカリオex</th><td style="--a:0.04"><b>4%</b><span>5/120</span></td><td style="--a:0.08"><b>7%</b><span>11/149</span></td><td style="--a:0.06"><b>5%</b><span>8/146</span></td><td style="--a:0.05"><b>5%</b><span>10/198</span></td><td style="--a:0.00"><b>0%</b><span>0/12</span></td></tr><tr><th scope=row>Nのゾロアークex</th><td style="--a:0.05"><b>5%</b><span>6/120</span></td><td style="--a:0.05"><b>5%</b><span>7/149</span></td><td style="--a:0.06"><b>6%</b><span>9/146</span></td><td style="--a:0.05"><b>5%</b><span>10/198</span></td><td style="--a:0.00"><b>0%</b><span>0/12</span></td></tr><tr><th scope=row>カミツオロチex</th><td style="--a:0.05"><b>5%</b><span>6/120</span></td><td style="--a:0.04"><b>3%</b><span>5/149</span></td><td style="--a:0.06"><b>6%</b><span>9/146</span></td><td style="--a:0.06"><b>6%</b><span>12/198</span></td><td style="--a:0.00"><b>0%</b><span>0/12</span></td></tr><tr><th scope=row>ヤドキング</th><td style="--a:0.05"><b>5%</b><span>6/120</span></td><td style="--a:0.08"><b>7%</b><span>11/149</span></td><td style="--a:0.04"><b>3%</b><span>5/146</span></td><td style="--a:0.04"><b>4%</b><span>8/198</span></td><td style="--a:0.00"><b>0%</b><span>0/12</span></td></tr><tr><th scope=row>プリズムバレット</th><td style="--a:0.04"><b>4%</b><span>5/120</span></td><td style="--a:0.03"><b>3%</b><span>4/149</span></td><td style="--a:0.04"><b>4%</b><span>6/146</span></td><td style="--a:0.03"><b>3%</b><span>6/198</span></td><td style="--a:0.00"><b>0%</b><span>0/12</span></td></tr><tr><th scope=row>ばけがくれ</th><td style="--a:0.07"><b>7%</b><span>8/120</span></td><td style="--a:0.04"><b>3%</b><span>5/149</span></td><td style="--a:0.04"><b>3%</b><span>5/146</span></td><td style="--a:0.01"><b>1%</b><span>2/198</span></td><td style="--a:0.00"><b>0%</b><span>0/12</span></td></tr></tbody></table>
+<h2>デッキごとに見る</h2>
+<p class="sub">今週5件以上入賞したデッキ。開くと、型の内訳と、入れるかどうかが分かれているカードが出る。</p>
+<details class=deck open><summary><b>ドラパルトex</b><small>7件・58%、先週31%・うち優勝4</small></summary><div class="inside"><h4>型の内訳</h4><ul class=legend><li><i class="c1"></i>バシャーモ型</li><li><i class="c2"></i>ヨノワール型</li><li><i class="c3"></i>ハンマー型</li><li><i class="c4"></i>ノココッチ型</li><li><i class="c0"></i>そのほか</li></ul><div class="split" role="img" aria-label="ドラパルトexの型の内訳。数字は下の表と同じ"><span class="w">9/21〜</span><span class="bar"><span class="seg c1" style="--n:5" title="バシャーモ型 5/38">5</span><span class="seg c2" style="--n:16" title="ヨノワール型 16/38">16</span><span class="seg c3" style="--n:11" title="ハンマー型 11/38">11</span><span class="seg c4 dark" style="--n:6" title="ノココッチ型 6/38">6</span></span><span class="w">9/28〜</span><span class="bar"><span class="seg c1" style="--n:7" title="バシャーモ型 7/44">7</span><span class="seg c2" style="--n:12" title="ヨノワール型 12/44">12</span><span class="seg c3" style="--n:19" title="ハンマー型 19/44">19</span><span class="seg c4 dark" style="--n:6" title="ノココッチ型 6/44">6</span></span><span class="w">10/5〜</span><span class="bar"><span class="seg c1" style="--n:9" title="バシャーモ型 9/56">9</span><span class="seg c2" style="--n:22" title="ヨノワール型 22/56">22</span><span class="seg c3" style="--n:19" title="ハンマー型 19/56">19</span><span class="seg c4 dark" style="--n:4" title="ノココッチ型 4/56"></span><span class="seg c0" style="--n:2" title="そのほか 2/56"></span></span><span class="w">10/12〜</span><span class="bar"><span class="seg c1" style="--n:14" title="バシャーモ型 14/62">14</span><span class="seg c2" style="--n:23" title="ヨノワール型 23/62">23</span><span class="seg c3" style="--n:19" title="ハンマー型 19/62">19</span><span class="seg c4 dark" style="--n:5" title="ノココッチ型 5/62"></span><span class="seg c0" style="--n:1" title="そのほか 1/62"></span></span><span class="w">10/19〜</span><span class="bar"><span class="seg c1" style="--n:1" title="バシャーモ型 1/7">1</span><span class="seg c2" style="--n:2" title="ヨノワール型 2/7">2</span><span class="seg c3" style="--n:3" title="ハンマー型 3/7">3</span><span class="seg c4 dark" style="--n:1" title="ノココッチ型 1/7">1</span></span></div><details class="more"><summary>割合の表と、型の分け方</summary><table class="weeks" aria-label="ドラパルトexの型の内訳" style="--name:29%"><thead><tr><th class="name" scope=col>型</th><th scope=col>9/21〜</th><th scope=col>9/28〜</th><th scope=col>10/5〜</th><th scope=col>10/12〜</th><th scope=col>10/19〜</th></tr></thead><tbody><tr><th scope=row>バシャーモ型</th><td style="--a:0.06"><b>13%</b><span>5/38</span></td><td style="--a:0.07"><b>16%</b><span>7/44</span></td><td style="--a:0.07"><b>16%</b><span>9/56</span></td><td style="--a:0.09"><b>23%</b><span>14/62</span></td><td style="--a:0.06"><b>14%</b><span>1/7</span></td></tr><tr><th scope=row>ヨノワール型</th><td style="--a:0.18"><b>42%</b><span>16/38</span></td><td style="--a:0.11"><b>27%</b><span>12/44</span></td><td style="--a:0.16"><b>39%</b><span>22/56</span></td><td style="--a:0.16"><b>37%</b><span>23/62</span></td><td style="--a:0.12"><b>29%</b><span>2/7</span></td></tr><tr><th scope=row>ハンマー型</th><td style="--a:0.12"><b>29%</b><span>11/38</span></td><td style="--a:0.18"><b>43%</b><span>19/44</span></td><td style="--a:0.14"><b>34%</b><span>19/56</span></td><td style="--a:0.13"><b>31%</b><span>19/62</span></td><td style="--a:0.18"><b>43%</b><span>3/7</span></td></tr><tr><th scope=row>ノココッチ型</th><td style="--a:0.07"><b>16%</b><span>6/38</span></td><td style="--a:0.06"><b>14%</b><span>6/44</span></td><td style="--a:0.03"><b>7%</b><span>4/56</span></td><td style="--a:0.03"><b>8%</b><span>5/62</span></td><td style="--a:0.06"><b>14%</b><span>1/7</span></td></tr><tr><th scope=row>そのほか</th><td style="--a:0.00"><b>0%</b><span>0/38</span></td><td style="--a:0.00"><b>0%</b><span>0/44</span></td><td style="--a:0.01"><b>4%</b><span>2/56</span></td><td style="--a:0.01"><b>2%</b><span>1/62</span></td><td style="--a:0.00"><b>0%</b><span>0/7</span></td></tr></tbody></table><p class="small">上から順に当てはめている: バシャーモ型＝バシャーモex入り、ヨノワール型＝ヨノワール入り、ハンマー型＝クラッシュハンマー3枚以上入り、ノココッチ型＝ノココッチ入り。どれにも合わなければ「そのほか」。</p></details><h4>入れるかどうかが分かれているカード</h4><table class="weeks" style="--name:29%"><thead><tr><th class="name" scope=col>カード</th><th scope=col>9/21〜</th><th scope=col>9/28〜</th><th scope=col>10/5〜</th><th scope=col>10/12〜</th><th scope=col>10/19〜</th></tr></thead><tbody><tr><th scope=row>ふしぎなアメ</th><td style="--a:0.21"><b>50%</b><span>19/38</span></td><td style="--a:0.16"><b>39%</b><span>17/44</span></td><td style="--a:0.24"><b>57%</b><span>32/56</span></td><td style="--a:0.24"><b>56%</b><span>35/62</span></td><td style="--a:0.12"><b>29%</b><span>2/7</span></td></tr><tr><th scope=row>ファイヤー</th><td style="--a:0.13"><b>32%</b><span>12/38</span></td><td style="--a:0.24"><b>57%</b><span>25/44</span></td><td style="--a:0.22"><b>54%</b><span>30/56</span></td><td style="--a:0.23"><b>55%</b><span>34/62</span></td><td style="--a:0.24"><b>57%</b><span>4/7</span></td></tr><tr><th scope=row>ヒカリ</th><td style="--a:0.13"><b>32%</b><span>12/38</span></td><td style="--a:0.20"><b>48%</b><span>21/44</span></td><td style="--a:0.20"><b>46%</b><span>26/56</span></td><td style="--a:0.21"><b>50%</b><span>31/62</span></td><td style="--a:0.24"><b>57%</b><span>4/7</span></td></tr><tr><th scope=row>ノココッチ<br><small>ノコッチも一緒</small></th><td style="--a:0.20"><b>47%</b><span>18/38</span></td><td style="--a:0.23"><b>55%</b><span>24/44</span></td><td style="--a:0.17"><b>41%</b><span>23/56</span></td><td style="--a:0.16"><b>37%</b><span>23/62</span></td><td style="--a:0.18"><b>43%</b><span>3/7</span></td></tr><tr><th scope=row>ロケット団の監視塔</th><td style="--a:0.22"><b>53%</b><span>20/38</span></td><td style="--a:0.25"><b>59%</b><span>26/44</span></td><td style="--a:0.22"><b>52%</b><span>29/56</span></td><td style="--a:0.24"><b>58%</b><span>36/62</span></td><td style="--a:0.24"><b>57%</b><span>4/7</span></td></tr><tr><th scope=row>ジャッジマン</th><td style="--a:0.20"><b>47%</b><span>18/38</span></td><td style="--a:0.21"><b>50%</b><span>22/44</span></td><td style="--a:0.19"><b>45%</b><span>25/56</span></td><td style="--a:0.16"><b>37%</b><span>23/62</span></td><td style="--a:0.12"><b>29%</b><span>2/7</span></td></tr><tr><th scope=row>クラッシュハンマー</th><td style="--a:0.14"><b>34%</b><span>13/38</span></td><td style="--a:0.20"><b>48%</b><span>21/44</span></td><td style="--a:0.17"><b>41%</b><span>23/56</span></td><td style="--a:0.14"><b>34%</b><span>21/62</span></td><td style="--a:0.24"><b>57%</b><span>4/7</span></td></tr></tbody></table><h4>この環境の決勝: 65勝51敗（ほかに同じデッキどうしが27回）</h4><p>型ごとに見ると、バシャーモ型 11勝6敗、ヨノワール型 24勝24敗、ハンマー型 26勝15敗、ノココッチ型 6勝6敗、そのほか 0勝1敗。</p><ul class="points"><li><b>勝ち越し</b>: カミツオロチex 8勝5敗、ヤドキング 7勝4敗、Nのゾロアークex 5勝3敗、タケルライコex 7勝1敗、オリーヴァex 4勝1敗、メガサメハダーex 3勝1敗、シロナのガブリアスex 2勝1敗、メガミミロップex 2勝1敗</li><li><b>負け越し</b>: おまつりおんど 4勝6敗、ばけがくれ 4勝5敗、メガドリュウズex 4勝5敗、メガルカリオex 2勝7敗、ボムフーディン 1勝2敗</li><li><b>五分</b>: メガレックウザex 2勝2敗</li></ul><h4>見本</h4><p class=small>この環境で一番多く入賞している同じ60枚（3回、優勝1回）</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="ドラパルトexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/9LnLLg-hSJb2F-gLngnn.png"><div class="actions"><a class="btn" href="consult.html#code=9LnLLg-hSJb2F-gLngnn">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/9LnLLg-hSJb2F-gLngnn/" target="_blank" rel="noopener">公式で見る</a></div></div></details>
+<h2>初めて入賞した工夫</h2>
+<p class="sub">今シーズン、同じデッキの入賞リストに一度も入っていなかったカードを入れて入賞したデッキ。まだ1件なので「強い」とは言えない。流行る前の工夫も、偶然勝っただけの工夫も混ざっている。</p>
+<div class="card"><h3 style="margin-top:0">マリィのオーロンゲex <span class="tag first">優勝</span></h3><p class="small">10/20（火） 優勝</p><ul class="fresh"><li>ヒカリ ×3</li><li>ノココッチex ×1</li><li>ヒーローマント ×1</li><li>危ない廃墟 ×1</li></ul><p class="small" style="margin-top:8px">これまでの8件には入っていなかった。これまでで一番近い入賞リストとは48枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="マリィのオーロンゲexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/kbFbFF-nf4xlU-kwkFFV.png"><div class="actions"><a class="btn" href="consult.html#code=kbFbFF-nf4xlU-kwkFFV">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/kbFbFF-nf4xlU-kwkFFV/" target="_blank" rel="noopener">公式で見る</a></div></div>
+<div class="card"><h3 style="margin-top:0">ドラパルトex</h3><p class="small">10/20（火） 準優勝</p><ul class="fresh"><li>バシャーモ ×1</li></ul><p class="small" style="margin-top:8px">これまでの200件には入っていなかった。これまでで一番近い入賞リストとは57枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="ドラパルトex＋バシャーモexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/ngnL9i-E3zSUA-nngQgg.png"><div class="actions"><a class="btn" href="consult.html#code=ngnL9i-E3zSUA-nngQgg">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/ngnL9i-E3zSUA-nngQgg/" target="_blank" rel="noopener">公式で見る</a></div></div>
+<h2>みんなが使っている同じ60枚</h2>
+<p class="sub">1枚もちがわない60枚が、この環境で3回以上入賞しているもの。そのまま写して使う人が多い60枚なので、練習の相手に向いている。</p>
+<details class=deck open><summary><b>カミツオロチex</b><small>入賞3回・優勝1回</small></summary><div class="inside"><p class=small>初めて入賞したのは9/27。今週は無し。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="カミツオロチexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/nPgLLg-frWn86-LnN96n.png"><div class="actions"><a class="btn" href="consult.html#code=nPgLLg-frWn86-LnN96n">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/nPgLLg-frWn86-LnN96n/" target="_blank" rel="noopener">公式で見る</a></div></div></details>
+<details class=deck><summary><b>ドラパルトex</b><small>入賞3回・優勝1回</small></summary><div class="inside"><p class=small>初めて入賞したのは9/27。今週は無し。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="ドラパルトexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/9LnLLg-hSJb2F-gLngnn.png"><div class="actions"><a class="btn" href="consult.html#code=9LnLLg-hSJb2F-gLngnn">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/9LnLLg-hSJb2F-gLngnn/" target="_blank" rel="noopener">公式で見る</a></div></div></details>
+<details class=deck><summary><b>ドラパルトex</b><small>入賞3回・優勝0回</small></summary><div class="inside"><p class=small>初めて入賞したのは10/3。今週は無し。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="ドラパルトexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/ppMMRy-TtXDqz-M333Ry.png"><div class="actions"><a class="btn" href="consult.html#code=ppMMRy-TtXDqz-M333Ry">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/ppMMRy-TtXDqz-M333Ry/" target="_blank" rel="noopener">公式で見る</a></div></div></details>
+<h2>決勝の直接対決</h2><p class="sub">優勝と準優勝は決勝で当たっている。この環境の272試合を数えた。同じデッキどうしは除く。決勝まで残ったデッキだけの記録なので、普段の相性とは限らない。相手ごとの成績は、上の「デッキごとに見る」の中にある。</p><div class="duel"><span class="n">ドラパルトex</span><span class="bar" aria-hidden="true"><i class="won" style="--n:65"></i><i class="lost" style="--n:51"></i></span><span class="v">65勝51敗</span></div><div class="duel"><span class="n">Nのゾロアークex</span><span class="bar" aria-hidden="true"><i class="won" style="--n:10"></i><i class="lost" style="--n:17"></i></span><span class="v">10勝17敗</span></div><div class="duel"><span class="n">ヤドキング</span><span class="bar" aria-hidden="true"><i class="won" style="--n:9"></i><i class="lost" style="--n:18"></i></span><span class="v">9勝18敗</span></div><div class="duel"><span class="n">カミツオロチex</span><span class="bar" aria-hidden="true"><i class="won" style="--n:10"></i><i class="lost" style="--n:15"></i></span><span class="v">10勝15敗</span></div><div class="duel"><span class="n">メガルカリオex</span><span class="bar" aria-hidden="true"><i class="won" style="--n:17"></i><i class="lost" style="--n:8"></i></span><span class="v">17勝8敗</span></div><div class="duel"><span class="n">おまつりおんど</span><span class="bar" aria-hidden="true"><i class="won" style="--n:17"></i><i class="lost" style="--n:7"></i></span><span class="v">17勝7敗</span></div><div class="duel"><span class="n">ばけがくれ</span><span class="bar" aria-hidden="true"><i class="won" style="--n:14"></i><i class="lost" style="--n:6"></i></span><span class="v">14勝6敗</span></div><div class="duel"><span class="n">タケルライコex</span><span class="bar" aria-hidden="true"><i class="won" style="--n:4"></i><i class="lost" style="--n:14"></i></span><span class="v">4勝14敗</span></div><div class="duel"><span class="n">メガドリュウズex</span><span class="bar" aria-hidden="true"><i class="won" style="--n:8"></i><i class="lost" style="--n:10"></i></span><span class="v">8勝10敗</span></div><div class="duel"><span class="n">メガレックウザex</span><span class="bar" aria-hidden="true"><i class="won" style="--n:7"></i><i class="lost" style="--n:9"></i></span><span class="v">7勝9敗</span></div><div class="duel"><span class="n">オリーヴァex</span><span class="bar" aria-hidden="true"><i class="won" style="--n:7"></i><i class="lost" style="--n:8"></i></span><span class="v">7勝8敗</span></div><div class="duel"><span class="n">プリズムバレット</span><span class="bar" aria-hidden="true"><i class="won" style="--n:7"></i><i class="lost" style="--n:7"></i></span><span class="v">7勝7敗</span></div>
+<h2>採用の動き</h2>
+<p>同じデッキの中で、今週と「この環境の先週まで」の採用を比べた。基準に達したのは<b>0件</b>。週をでたらめに入れ替えても<b>平均1.2件</b>は出るので、今週は何も動いていない。</p>
+<h2>先週の動きは続いたか</h2><p class="sub">先週「採用が動いた」と出したものの答え合わせ。判定できた0件のうち続いたのは0件。今シーズンの合計では3件中2件（67%）。</p><table class="weeks" style="--name:33%"><thead><tr><th class="name" scope=col>カード</th><th scope=col>それまで</th><th scope=col>先週</th><th scope=col>今週</th><th scope=col>結果</th></tr></thead><tbody><tr><th scope=row>シャリタツ<br><small>Nのゾロアークex</small></th><td style="--a:0.17"><b>41%</b><span>9/22</span></td><td style="--a:0.42"><b>100%</b><span>10/10</span></td><td class="none">–</td><td class="none"><b class="">件数不足</b></td></tr><tr><th scope=row>Nのレシラム<br><small>Nのゾロアークex</small></th><td style="--a:0.40"><b>95%</b><span>21/22</span></td><td style="--a:0.21"><b>50%</b><span>5/10</span></td><td class="none">–</td><td class="none"><b class="">件数不足</b></td></tr><tr><th scope=row>ソルロック（3枚以上）<br><small>メガルカリオex</small></th><td style="--a:0.30"><b>71%</b><span>17/24</span></td><td style="--a:0.08"><b>20%</b><span>2/10</span></td><td class="none">–</td><td class="none"><b class="">件数不足</b></td></tr><tr><th scope=row>アクロマの執念<br><small>ヤドキング</small></th><td style="--a:0.00"><b>0%</b><span>0/22</span></td><td style="--a:0.16"><b>38%</b><span>3/8</span></td><td class="none">–</td><td class="none"><b class="">件数不足</b></td></tr><tr><th scope=row>ボスの指令（3枚以上）<br><small>メガルカリオex</small></th><td style="--a:0.17"><b>42%</b><span>10/24</span></td><td style="--a:0.38"><b>90%</b><span>9/10</span></td><td class="none">–</td><td class="none"><b class="">件数不足</b></td></tr><tr><th scope=row>ハリテヤマ<br><small>マクノシタも一緒</small><br><small>メガルカリオex</small></th><td style="--a:0.28"><b>67%</b><span>16/24</span></td><td style="--a:0.08"><b>20%</b><span>2/10</span></td><td class="none">–</td><td class="none"><b class="">件数不足</b></td></tr><tr><th scope=row>ロケット団のラムダ<br><small>カミツオロチex</small></th><td style="--a:0.15"><b>35%</b><span>7/20</span></td><td style="--a:0.00"><b>0%</b><span>0/12</span></td><td class="none">–</td><td class="none"><b class="">件数不足</b></td></tr><tr><th scope=row>レシラムex<br><small>メガレックウザex</small></th><td style="--a:0.00"><b>0%</b><span>0/9</span></td><td style="--a:0.21"><b>50%</b><span>4/8</span></td><td style="--a:0.00"><b>0%</b><span>0/1</span></td><td class="none"><b class="">件数不足</b></td></tr><tr><th scope=row>ノココッチex<br><small>メガルカリオex</small></th><td style="--a:0.07"><b>17%</b><span>4/24</span></td><td style="--a:0.25"><b>60%</b><span>6/10</span></td><td class="none">–</td><td class="none"><b class="">件数不足</b></td></tr><tr><th scope=row>ハイパーボール（3枚以上）<br><small>Nのゾロアークex</small></th><td style="--a:0.15"><b>36%</b><span>8/22</span></td><td style="--a:0.00"><b>0%</b><span>0/10</span></td><td class="none">–</td><td class="none"><b class="">件数不足</b></td></tr><tr><th scope=row>暗号マニアの解読<br><small>オリーヴァex</small></th><td style="--a:0.21"><b>50%</b><span>5/10</span></td><td style="--a:0.00"><b>0%</b><span>0/7</span></td><td class="none">–</td><td class="none"><b class="">件数不足</b></td></tr><tr><th scope=row>パルデア ケンタロス<br><small>プリズムバレット</small></th><td style="--a:0.22"><b>53%</b><span>8/15</span></td><td style="--a:0.00"><b>0%</b><span>0/6</span></td><td class="none">–</td><td class="none"><b class="">件数不足</b></td></tr></tbody></table><p class="small">先週動いた幅の半分以上が残っていれば「続いた」、それより小さければ「弱まった」。</p>
+<h2>この週報の読み方</h2><div class="card"><ul class="points"><li><b>集めているのは優勝と準優勝だけ。</b>何人が使って何人が負けたかは分からないので、勝率は出せない。</li><li><b>比べるのは同じ環境の中だけ。</b>新しいセットが出た日で区切り、またいで「増えた」とは言わない。</li><li><b>「動いた」の基準。</b>採用率が20ポイント以上変わり、偶然では20回に1回も出ない差だったもの。それでも数百枚を一度に調べているので、偶然で基準に達するものが必ず混ざる。その平均件数を必ず書いている。</li><li><b>デッキ名は中身から決めている。</b>シティリーグの結果には名前が付いていないため、同じシーズンのジムバトルのデッキと比べて名前を付けている。</li></ul></div>
+<h2>ほかの週</h2>
+<p class="small" style="margin:10px 0 4px">ハドウシーカー 発売後</p><ul class="weeklist"><li><a href="report.html">12/14〜</a></li><li><a href="report-2026-12-07.html">12/7〜</a></li><li><a href="report-2026-11-30.html">11/30〜</a></li></ul><p class="small" style="margin:10px 0 4px">30th CELEBRATION 発売後</p><ul class="weeklist"><li><a href="report-2026-11-09.html">11/9〜</a></li><li><a href="report-2026-11-02.html">11/2〜</a></li><li><a href="report-2026-10-26.html">10/26〜</a></li><li><b>10/19〜</b></li><li><a href="report-2026-10-12.html">10/12〜</a></li><li><a href="report-2026-10-05.html">10/5〜</a></li><li><a href="report-2026-09-28.html">9/28〜</a></li><li><a href="report-2026-09-21.html">9/21〜</a></li></ul>
+<footer>データの元は<a href="https://pokecabook.com/" target="_blank" rel="noopener">ポケカブック</a>と<a href="https://www.pokemon-card.com/" target="_blank" rel="noopener">ポケモンカードゲーム公式サイト</a>。デッキの画像は公式サイトのものをその場で読み込んでいる。家族用の個人的なまとめで、公式とは関係ない。</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,158 @@
+/* 週報とデッキ相談室の見た目。
+   子ども向けのトップページ (site.py の STYLE) とは別にしてある。
+   こちらは数字を読むページなので、飾りを減らして表を読みやすくする。
+
+   図の色は、色の見え方がちがう人でも隣どうしを見分けられるか確かめた並び。
+   型の内訳のように色で分けるところは、必ず名前と数字を一緒に出す。 */
+:root{
+  color-scheme:light;
+  --page:#f9f9f9; --surface:#ffffff; --raised:#f4f4f2;
+  --ink:#191919; --ink2:#5c5c5c; --line:#e2e2e0; --axis:#c2c2c2;
+  --brand:#ffb703; --link:#1b64be; --focus:#257de0;
+  --s1:37 125 224; --s2:244 114 48; --s3:0 184 148; --s4:242 166 0; --s0:150 150 146;
+  --up:#006c10; --down:#b32425;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --page:#0b0b0b; --surface:#191919; --raised:#232323;
+    --ink:#efefef; --ink2:#a6a6a6; --line:#333333; --axis:#474747;
+    --link:#84b9f3; --focus:#338ced;
+    --s1:51 140 237; --s2:231 102 36; --s3:0 168 136; --s4:210 142 5; --s0:120 120 116;
+    --up:#53c556; --down:#f08a8a;
+  }
+}
+*{box-sizing:border-box}
+html{background:var(--page);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--page);color:var(--ink);
+  font-family:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN",
+    "Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+  font-size:16px;line-height:1.75;
+}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.top{border-top:5px solid var(--brand);background:var(--surface);border-bottom:1px solid var(--line)}
+.top nav{
+  max-width:760px;margin:0 auto;padding:6px 10px;display:flex;flex-wrap:wrap;gap:2px;
+}
+.top nav a{
+  color:var(--ink2);text-decoration:none;font-size:14px;font-weight:600;
+  padding:9px 8px;border-radius:8px;
+}
+.top nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--brand);border-radius:0}
+main{max-width:760px;margin:0 auto;padding:20px 16px 72px}
+h1{font-size:25px;line-height:1.35;margin:0 0 4px;text-wrap:balance}
+h2{font-size:20px;line-height:1.45;margin:44px 0 6px;text-wrap:balance}
+h3{font-size:17px;line-height:1.5;margin:24px 0 6px}
+h4{font-size:15px;line-height:1.5;margin:20px 0 6px;color:var(--ink)}
+p{margin:0 0 12px}
+.sub{color:var(--ink2);font-size:14px;line-height:1.7;margin:0 0 12px}
+small,.small{font-size:13px;color:var(--ink2)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;margin:0 0 12px;
+}
+.card>:last-child{margin-bottom:0}
+ul.points{margin:0;padding-left:1.2em}
+ul.points li{margin:0 0 8px}
+ul.points li:last-child{margin-bottom:0}
+.tag{
+  display:inline-block;font-size:12px;font-weight:700;line-height:1.5;
+  padding:1px 8px;border-radius:999px;border:1px solid var(--axis);color:var(--ink2);
+  white-space:nowrap;
+}
+.tag.up{color:var(--up);border-color:currentColor}
+.tag.down{color:var(--down);border-color:currentColor}
+.tag.first{background:var(--brand);border-color:var(--brand);color:#2b1d00}
+
+/* --- 週をまたぐ表。どの表も同じ読み方にする: 左が名前、右へ行くほど新しい --- */
+table.weeks{width:100%;border-collapse:separate;border-spacing:2px;margin:0 0 12px;table-layout:fixed}
+table.weeks th{font-weight:600;font-size:14px;line-height:1.4;text-align:left;padding:5px 4px 5px 0;overflow-wrap:anywhere}
+table.weeks thead th{font-size:12px;color:var(--ink2);text-align:center;padding:2px 0;font-weight:500;vertical-align:bottom}
+table.weeks thead th:first-child{text-align:left}
+table.weeks .name{width:var(--name,38%)}
+table.weeks td{
+  text-align:center;padding:5px 2px;border-radius:5px;line-height:1.25;
+  background:rgb(var(--s1) / var(--a,0));font-variant-numeric:tabular-nums;
+}
+table.weeks td b{display:block;font-size:14px}
+table.weeks td span{display:block;font-size:11px;color:var(--ink)}
+table.weeks td.none{background:none;color:var(--ink2)}
+table.weeks td.none b{font-size:13px;white-space:nowrap}
+table.weeks td b.up{color:var(--up)} table.weeks td b.down{color:var(--down)}
+table.weeks th small{font-weight:400;line-height:1.45}
+table.weeks .mark{display:block;font-size:12px;font-weight:700}
+
+/* --- 横棒 (入賞の分布) --- */
+.bars{margin:0 0 8px;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0}
+.bars .n{font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.bars .track{height:16px;position:relative}
+.bars .fill{display:block;height:100%;border-radius:0 4px 4px 0;background:rgb(var(--s1));min-width:2px}
+.bars .v{font-size:14px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;min-width:4em}
+.bars .v b{font-size:15px}
+
+/* --- 型の内訳 (1本を分ける棒) --- */
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px;padding:0;list-style:none;font-size:13px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:rgb(var(--c))}
+.split{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:6px 8px;align-items:center;margin:0 0 12px}
+.split .w{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.split .bar{display:flex;gap:2px;height:28px}
+.split .seg{
+  flex:var(--n) 1 0;min-width:0;background:rgb(var(--c));border-radius:4px;
+  font-size:13px;font-weight:700;line-height:28px;padding-left:7px;color:#fff;white-space:nowrap;
+}
+.split .seg.dark{color:#0b0b0b}
+.c1{--c:var(--s1)} .c2{--c:var(--s2)} .c3{--c:var(--s3)} .c4{--c:var(--s4)} .c0{--c:var(--s0)}
+
+/* --- 決勝の勝ち負け --- */
+.duel{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.duel .n{font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.duel .bar{display:flex;gap:2px;height:14px}
+.duel .bar i{display:block;border-radius:3px;min-width:0}
+.duel .bar .won{background:rgb(var(--s1));flex:var(--n) 1 0}
+.duel .bar .lost{background:rgb(var(--s0) / .45);flex:var(--n) 1 0}
+.duel .v{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.6em;text-align:right}
+
+/* --- デッキごとの折りたたみ --- */
+details.deck{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 10px}
+details.deck>summary{
+  list-style:none;cursor:pointer;padding:11px 16px;border-radius:12px;min-height:48px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:baseline;
+}
+details.deck>summary small{grid-column:1;line-height:1.6}
+details.deck>summary::-webkit-details-marker{display:none}
+details.deck>summary::after{
+  content:"開く";grid-column:2;grid-row:1 / span 2;align-self:center;font-size:14px;color:var(--link);
+}
+details.deck[open]>summary::after{content:"閉じる"}
+details.deck>summary b{font-size:17px;overflow-wrap:anywhere}
+details.deck>.inside{padding:2px 16px 16px;border-top:1px solid var(--line)}
+details.more>summary{cursor:pointer;color:var(--link);font-size:14px;padding:8px 0}
+
+/* --- 実物のデッキ --- */
+.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff;margin:8px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;
+  border-radius:10px;border:1px solid var(--axis);background:var(--surface);color:var(--ink);
+  font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;line-height:1.35;
+}
+.btn.main{background:var(--brand);border-color:var(--brand);color:#2b1d00}
+.fresh{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.fresh li{background:var(--raised);border-radius:8px;padding:4px 10px;font-size:14px;font-weight:600}
+.weeklist{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
+.weeklist a,.weeklist b{
+  display:inline-block;padding:7px 12px;border-radius:8px;border:1px solid var(--line);
+  background:var(--surface);font-size:14px;text-decoration:none;font-variant-numeric:tabular-nums;
+}
+.weeklist b{border-color:var(--ink);font-weight:700}
+.notice{border-left:4px solid var(--brand);background:var(--surface);padding:10px 14px;margin:0 0 16px;font-size:15px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2);line-height:1.8}
+@media (min-width:640px){
+  main{padding-top:28px}
+  h1{font-size:30px}
+  table.weeks .name{width:var(--name-wide,34%)}
+}
+@media print{.top,.actions,details.more>summary{display:none}}

@@ -1,0 +1,66 @@
+# むぎ (muse) が 12/14〜12/20 の週について書いた見立て。
+# もとは site/report.html に文章で書かれていたもの (今は report-muse-2026-12-14.html)。
+# 出典の記事URLが残っていないので、出典はそのレポート自身にしてある。
+# 次の週からは、元の記事のURLを必ず書く (docs/MUSE.md)。
+week: 2026-12-14
+by: muse
+notes:
+  - card: ミアレシティ
+    deck: メガルカリオZex
+    expect: up
+    claim: メタング型の採用率が24%から43%へ急増しているという話。
+    why: 対策のどうぐ外しに強くなる、という理由づけ。
+    source: &report
+      title: むぎの週次レポート
+      url: https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
+      date: 2026-12-21
+
+  - card: バシャーモex
+    deck: ドラパルトex
+    expect: up
+    claim: 型の重心がハンマー型からバシャーモ型へ移りつつあるという話。
+    source: *report
+
+  - card: ヒーローマント
+    expect: up
+    claim: 採用が増え、それに合わせて対策のカードも増えているという話。
+    source: *report
+
+  - card: ツールスクラッパー
+    expect: up
+    claim: ヒーローマントへの対策として増えているという話。
+    source: *report
+
+  - card: メガアブソルZex
+    expect: up
+    claim: 主役としてではなく、ほかのデッキの部品として広がっているという話。
+    source: *report
+
+  - card: コノヨザル
+    expect: up
+    claim: 闘タイプのコノヨザルの採用が増えているという話。
+    source: *report
+
+  - card: ユキメノコ
+    deck: ドラパルトex
+    expect: new
+    claim: 特性を持つポケモン全員にダメカンを乗せて、相手の準備を苦しくする案。
+    source: *report
+
+  - card: ミネズミ
+    expect: new
+    claim: 相手の動きを止める枠。自分のマシマシラも止まるのが難点という話。
+    source: *report
+
+  - card: ドータクン
+    deck: ドラパルトex
+    expect: new
+    claim: しんかジャマーで相手の進化を止めながら、ファントムダイブにつなぐ案。
+    why: 自分の番とバトル場を使うのが重い、という注意つき。
+    source: *report
+
+  - deck: メガルカリオZex
+    expect: none
+    claim: 使う人は減ったが、勝ち残る割合は上がっているという話。
+    why: 優勝と準優勝しか集めていないので、勝ち残る割合はここでは確かめられない。
+    source: *report
