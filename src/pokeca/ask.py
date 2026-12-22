@@ -239,19 +239,21 @@ BOARD = """<h1 class="title" id="title">盤面</h1>
 
 def build(decklists: dict[str, dict], cards: dict[str, dict]) -> dict[str, str]:
     """{site/ からの道: 中身}"""
-    data = json.dumps(
-        {"base": CARD_IMAGE_BASE, "cards": Versions(cards, decklists).rows},
-        ensure_ascii=False, separators=(",", ":"),
-    )
+    from src.pokeca import board  # board はこのファイルの Versions を使う。上で読むと輪になる
+
+    versions = Versions(cards, decklists)
+    data = json.dumps({"base": CARD_IMAGE_BASE, "cards": versions.rows}, ensure_ascii=False, separators=(",", ":"))
     # 中身が変わったときだけ新しい道にする。古い控えを読まれないように
     mark = hashlib.md5(data.encode("utf-8")).hexdigest()[:10]
     sections = json.dumps(list(SECTION_ORDER), ensure_ascii=False)
 
-    def drawn(title: str, body: str, script: str) -> str:
+    sample = json.dumps(board.sample(versions), ensure_ascii=False, separators=(",", ":"))
+
+    def drawn(title: str, body: str, script: str, more: str = "") -> str:
         """カードの材料を読み込んで、アドレスの中身を絵にするページ。"""
         parts = [(report.WEB_DIR / name).read_text(encoding="utf-8") for name in ("cards.js", script)]
         head = f'const CARDS = "data/cards.json?v={mark}", SECTIONS = {sections}, BACK = "{CARD_BACK}";'
-        return report.page(title, "", body + FOOTER, script="\n".join([head, *parts]))
+        return report.page(title, "", body + FOOTER, script="\n".join(filter(None, [head, more, *parts])))
 
     return {
         "data/cards.json": data,
@@ -259,5 +261,5 @@ def build(decklists: dict[str, dict], cards: dict[str, dict]) -> dict[str, str]:
             "Claudeに相談", "consult", CONSULT.replace("__ASK__", ASK_URL), script=CONSULT_SCRIPT
         ),
         "deck.html": drawn("デッキ", DECK, "deck.js"),
-        "board.html": drawn("盤面", BOARD, "board.js"),
+        "board.html": drawn("盤面", BOARD, "board.js", f"const SAMPLE = {sample};"),
     }

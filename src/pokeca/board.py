@@ -262,6 +262,56 @@ def packed(scenes: list[Scene], versions: Versions, *, title: str = "") -> dict:
     }
 
 
+# アドレスに盤面が無いまま board.html を開いたときに見せる。60枚の数も合わせてある
+SAMPLE = """
+- title: いまの盤面
+  me:
+    active: スボミー
+    bench: [ドロンチ A 超, ドラメシヤ B, マシマシラ 悪]
+    hand: [ドラパルトex, ボスの指令, 基本炎エネルギー]
+    prizes: 6
+    deck: 38
+    trash: [なかよしポフィン, ハイパーボール, ハイパーボール, ポケパッド, リーリエの決心, 夜のタンカ]
+  foe:
+    active: スボミー 10
+    bench: [ドロンチ X 炎, ドラメシヤ Y, マシマシラ]
+    hand: 5
+    prizes: 6
+    deck: 40
+    trash: [なかよしポフィン, なかよしポフィン, リーリエの決心]
+- title: この番のあと
+  moves:
+    - ドロンチAの「ていさつしれい」で1枚引く（進化する前に使う）
+    - ドロンチAに炎エネルギーをつけて、ドラパルトexに進化
+    - ボスの指令で、エネルギーのついたドロンチXをバトル場に呼ぶ
+    - スボミーをにげて（エネルギー0個）、ドラパルトexを前に出す
+    - ファントムダイブ。200でドロンチXを倒す。ダメカンは、残り20のスボミーに2個、ドラメシヤYに4個
+    - サイドを2枚取る。相手はマシマシラを前に出した、とします
+  me:
+    active: ドラパルトex A 超炎
+    bench: [スボミー, ドラメシヤ B, マシマシラ 悪]
+    hand: 3
+    prizes: 4
+    deck: 37
+    trash: [なかよしポフィン, ハイパーボール, ハイパーボール, ポケパッド, リーリエの決心, 夜のタンカ, ボスの指令]
+  foe:
+    active: マシマシラ
+    bench: [ドラメシヤ Y 40]
+    hand: 5
+    prizes: 6
+    deck: 40
+    trash: [なかよしポフィン, なかよしポフィン, リーリエの決心, ドロンチ, ドラメシヤ, 基本炎エネルギー, スボミー]
+"""
+
+
+def sample(versions: Versions) -> dict | None:
+    """見本の盤面。使っているカードが一覧から消えたら、出さない。"""
+    try:
+        return packed(read(SAMPLE, versions), versions, title="盤面の見本")
+    except ValueError:
+        return None
+
+
 def link(scenes: list[Scene], versions: Versions, *, title: str = "") -> str:
     """盤面を絵で見せるページのアドレス。中身はすべてアドレスに入っていて、どこにも保存されない。"""
     data = json.dumps(packed(scenes, versions, title=title), ensure_ascii=False, separators=(",", ":"))

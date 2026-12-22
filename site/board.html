@@ -342,6 +342,7 @@ span.face{
 <footer>カードの画像は<a href="https://www.pokemon-card.com/" target="_blank" rel="noopener">公式サイト</a>のものです。家族用の個人的なまとめで、公式とは関係ありません。</footer>
 </main>
 <script>const CARDS = "data/cards.json?v=e590f5d534", SECTIONS = ["ポケモン", "ポケモンのどうぐ", "グッズ", "サポート", "スタジアム", "エネルギー"], BACK = "https://www.pokemon-card.com/assets/images/noimage/poke_ura.jpg";
+const SAMPLE = {"t":"盤面の見本","s":[{"t":"いまの盤面","m":{"a":["46662","","",0,[],""],"b":[["45771","A","超",0,[],""],["45770","B","",0,[],""],["45849","","悪",0,[],""]],"h":["45772","49440","47904"],"p":6,"k":38,"x":["49364","49976","49976","49703","47900","49386"]},"f":{"a":["46662","","",10,[],""],"b":[["45771","X","炎",0,[],""],["45770","Y","",0,[],""],["45849","","",0,[],""]],"h":5,"p":6,"k":40,"x":["49364","49364","47900"]}},{"t":"この番のあと","v":["ドロンチAの「ていさつしれい」で1枚引く（進化する前に使う）","ドロンチAに炎エネルギーをつけて、ドラパルトexに進化","ボスの指令で、エネルギーのついたドロンチXをバトル場に呼ぶ","スボミーをにげて（エネルギー0個）、ドラパルトexを前に出す","ファントムダイブ。200でドロンチXを倒す。ダメカンは、残り20のスボミーに2個、ドラメシヤYに4個","サイドを2枚取る。相手はマシマシラを前に出した、とします"],"m":{"a":["45772","A","超炎",0,[],""],"b":[["46662","","",0,[],""],["45770","B","",0,[],""],["45849","","悪",0,[],""]],"h":3,"p":4,"k":37,"x":["49364","49976","49976","49703","47900","49386","49440"]},"f":{"a":["45849","","",0,[],""],"b":[["45770","Y","",40,[],""]],"h":5,"p":6,"k":40,"x":["49364","49364","47900","45771","45770","47904","46662"]}}]};
 // deck.html と board.html が使う、カードの材料と部品
 const $ = (id) => document.getElementById(id);
 
@@ -524,14 +525,19 @@ const scene = (s) => {
   return box;
 };
 
+const unpack = (code) => {
+  const bytes = Uint8Array.from(atob(code.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));
+};
+
 async function show() {
   const code = /(?:^#|&)b=([\w-]+)/.exec(location.hash)?.[1];
-  if (!code) { $("scenes").textContent = "盤面の中身がありません。"; return; }
-  const bytes = Uint8Array.from(atob(code.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
-  const data = JSON.parse(new TextDecoder().decode(bytes));
+  const data = code ? unpack(code) : SAMPLE;
+  if (!data) { $("scenes").textContent = "盤面の中身がありません。"; return; }
   await loadCards();
   $("title").textContent = document.title = data.t || "盤面";
   $("scenes").replaceChildren(...data.s.map(scene));
+  if (!code) $("scenes").prepend(el("p", "Claudeに「次の一手は？」と聞くと、こういう盤面で答えます。"));
 }
 
 const start = () => show().catch(() => { $("scenes").textContent = "読み込めませんでした。開き直してください。"; });

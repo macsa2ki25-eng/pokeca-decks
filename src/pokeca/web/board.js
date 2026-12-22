@@ -151,14 +151,19 @@ const scene = (s) => {
   return box;
 };
 
+const unpack = (code) => {
+  const bytes = Uint8Array.from(atob(code.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));
+};
+
 async function show() {
   const code = /(?:^#|&)b=([\w-]+)/.exec(location.hash)?.[1];
-  if (!code) { $("scenes").textContent = "盤面の中身がありません。"; return; }
-  const bytes = Uint8Array.from(atob(code.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
-  const data = JSON.parse(new TextDecoder().decode(bytes));
+  const data = code ? unpack(code) : SAMPLE;
+  if (!data) { $("scenes").textContent = "盤面の中身がありません。"; return; }
   await loadCards();
   $("title").textContent = document.title = data.t || "盤面";
   $("scenes").replaceChildren(...data.s.map(scene));
+  if (!code) $("scenes").prepend(el("p", "Claudeに「次の一手は？」と聞くと、こういう盤面で答えます。"));
 }
 
 const start = () => show().catch(() => { $("scenes").textContent = "読み込めませんでした。開き直してください。"; });

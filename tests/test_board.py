@@ -135,6 +135,23 @@ def test_まちがった盤面ではリンクを出さない(tmp_path, monkeypat
     assert result.exit_code == 0 and "board.html#b=" in result.output
 
 
+def test_見本の盤面はおかしいところが無い():
+    cards = [
+        mon("スボミー", hp=30), mon("ドロンチ", "1\xa0進化", 90), mon("ドラメシヤ", hp=70), mon("マシマシラ", hp=110),
+        mon("ドラパルトex", "2\xa0進化", 320), other("ボスの指令", "サポート"), other("リーリエの決心", "サポート"),
+        other("基本炎エネルギー", "エネルギー"),
+        *(other(name, "グッズ") for name in ("なかよしポフィン", "ハイパーボール", "ポケパッド", "夜のタンカ")),
+    ]
+    versions = ask.Versions({str(n): card for n, card in enumerate(cards, 1)}, {})
+    assert [board.problems(s, versions) for s in board.read(board.SAMPLE, versions)] == [[], []]
+    assert board.sample(versions)["t"] == "盤面の見本"
+
+
+def test_見本のカードが一覧から消えてもページは作れる(versions):
+    assert board.sample(versions) is None
+    assert "const SAMPLE = null;" in ask.build({}, CARDS)["board.html"]
+
+
 def test_絵で見せるページの部品がそろっている():
     html = ask.build({}, CARDS)["board.html"]
     script = html[html.index("<script>"):]
