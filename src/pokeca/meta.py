@@ -896,10 +896,14 @@ def type_history(week: Week, family: str, rules: list[dict]) -> list[tuple[str, 
 def type_duels(
     decks: list[Deck], family: str, rules: list[dict]
 ) -> list[tuple[str, int, int]]:
-    """型ごとの決勝の (勝ち, 負け)。同じデッキどうしの決勝は除く。"""
+    """型ごとの決勝の (勝ち, 負け)。
+
+    数えるのは duels() と同じ試合。足し算が合わないと、どちらかが間違いに見える。
+    名前を決められなかったデッキは、実は同じデッキのことがあるので数えない。
+    """
     table: dict[str, list[int]] = {}
     for winner, loser in finals(decks):
-        if winner.family == loser.family:
+        if winner.family == loser.family or UNKNOWN in (winner.family, loser.family):
             continue
         for deck, slot in ((winner, 0), (loser, 1)):
             if deck.family == family:

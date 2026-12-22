@@ -208,6 +208,19 @@ def test_型は名前ではなく中身で決まる():
     assert meta.type_duels(decks_of(league), "ドラパルトex", rules) == [("ハンマー型", 1, 0), ("そのほか", 0, 1)]
 
 
+def test_型ごとの勝敗を足すとデッキの勝敗になる():
+    rules = [{"name": "ハンマー型", "cards": {"クラッシュハンマー": 3}}]
+    league = League()
+    league.final("2026-12-19", "A店", ("ドラパルトex", HAMMER), ("タケルライコex", RAGING))
+    league.final("2026-12-19", "B店", ("タケルライコex", RAGING), ("ドラパルトex", PLAIN))
+    league.final("2026-12-19", "C店", ("ドラパルトex", HAMMER), ("", RAGING))
+    league.final("2026-12-19", "D店", ("", RAGING), ("ドラパルトex", PLAIN))
+    decks = decks_of(league)
+    whole = next(d for d in meta.duels(decks) if d.family == "ドラパルトex")
+    types = meta.type_duels(decks, "ドラパルトex", rules)
+    assert (whole.wins, whole.losses) == (sum(w for _, w, _ in types), sum(x for _, _, x in types))
+
+
 def test_主役はデッキの名前になっているポケモン():
     league = League()
     for _ in range(4):
