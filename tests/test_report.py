@@ -6,7 +6,7 @@ import re
 
 import pytest
 
-from src.pokeca import brief, facts, meta, report, scout
+from src.pokeca import brief, facts, meta, report, scout, study
 from src.pokeca.meta import Environment
 from tests.kit import CARDS, HAMMER, PLAIN, RAGING, League
 
@@ -95,7 +95,8 @@ def test_絵と大きな数字だけで見せる():
         assert not re.search("偶然|検定|基準に達した|採用率", text)
         assert len(text) < 1500
         # 画像が出せないときに、壊れた絵のしるしを残さない
-        assert html.count("<img") == html.count("this.remove()") > 0
+        images = re.findall(r"<img[^>]*>", html)
+        assert images and all("onerror=" in tag for tag in images)
 
 
 def test_順位は見えている数字で付ける():
@@ -158,15 +159,83 @@ def test_人が書いた一言と注目デッキを載せる():
     reading = {
         "headline": "1つめ。 2つめ。",
         "picks": [
-            {"code": code, "text": "ユキメノコが 入った形。"},
-            {"code": "この週に無いコード", "text": "出してはいけない。"},
+            {"code": code, "kind": "ユキメノコ型", "point": "回数を 減らす形。"},
+            {"code": "この週に無いコード", "point": "出してはいけない。"},
         ],
     }
     pages, _ = make(league, readings={"2026-12-14": reading})
     text = words(pages["report.html"])
-    assert "1つめ。2つめ。" in text and "ユキメノコが入った形。" in text
+    assert "1つめ。2つめ。" in text and "回数を減らす形。" in text and "ユキメノコ型" in text
     assert "今週の注目デッキ" in text and "出してはいけない" not in text
     assert "今週の注目デッキ" not in words(pages["report-2026-12-07.html"])
+
+
+def study_of(**pick):
+    """ドラパルトex にユキメノコを足して入賞した週の、注目デッキの分析。"""
+    league = season()
+    usual = next(r.deck_code for r in league.results if r.deck_name == "ドラパルトex")  # ハンマー入り
+    code = league.add("2026-12-19", "ドラパルトex", {**PLAIN, "ユキメノコ": 2, "基本炎エネルギー": 10}, 1, "店")
+    pick = {"code": code, **pick}
+    if "versus" in pick:
+        pick["versus"] = {"code": usual, **pick["versus"]}
+    pages, weeks = make(league, readings={"2026-12-14": {"picks": [pick]}})
+    html = pages["report.html"]
+    return html[html.index("今週の注目デッキ"):], pick, weeks, league
+
+
+def test_入れかえた枚数は60枚をくらべて出す():
+    html, *_ = study_of(versus={"name": "ハンマー型", "text": "ちがいの話。"})
+    text = words(html)
+    assert "ハンマー型との違い ちがいの話。 入れた 4枚 2 2 抜いた 4枚 4" in text
+    swaps = re.findall(r'<div class="swap">.*?</div>', html)
+    assert ['alt="ユキメノコ"' in s for s in swaps] == [True, False]
+    assert ['alt="クラッシュハンマー"' in s for s in swaps] == [False, True]
+
+
+@pytest.mark.parametrize("by, end", [
+    ([["ダイブ", 200], ["6個", 60], ["ユキメノコ", 60]], "倒れる"),
+    ([["ダイブ", 200], ["6個", 60], ["廃墟", 20]], "あと40"),
+])
+def test_倒れるかどうかは計算で出す(by, end):
+    row = {"card": "ドラパルトex", "by": by}  # HP320
+    html, *_ = study_of(strong=[{"title": "見出し", "text": "文。", "hp": [row]}])
+    assert f"ドラパルトex（HP320） {end}" in words(html)
+
+
+def test_効く相手は入賞したデッキの枚数から数える():
+    html, *_ = study_of(works={"title": "効く相手", "what": "特性"})
+    # ドラパルトexのポケモンは、特性を持つドロンチ4枚と、持たないカードが10枚
+    rates = dict(re.findall(r"<li><span>(.*?)</span>.*?<b>(\d+)%</b></li>", html))
+    assert rates == {"ドラパルトex": "29", "タケルライコex": "0"}
+    small = dict(re.findall(r"<li><span>(.*?)</span>.*?<b>(\d+)%</b></li>", study_of(works={"what": "HP80以下"})[0]))
+    assert small["タケルライコex"] == "33"  # 12枚のうち、リオル4枚
+
+
+def test_2枚のカードを並べて見くらべる():
+    html, *_ = study_of(versus={"sides": ["ユキメノコ", "危ない廃墟"], "rows": [["毎回", "1回だけ"]]})
+    assert "ユキメノコ 危ない廃墟 毎回 1回だけ" in words(re.search(r'<div class="sides">.*?</p></div>', html)[0])
+
+
+def test_たたんだところには結論と見出しだけを出しリンクは置かない():
+    html, *_ = study_of(point="結論。", strong=[{"title": "見出し", "text": "くわしい文。", "cards": ["ユキメノコ"]}])
+    top = html[html.index("<summary>"):html.index("</summary>")]
+    assert "結論。" in top and "見出し" in top and "分析を読む" in top
+    assert "くわしい文" not in top and "<a " not in top
+
+
+def test_分析の書きまちがいを知らせる():
+    bad = {"sides": ["ユキメノコ", "無いカード"]}
+    _, pick, weeks, league = study_of(
+        versus=bad, works={"what": "つよさ"}, strong=[{"title": "", "cards": ["まちがい"], "hp": [{"card": "これも"}]}]
+    )
+    decks = {d.code: d for f in weeks for d in f.week.decks}
+    art = report.Pictures.load(list(decks.values()), league.decklists, CARDS)
+    here = {d.code: d for d in weeks[-1].week.decks}
+    found = "\n".join(study.problems("2026-12-14", {"picks": [pick, {"code": "無い"}]}, here, decks, art))
+    for word in ("無いカード", "つよさ", "まちがい", "これも", "この週に無いデッキコード 無い"):
+        assert word in found
+    good = {"code": pick["code"], "strong": [{"cards": ["ユキメノコ"]}]}
+    assert study.problems("2026-12-14", {"picks": [good]}, here, decks, art) == []
 
 
 def test_人が書かない週は初めての組み合わせを出す():

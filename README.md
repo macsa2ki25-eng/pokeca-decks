@@ -39,6 +39,8 @@ Settings > Pages を有効にすると、ここに公開される。
 
 だれが何を受け持つか（自動・muse・Claude・人）は **[docs/MUSE.md](./docs/MUSE.md)** に書いてある。
 
+注目デッキの分析の考え方と、確かめた数字は **[docs/STRENGTH.md](./docs/STRENGTH.md)** にある。
+
 ## 使い方
 
 ```bash

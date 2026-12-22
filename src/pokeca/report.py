@@ -11,7 +11,8 @@
 - カードの絵、大きな数字ひとつ、短い一文だけを出す
 - 表は使わない。検定や偶然の話も書かない
 - 実物のデッキ (公式の画像) を見せる
-- 開いたときに見えるのは、スマホで4画面ぶんくらいまで
+- 順位と相性は、開いたときにスマホで4画面ぶんくらいまで
+- 注目デッキだけは、読んで分かる分析を書く (study.py)。それでも絵と帯を先に出す
 
 絵と画像は公式サイトのものを、その場で読み込む。
 """
@@ -19,17 +20,16 @@
 from __future__ import annotations
 
 import re
-from collections import Counter, defaultdict
-from dataclasses import dataclass, field
 from html import escape as e
 from pathlib import Path
 from urllib.parse import quote
 
 from src.pokeca import facts as facts_
-from src.pokeca import meta, scout
+from src.pokeca import meta, scout, study
 from src.pokeca.facts import MIN_WEEK, SITE_URL, Facts, day, deck_url, span, won
 from src.pokeca.meta import UNKNOWN, Deck, Week
-from src.pokeca.site import ASK_URL, CARD_IMAGE_BASE, CARD_IMAGE_PREFIX, tidy
+from src.pokeca.pictures import Pictures, wording
+from src.pokeca.site import ASK_URL
 from src.pokeca.stats import percent
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
@@ -44,76 +44,8 @@ BEHIND = 3
 
 
 # ------------------------------------------------------------------
-# 絵
+# 名前と、実物のデッキ
 # ------------------------------------------------------------------
-
-
-@dataclass
-class Pictures:
-    """カード名とデッキ名から、公式のカード画像を引く。"""
-
-    of_card: dict[str, str] = field(default_factory=dict)
-    of_deck: dict[str, str] = field(default_factory=dict)
-
-    @classmethod
-    def load(cls, decks: list[Deck], decklists: dict[str, dict], cards: dict[str, dict]) -> Pictures:
-        """同じ名前のカードが何種類もあるときは、一番使われている絵にする。"""
-        used: Counter[str] = Counter()
-        for deck in decklists.values():
-            for card_id, count in deck["cards"]:
-                used[str(card_id)] += count
-        best: dict[str, tuple[int, str]] = {}
-        info: dict[str, dict] = {}
-        for card_id, card in cards.items():
-            name, image = card.get("name") or "", card.get("image") or ""
-            if not name or not image.startswith(CARD_IMAGE_PREFIX):
-                continue
-            if name not in best or used[card_id] > best[name][0]:
-                best[name] = (used[card_id], image[len(CARD_IMAGE_PREFIX):])
-                info[name] = card
-        of_card = {name: CARD_IMAGE_BASE + quote(path) for name, (_, path) in best.items()}
-
-        groups: dict[str, list[Deck]] = defaultdict(list)
-        for d in decks:
-            groups[d.family].append(d)
-        faces = meta.main_pokemon(groups, info)
-        of_deck = {
-            family: of_card[names[0]] for family, names in faces.items() if names and names[0] in of_card
-        }
-        return cls(of_card, of_deck)
-
-    def art(self, url: str) -> str:
-        """カードの絵のところだけを切り抜く。読めなければ、色だけが残る。"""
-        inner = (
-            f'<img src="{e(url)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">'
-            if url else ""
-        )
-        return f'<span class="art">{inner}</span>'
-
-    def deck_art(self, family: str) -> str:
-        return self.art(self.of_deck.get(family, ""))
-
-    def whole(self, name: str, count: int) -> str:
-        """カード1枚をまるごと。下に名前と枚数。"""
-        url = self.of_card.get(name)
-        image = (
-            f'<img src="{e(url)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">'
-            if url else ""
-        )
-        return f"<li>{image}<span>{e(name)}</span><b>×{count}</b></li>"
-
-
-def wording(value, names) -> str:
-    """人が書いた文を整える。
-
-    YAML の折り返しで入った空白を取ると、「オーガポン いどのめんex」のような
-    名前の空白まで消えるので、カード名だけ元に戻す。
-    """
-    text = tidy(str(value or ""))
-    for name in names:
-        if " " in name:
-            text = text.replace(name.replace(" ", ""), name)
-    return text
 
 
 def unbroken(text: str, names: list[str]) -> str:
@@ -290,34 +222,41 @@ def rivals(f: Facts, art: Pictures) -> str:
     )
 
 
-def picks(f: Facts, reading: dict, art: Pictures) -> str:
-    """注目デッキ。人が選んだものがあればそれを、無ければ初めての組み合わせを出す。"""
-    found: list[tuple[Deck, str, list[tuple[str, int]]]] = []
-    fresh = {n.deck.code: n.cards for n in f.novelties}
+def picks(f: Facts, reading: dict, art: Pictures, known: dict[str, Deck]) -> str:
+    """注目デッキ。人が選んだものがあればその分析を、無ければ初めての組み合わせを出す。
+
+    分析は1つでスマホ3画面ぶんある。結論と要点だけを先に見せ、押したら全部が開くようにする。
+    """
     here = {d.code: d for d in f.week.decks}
-    for p in reading.get("picks") or []:
-        deck = here.get(str(p.get("code") or "")) if isinstance(p, dict) else None
-        if deck:
-            found.append((deck, wording(p.get("text"), art.of_card), fresh.get(deck.code, [])))
-    title = "今週の注目デッキ"
-    if not found:
-        title = "初めて入賞した組み合わせ"
-        ranked = sorted(f.novelties, key=lambda n: (n.deck.rank, -n.score))
-        found = [(n.deck, "", n.cards) for n in ranked]
-    if not found:
-        return ""
-    out = [f"<h2>{title}</h2>"]
-    for deck, text, cards in found[:PICKS]:
-        rank = '<span class="badge r1">優勝</span>' if deck.rank == 1 else '<span class="badge r2">準優勝</span>'
-        where = " ".join(x for x in (day(deck.date), deck.prefecture) if x)
-        news = "".join(art.whole(name, n) for name, n in cards[:4])
+    chosen = [
+        (here[str(p["code"])], p) for p in reading.get("picks") or []
+        if isinstance(p, dict) and str(p.get("code")) in here
+    ]
+    out = []
+    if chosen:
+        decks = [*f.week.before, *f.week.decks]
+        for deck, p in chosen[:PICKS]:
+            out.append(
+                f"<article><details><summary>{heading(deck, p.get('kind'))}{study.gist(p, art)}"
+                f'<span class="more">分析を読む</span></summary>'
+                f"{study.render(p, deck, decks, known, art)}{shot(deck)}</details></article>"
+            )
+        return f'<h2>今週の注目デッキ</h2>{"".join(out)}'
+    for n in sorted(f.novelties, key=lambda n: (n.deck.rank, -n.score))[:PICKS]:
+        news = "".join(art.whole(name, count) for name, count in n.cards[:4])
         out.append(
-            f'<article>{rank}<span class="when">{e(where)}</span><h3>{e(deck.family)}</h3>'
-            + (f"<p>{e(text)}</p>" if text else "")
-            + (f'<p class="label">このデッキで初めて入賞したカード</p><ul class="fresh">{news}</ul>' if news else "")
-            + f"{shot(deck)}</article>"
+            f"<article>{heading(n.deck)}"
+            f'<p class="label">このデッキで初めて入賞したカード</p><ul class="fresh">{news}</ul>{shot(n.deck)}</article>'
         )
-    return "".join(out)
+    return f'<h2>初めて入賞した組み合わせ</h2>{"".join(out)}' if out else ""
+
+
+def heading(deck: Deck, kind: str | None = "") -> str:
+    """「優勝 12/17 奈良」と、デッキの名前。"""
+    rank = '<span class="badge r1">優勝</span>' if deck.rank == 1 else '<span class="badge r2">準優勝</span>'
+    where = " ".join(x for x in (day(deck.date), deck.prefecture) if x)
+    kind = f"<small>{e(str(kind))}</small>" if kind else ""
+    return f'{rank}<span class="when">{e(where)}</span><h3>{e(deck.family)}{kind}</h3>'
 
 
 def ideas(f: Facts, notes: list[scout.Note], art: Pictures) -> str:
@@ -350,7 +289,7 @@ FOOTER = (
 
 def render(
     f: Facts, weeks: list[Week], latest: str, art: Pictures,
-    *, notes: list[scout.Note], reading: dict,
+    *, notes: list[scout.Note], reading: dict, known: dict[str, Deck],
 ) -> str:
     state = "" if f.finished else " <small>集計中</small>"
     switch = week_switch(weeks, f.week.start, latest)
@@ -363,7 +302,7 @@ def render(
             f'<p class="lead">{unbroken(headline, [s.family for s in f.named])}</p>' if headline else "",
             ranking(f, art),
             rivals(f, art),
-            picks(f, reading, art),
+            picks(f, reading, art, known),
             ideas(f, notes, art),
             switch,
             FOOTER,
@@ -382,10 +321,12 @@ def build(
         return {}
     weeks = [f.week for f in facts]
     latest = facts_.newest_done(facts).week.start
+    known = {d.code: d for w in weeks for d in w.decks}
     pages = {}
     for f in facts:
         html = render(
-            f, weeks, latest, art, notes=notes or [], reading=(readings or {}).get(f.week.start) or {}
+            f, weeks, latest, art,
+            notes=notes or [], reading=(readings or {}).get(f.week.start) or {}, known=known,
         )
         pages[f"report-{f.week.start}.html"] = html
         if f.week.start == latest:

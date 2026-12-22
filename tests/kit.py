@@ -7,8 +7,7 @@
 from __future__ import annotations
 
 from src.pokeca.models import DeckResult
-
-IMAGE = "https://www.pokemon-card.com/assets/images/card_images/large/"
+from src.pokeca.site import CARD_IMAGE_PREFIX as IMAGE  # 公式のデッキページに書かれている形のまま
 
 
 def mon(name, stage="たね", hp=70, kind="竜", *, weak="", ab=(), at=(("無", "たたく", "10", ""),), set_="M5"):

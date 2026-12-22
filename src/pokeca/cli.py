@@ -361,7 +361,7 @@ def build_adult_pages(results, decklists, cards, folder: Path) -> dict[str, str]
     Returns:
         {folder からの道: 中身}。シティリーグの中身がまだ1件も無ければ空
     """
-    from src.pokeca import ask, brief, facts, report, scout
+    from src.pokeca import ask, brief, facts, report, scout, study
 
     notes, problems = _load_scout(results, cards)
     for text in problems:
@@ -371,10 +371,14 @@ def build_adult_pages(results, decklists, cards, folder: Path) -> dict[str, str]
         return {}
     decks = [d for f in weeks for d in f.week.decks]
     readings = scout.load_readings()
+    art = report.Pictures.load(decks, decklists, cards)
+    known = {d.code: d for d in decks}
+    for f in weeks:
+        here = {d.code: d for d in f.week.decks}
+        for text in study.problems(f.week.start, readings.get(f.week.start) or {}, here, known, art):
+            console.print(f"  [yellow]readings[/yellow] {escape(text)}")
     files = {
-        **report.build(
-            weeks, report.Pictures.load(decks, decklists, cards), notes=notes, readings=readings
-        ),
+        **report.build(weeks, art, notes=notes, readings=readings),
         **ask.build(decklists, cards),
         "ai/latest.md": brief.build(
             weeks, cards, updated=_last_updated(), notes=notes, problems=problems, readings=readings
