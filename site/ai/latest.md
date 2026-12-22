@@ -204,16 +204,16 @@
 
 ## よそで見かけた話と、このサイトの数字
 
-- メタング型の採用率が24%から43%へ急増しているという話。 → 数字にはまだ出ていない [2/11 → 3/17 → 2/10]。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
-- 型の重心がハンマー型からバシャーモ型へ移りつつあるという話。 → 数字にはまだ出ていない [18/46 → 32/47 → 18/42]。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
-- 採用が増え、それに合わせて対策のカードも増えているという話。 → 数字にはまだ出ていない [16/146 → 17/183 → 13/157]。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
-- ヒーローマントへの対策として増えているという話。 → 数字にはまだ出ていない [10/146 → 25/183 → 18/157]。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
-- 主役としてではなく、ほかのデッキの部品として広がっているという話。 → 数字にはまだ出ていない [2/146 → 5/183 → 7/157]。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
-- 闘タイプのコノヨザルの採用が増えているという話。 → 数字にはまだ出ていない [5/146 → 13/183 → 10/157]。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
-- 特性を持つポケモン全員にダメカンを乗せて、相手の準備を苦しくする案。 → この環境で1件が入賞 [0/46 → 0/47 → 1/42]。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
-- 相手の動きを止める枠。自分のマシマシラも止まるのが難点という話。 → この環境で8件が入賞 [2/146 → 4/183 → 2/157]。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
-- しんかジャマーで相手の進化を止めながら、ファントムダイブにつなぐ案。 → まだ1件も入賞していない [0/46 → 0/47 → 0/42]。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
-- 使う人は減ったが、勝ち残る割合は上がっているという話。 → 数字を並べておく [11/146 → 17/183 → 10/157]。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
+- ミアレシティ・メガルカリオZex: メタング型の採用率が24%から43%へ急増しているという話。 → 数字にはまだ出ていない [2/11 → 3/17 → 2/10]。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
+- バシャーモex・ドラパルトex: 型の重心がハンマー型からバシャーモ型へ移りつつあるという話。 → 数字にはまだ出ていない [18/46 → 32/47 → 18/42]。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
+- ヒーローマント: 採用が増え、それに合わせて対策のカードも増えているという話。 → 数字にはまだ出ていない [16/146 → 17/183 → 13/157]。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
+- ツールスクラッパー: ヒーローマントへの対策として増えているという話。 → 数字にはまだ出ていない [10/146 → 25/183 → 18/157]。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
+- メガアブソルZex: 主役としてではなく、ほかのデッキの部品として広がっているという話。 → 数字にはまだ出ていない [2/146 → 5/183 → 7/157]。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
+- コノヨザル: 闘タイプのコノヨザルの採用が増えているという話。 → 数字にはまだ出ていない [5/146 → 13/183 → 10/157]。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
+- ユキメノコ・ドラパルトex: 特性を持つポケモン全員にダメカンを乗せて、相手の準備を苦しくする案。 → この環境で1件が入賞 [0/46 → 0/47 → 1/42]（12/17 奈良 優勝 nLNNgn-hgGgTF-99H9nL）。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
+- ミネズミ: 相手の動きを止める枠。自分のマシマシラも止まるのが難点という話。 → この環境で8件が入賞 [2/146 → 4/183 → 2/157]（12/19 愛媛 優勝 nLiLL6-0IQI9r-n9gn9N、12/13 北海道 優勝 QLQLLn-PW2THp-n9iQnL、12/13 山形 優勝 x884xG-WVCGea-8cxxxx）。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
+- ドータクン・ドラパルトex: しんかジャマーで相手の進化を止めながら、ファントムダイブにつなぐ案。 → 前の環境で1件が入賞していた [0/46 → 0/47 → 0/42]（9/27 熊本 優勝 3y3EEy-fZczTV-ypUpRM）。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
+- メガルカリオZex: 使う人は減ったが、勝ち残る割合は上がっているという話。 → 数字を並べておく [11/146 → 17/183 → 10/157]。出典 https://macsa2ki25-eng.github.io/pokeca-decks/report-muse-2026-12-14.html
 
 ## museへの連絡
 
