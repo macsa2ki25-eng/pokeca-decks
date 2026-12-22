@@ -194,6 +194,61 @@ def test_前の週の話は次の週に答え合わせする(tmp_path):
     assert "その後" in pages["report.html"]
 
 
+def scouted(tmp_path, text, name="2026-12-14.yaml"):
+    (tmp_path / name).write_text(text, encoding="utf-8")
+    return scout.load(["ユキメノコ"], ["ドラパルトex"], today=TODAY, folder=tmp_path)
+
+
+SOURCE = "    source: {title: t, url: 'https://example.com/a', date: 2026-12-18}\n"
+
+
+@pytest.mark.parametrize("claim", [
+    "使い方: 先に置いてから進化する。",
+    "[未確認] 準備を遅らせる案。",
+    '"強い"と"速い"を両立する案。',
+    "#1の相手に当てる案。",
+    "*ダメカン*を乗せる案。",
+])
+def test_文の中の記号で全部を落とさない(tmp_path, claim):
+    notes, problems = scouted(
+        tmp_path,
+        f"week: 2026-12-14\nnotes:\n  - card: ユキメノコ\n    claim: {claim}\n{SOURCE}"
+        f"  - card: ユキメノコ\n    claim: 使い方: 2件め。\n{SOURCE}",
+    )
+    assert problems == []
+    assert [n.claim for n in notes] == [claim, "使い方: 2件め。"]
+
+
+def test_コードの囲いが残っていても読む(tmp_path):
+    notes, problems = scouted(
+        tmp_path, f"```yaml\nweek: 2026-12-14\nnotes:\n  - claim: 話。\n{SOURCE}```\n"
+    )
+    assert problems == [] and len(notes) == 1
+
+
+def test_直してほしい所は行と直し方で伝える(tmp_path):
+    notes, problems = scouted(tmp_path, "week: 2026-12-14\nnotes:\n\t- claim: 話。\n")
+    assert notes == [] and "3行目" in problems[0]
+    _, problems = scouted(tmp_path, "week: 2026-12-14\nnotes: 特になし\n")
+    assert len(problems) == 1 and "並べる" in problems[0]
+    _, problems = scouted(
+        tmp_path, f"week: 2026-12-14\nnotes:\n  - card: [あ, い]\n    claim: 話。\n{SOURCE}"
+    )
+    assert len(problems) == 1 and "2件に分けて" in problems[0]
+
+
+def test_週のまちがいに気づかせる(tmp_path):
+    def written(week):
+        return scouted(tmp_path, f"week: {week}\nnotes:\n  - claim: 話。\n{SOURCE}")
+
+    notes, problems = written("2026-12-21")
+    assert len(notes) == 1 and "まだ終わっていない" in problems[0] and "確認:" in problems[0]
+    notes, problems = written("2026-12-28")
+    assert notes == [] and "まだ来ていない" in problems[0]
+    notes, problems = written("2026-12-14")
+    assert len(notes) == 1 and problems == []
+
+
 def test_週は月曜日で書く(tmp_path):
     (tmp_path / "x.yaml").write_text("week: 2026-12-15\nnotes: []\n", encoding="utf-8")
     (tmp_path / "y.yaml").write_text("week: [\n", encoding="utf-8")

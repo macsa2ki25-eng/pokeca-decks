@@ -124,8 +124,9 @@ dialog{
 }
 dialog::backdrop{background:rgb(0 0 0 / .5)}
 dialog p{font-size:15px;margin:0 0 8px}
-.sheethead{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;margin:0 0 12px}
-.sheethead img{width:100%;border-radius:7px;display:block}
+.sheethead{display:flex;gap:14px;align-items:center;margin:0 0 12px}
+.sheethead>div{flex:1;min-width:0}
+.sheethead img{flex:0 0 120px;width:120px;border-radius:7px;display:block}
 .sheethead h3{margin:0 0 6px}
 .sheethead .step{max-width:170px}
 .sheethead .step button{height:48px;font-size:24px;border:1px solid var(--axis);border-radius:10px}

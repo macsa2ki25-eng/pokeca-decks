@@ -351,7 +351,9 @@ if (typeof document !== "undefined") (function () {
   /* ---- 計算の下ごしらえ ---- */
   const info = (name) => cards[(byName.get(name) || [])[0]];
   const inEnv = (d) => d.date >= env.env.since;
-  const picture = (card) => (card && card.i ? base + card.i : "");
+  /* カードの絵。絵が無いカード (名前だけの札) では何も出さない */
+  const picture = (card, wait = true) => (card && card.i
+    ? `<img src="${esc(base + card.i)}" alt=""${wait ? ' loading="lazy"' : ""} decoding="async" onerror="this.remove()">` : "");
   const place = (d) => `${mdw(d.date)} ${d.rank === 1 ? "優勝" : "準優勝"}${d.pref || d.store ? " " + [d.pref, d.store].filter(Boolean).join(" ") : ""}`;
   const officialUrl = (code) => `https://www.pokemon-card.com/deck/confirm.html/deckID/${encodeURIComponent(code)}/`;
   const shot = (code, name) =>
@@ -510,7 +512,7 @@ if (typeof document !== "undefined") (function () {
     $("faces").innerHTML = shown.map((name) => {
       const f = env.fam[name], card = cards[(f.face || [])[0]];
       return `<button class="face" type="button" data-family="${esc(name)}">` +
-        `<span class="art">${card ? `<img src="${esc(picture(card))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</span>` +
+        `<span class="art">${picture(card)}</span>` +
         `<b>${esc(name)}</b><small>${f.env}件</small></button>`;
     }).join("") + (all || names.length <= 12 ? "" :
       `<button class="face more" type="button" data-all><b>ほかの${names.length - 12}種類も見る</b></button>`);
@@ -559,7 +561,7 @@ if (typeof document !== "undefined") (function () {
     const card = cards[v], was = now.start.get(v) || 0;
     const delta = n !== was ? `<i class="delta">${signed(n - was)}</i>` : "";
     return `<div class="tile${n ? "" : " none"}"><button class="pic" type="button" data-card="${v}" aria-label="${esc(card.n)}の中身を見る">` +
-      `<span class="name">${esc(card.n)}</span><img src="${esc(picture(card))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">${delta}</button>` +
+      `<span class="name">${esc(card.n)}</span>${picture(card)}${delta}</button>` +
       `${extra}${stepper(v, n)}</div>`;
   }
 
@@ -654,7 +656,7 @@ if (typeof document !== "undefined") (function () {
         `</ul><p class="small">濃い行が、いまの枚数。</p>`;
     }
     $("sheetBody").innerHTML =
-      `<div class="sheethead"><img src="${esc(picture(card))}" alt="" onerror="this.remove()"><div><h3>${esc(card.n)}</h3>${stepper(v, n)}</div></div>` +
+      `<div class="sheethead">${picture(card, false)}<div><h3>${esc(card.n)}</h3>${stepper(v, n)}</div></div>` +
       textOf(card).map((t) => `<p>${esc(t)}</p>`).join("") + spread +
       `<div class="actions"><button class="btn" type="button" id="sheetClose">閉じる</button></div>`;
     $("sheet").dataset.v = v;
@@ -666,7 +668,7 @@ if (typeof document !== "undefined") (function () {
   const thumb = (name) => {
     const card = infoHere(name);
     return `<button class="mini" type="button" data-card="${[...now.deck.keys()].find((x) => cards[x].n === name && now.deck.get(x) > 0) ?? versionFor(name)}" aria-label="${esc(name)}の中身を見る">` +
-      `<img src="${esc(picture(card))}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></button>`;
+      `${picture(card)}</button>`;
   };
   const quick = (name, step) => {
     const v = [...now.deck.keys()].find((x) => cards[x].n === name && now.deck.get(x) > 0) ?? versionFor(name);
@@ -795,7 +797,7 @@ if (typeof document !== "undefined") (function () {
       const notes = [];
       if (w.good.length) notes.push(`<span class="up">弱点を突ける: ${w.good.map(esc).join("・")}</span>`);
       if (w.bad.length) notes.push(`<span class="down">弱点を突かれる: ${w.bad.map(esc).join("・")}</span>`);
-      const art = w.main ? `<span class="art"><img src="${esc(picture(w.main))}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>` : `<span class="art"></span>`;
+      const art = `<span class="art">${picture(w.main)}</span>`;
       return `<li><button type="button" data-foe="${esc(name)}">${art}<span class="who"><b>${esc(name)}</b>` +
         `<small>${env.week.same ? `${pct(f.now || 0, env.week.total)}%` : `${f.env}件`}${name === now.family ? "・同じデッキ" : vs ? `・決勝 ${vs[0]}勝${vs[1]}敗` : "・決勝の記録なし"}</small>` +
         (notes.length ? `<small>${notes.join("<br>")}</small>` : "") + `</span><span class="go">この相手を相談</span></button></li>`;

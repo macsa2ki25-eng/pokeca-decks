@@ -17,10 +17,12 @@ muse には「増えている」かどうかの判断をさせない。最初の
 from __future__ import annotations
 
 import difflib
+import json
+import re
 import unicodedata
 from collections import Counter
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -116,6 +118,9 @@ def read_note(
 
     names = {"card": "", "deck": ""}
     for key, known in (("card", cards), ("deck", decks)):
+        if isinstance(raw.get(key), (list, dict)):
+            problems.append(f"{key} は1件に1つだけ。2つあるなら、2件に分けて書く")
+            continue
         name = _plain(raw.get(key))
         if not name:
             continue
@@ -158,6 +163,40 @@ def read_note(
     )
 
 
+_TEXT_LINE = re.compile(
+    r"^(\s*(?:-\s+)?(?:card|deck|expect|claim|why|title|url|lang|by))\s*[:：]\s*(\S.*?)\s*$"
+)
+
+
+def _reads_alone(value: str) -> bool:
+    """その値だけなら、1つの言葉や文として読めるか。"""
+    try:
+        found = yaml.safe_load(f"x: {value}")
+    except yaml.YAMLError:
+        return False
+    return isinstance(found, dict) and not isinstance(found["x"], (dict, list, type(None)))
+
+
+def read_yaml(text: str):
+    """YAMLを読む。読めなければ、文を引用符で囲んで一度だけ読み直す。
+
+    文の中に「: 」があったり、「[」や「"」で始まったりすると、YAML としては読めない。
+    文章を書けば普通に起きることなので、1か所のために全部を落とさない。
+    """
+    try:
+        return yaml.safe_load(text)
+    except yaml.YAMLError:
+        lines = []
+        for line in text.splitlines():
+            hit = _TEXT_LINE.match(line)
+            if line.strip().startswith("```"):
+                line = ""  # 行番号がずれないよう、消さずに空ける
+            elif hit and not _reads_alone(hit[2]):
+                line = f"{hit[1]}: {json.dumps(hit[2], ensure_ascii=False)}"
+            lines.append(line)
+        return yaml.safe_load("\n".join(lines))
+
+
 def load(
     cards: list[str], decks: list[str], *, today: str, folder: Path | None = None
 ) -> tuple[list[Note], list[str]]:
@@ -172,11 +211,16 @@ def load(
     problems: list[str] = []
     if not folder.exists():
         return notes, problems
-    for path in sorted(folder.glob("*.yaml")):
+    for path in sorted([*folder.glob("*.yaml"), *folder.glob("*.yml")]):
         try:
-            data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+            data = read_yaml(path.read_text(encoding="utf-8")) or {}
         except yaml.YAMLError as exc:
-            problems.append(f"{path.name}: YAMLとして読めない ({str(exc).splitlines()[0]})")
+            mark = getattr(exc, "problem_mark", None)
+            where = f"{mark.line + 1}行目のあたり。" if mark else ""
+            problems.append(
+                f"{path.name}: YAMLとして読めない。{where}"
+                '字下げは半角の空白で、docs/MUSE.md の例にそろえる。文は " で囲む'
+            )
             continue
         if not isinstance(data, dict):
             problems.append(f"{path.name}: week と notes を持つ形で書く")
@@ -185,8 +229,20 @@ def load(
         if not week or date.fromisoformat(week).weekday() != 0:
             problems.append(f"{path.name}: week は対象の週の月曜日 (例 2026-12-21)")
             continue
+        if week > today:
+            problems.append(f"{path.name}: week の {week} は、まだ来ていない週")
+            continue
+        raws = data.get("notes") or []
+        if not isinstance(raws, list):
+            problems.append(f"{path.name}: notes の下に「- card: …」を1件ずつ並べる")
+            continue
+        if raws and (date.fromisoformat(week) + timedelta(days=7)).isoformat() > today:
+            problems.append(
+                f"{path.name}: 確認: {week} の週はまだ終わっていない。"
+                "終わったばかりの週の話なら、week を1つ前の月曜日にする"
+            )
         by = _plain(data.get("by")) or "muse"
-        for i, raw in enumerate(data.get("notes") or [], start=1):
+        for i, raw in enumerate(raws, start=1):
             note, bad = read_note(
                 raw, week=week, by=by, cards=cards, decks=decks, today=today
             )
@@ -302,7 +358,7 @@ def load_readings(folder: Path | None = None) -> dict[str, dict]:
         if not week:
             continue
         try:
-            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            data = read_yaml(path.read_text(encoding="utf-8"))
         except yaml.YAMLError:
             continue
         if isinstance(data, dict) and data.get("text"):

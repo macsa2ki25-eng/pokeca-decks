@@ -22,6 +22,7 @@ from pathlib import Path
 import click
 from bs4 import BeautifulSoup
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
 from src.pokeca import aggregate, site
@@ -362,7 +363,7 @@ def build_adult_pages(results, decklists, cards, folder: Path) -> dict[str, str]
     updated = _last_updated()
     notes, problems = _load_scout(results, cards)
     for text in problems:
-        console.print(f"  [yellow]scout[/yellow] {text}")
+        console.print(f"  [yellow]scout[/yellow] {escape(text)}")
     pages, facts = report.build(
         results, decklists, cards,
         today=now_jst().date().isoformat(), updated=updated,
@@ -450,7 +451,7 @@ def cmd_scout_check() -> None:
 
     notes, problems = _load_scout(load_results(), load_cards())
     for text in problems:
-        console.print(f"[yellow]{text}[/yellow]")
+        console.print(f"[yellow]{escape(text)}[/yellow]")
     blocked = [p for p in problems if "確認:" not in p]
     console.print(f"載るもの {len(notes)}件 / 直さないと載らないところ {len(blocked)}か所")
     if blocked:
