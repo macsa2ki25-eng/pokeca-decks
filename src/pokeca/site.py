@@ -395,6 +395,16 @@ def build_data(
 # ------------------------------------------------------------------
 
 
+# どのページも、この形で始まる。
+# referrer: カードの画像を読み込むときもリンクを押したときも、このページのアドレスを
+# 相手のサイトに伝えない。アドレスに GitHub のアカウント名が入っているため
+HEAD = (
+    '<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n'
+    '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+    '<meta name="referrer" content="no-referrer">\n'
+)
+
+
 def build_html(data: dict, *, standalone: bool = True) -> str:
     """ページのHTMLを組み立てる。
 
@@ -415,9 +425,8 @@ def build_html(data: dict, *, standalone: bool = True) -> str:
     if not standalone:
         return f"<title>きょうのポケカ</title>\n{inner}\n"
     return (
-        '<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n'
-        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
-        '<meta name="apple-mobile-web-app-capable" content="yes">\n'
+        HEAD
+        + '<meta name="apple-mobile-web-app-capable" content="yes">\n'
         '<meta name="theme-color" content="#FFF7EC">\n'
         "<title>きょうのポケカ</title>\n</head>\n<body>\n"
         f"{inner}\n</body>\n</html>\n"

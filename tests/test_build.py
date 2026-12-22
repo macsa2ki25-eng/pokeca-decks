@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import re
+
 from click.testing import CliRunner
 
-from src.pokeca import cli, scout
+from src.pokeca import cli, scout, site
 from tests.kit import CARDS, HAMMER, PLAIN, RAGING, League
 
 
@@ -28,6 +30,22 @@ def test_週報と相談の入口とAI向けの資料を書き出す(tmp_path, m
     # もう作らなくなった週のページは消し、手で置いたものは残す
     assert not (tmp_path / "report-2026-01-05.html").exists()
     assert (tmp_path / "report-muse-2026-12-14.html").exists()
+
+
+def test_どのページも相手のサイトに自分のアドレスを伝えない(tmp_path, monkeypatch):
+    """サイトのアドレスには、GitHub のアカウント名が入っている。"""
+    monkeypatch.setattr(scout, "SCOUT_DIR", tmp_path / "none")
+    data = league()
+    files = cli.build_adult_pages(data.results, data.decklists, CARDS, tmp_path)
+    pages = {name: text for name, text in files.items() if name.endswith(".html")}
+    pages["index.html"] = site.build_html(site.build_data(data.results, decklists=data.decklists, cards=CARDS))
+    assert len(pages) >= 6
+    for name, text in pages.items():
+        # 画像の読み込みが始まるより前に書いてあること
+        before = text[: re.search(r"<style|<script|<img|<link", text).start()]
+        assert '<meta name="referrer" content="no-referrer">' in before, name
+        # ページの側の指定を、部品ごとの指定で上書きしない
+        assert not re.search(r"referrerpolicy|crossorigin", text, re.IGNORECASE), name
 
 
 def test_シティリーグの結果がまだ無ければ何も書かない(tmp_path):

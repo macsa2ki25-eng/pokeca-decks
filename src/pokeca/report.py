@@ -29,7 +29,7 @@ from src.pokeca import meta, scout, study
 from src.pokeca.facts import MIN_WEEK, SITE_URL, Facts, day, deck_url, span, won
 from src.pokeca.meta import UNKNOWN, Deck, Week
 from src.pokeca.pictures import Pictures, wording
-from src.pokeca.site import nav
+from src.pokeca.site import HEAD, nav
 from src.pokeca.stats import percent
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
@@ -86,9 +86,7 @@ def shot(deck: Deck) -> str:
 def page(title: str, current: str, body: str, *, head: str = "", script: str = "") -> str:
     css = (WEB_DIR / "report.css").read_text(encoding="utf-8")
     return (
-        '<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n'
-        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
-        f"<title>{e(title)}</title>\n<style>\n{css}</style>\n{head}</head>\n<body>\n"
+        f"{HEAD}<title>{e(title)}</title>\n<style>\n{css}</style>\n{head}</head>\n<body>\n"
         f"{nav(current)}\n<main>\n{body}\n</main>\n"
         + (f"<script>{script}</script>\n" if script else "")
         + "</body>\n</html>\n"
