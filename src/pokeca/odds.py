@@ -103,10 +103,26 @@ def _matches(rule: dict, card: dict) -> bool:
     keyword = rule.get("名前に")
     if keyword and keyword not in name:
         return False
+    exact = rule.get("名前") or []
+    if exact and name not in exact:
+        return False
+    if rule.get("基本") and not name.startswith("基本"):
+        return False
     kind = rule.get("タイプ")
     if kind and card.get("type") != kind:
         return False
     return True
+
+
+def options_of(rule: dict | list | None) -> list[dict]:
+    """1枚のカードが持ってこられるものの一覧。
+
+    ファイトゴングのように「闘のたねポケモン または 基本闘エネルギー」と、
+    条件が2通りあるカードは、表のほうに並べて書いてある。
+    """
+    if not rule:
+        return []
+    return rule if isinstance(rule, list) else [rule]
 
 
 @dataclass
@@ -145,6 +161,8 @@ def reach_to(
 
     1. サポートは1つの番に1枚しか使えない。
        だから1本のつながりの中でサポートを通れるのは1回まで。
+       ほしいカードがサポートなら、その番のサポートはそのカードに使うので、
+       途中では1回も通れない。
        ``allow_supporter=False`` は「先攻の1番めでサポートが使えない」場合。
     2. 山札から直接ベンチに出すカードは、そこから先につなげられない。
        ニャースexの特性は「手札からベンチに出したとき」なので、
@@ -160,8 +178,9 @@ def reach_to(
     # need_hand: それを「手札に」持ってこないと先に進めないか
     #            (途中のカードは必ず手札から使うので True)
     # used_supporter: サポートをもう1枚使ったか
-    seen = {(target, False, False)}
-    queue = [(target, False, False, [])]
+    spent = (cards_by_name.get(target) or {}).get("section") == "サポート"
+    seen = {(target, False, spent)}
+    queue = [(target, False, spent, [])]
 
     while queue:
         want, need_hand, used_supporter, path = queue.pop(0)
@@ -172,13 +191,22 @@ def reach_to(
         for name, copies in deck_counts.items():
             if name == want:
                 continue
-            rule = rules.get(name)
-            if not rule or not _matches(rule, card):
+            # 条件が当てはまり、しかもその持ってき方で困らないものを1つ選ぶ。
+            # ベンチに出されると、そのカードの「手札から出したとき」の特性が使えない
+            rule = next(
+                (
+                    r
+                    for r in options_of(rules.get(name))
+                    if _matches(r, card) and not (need_hand and r.get("出す先") == "ベンチ")
+                ),
+                None,
+            )
+            if rule is None:
                 continue
-            if need_hand and rule.get("出す先") == "ベンチ":
-                continue  # ベンチに出されると、そのカードの特性が使えない
             needs_supporter = rule.get("使い方") == "サポート"
-            if needs_supporter and (used_supporter or not allow_supporter):
+            if needs_supporter and used_supporter:
+                continue
+            if needs_supporter and not allow_supporter and not rule.get("先攻でも"):
                 continue
 
             state = (name, True, used_supporter or needs_supporter)

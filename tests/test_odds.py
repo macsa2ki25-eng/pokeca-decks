@@ -148,6 +148,69 @@ def test_実質枚数が増えると確率も上がる():
     assert naive < 0.15 < 0.9 < real
 
 
+def test_条件が2通りあるカードはどちらでも届く():
+    # ファイトゴングは「闘のたねポケモン」か「基本闘エネルギー」を持ってこられる
+    rules = {
+        "探す": {
+            "ファイトゴング": [
+                {"使い方": "グッズ", "出す先": "手札", "区分": ["ポケモン"], "たね": True, "タイプ": "闘"},
+                {"使い方": "グッズ", "出す先": "手札", "区分": ["エネルギー"], "名前": ["基本闘エネルギー"]},
+            ]
+        }
+    }
+    cards = {
+        "ファイトゴング": {"name": "ファイトゴング", "section": "グッズ"},
+        "リオル": {"name": "リオル", "section": "ポケモン", "stage": "たね", "type": "闘"},
+        "基本闘エネルギー": {"name": "基本闘エネルギー", "section": "エネルギー"},
+        "基本鋼エネルギー": {"name": "基本鋼エネルギー", "section": "エネルギー"},
+    }
+    deck = {"ファイトゴング": 4, "リオル": 4, "基本闘エネルギー": 6, "基本鋼エネルギー": 2}
+    assert odds.reach_to("リオル", deck, cards, rules).total == 8
+    assert odds.reach_to("基本闘エネルギー", deck, cards, rules).total == 10
+    assert odds.reach_to("基本鋼エネルギー", deck, cards, rules).total == 2
+
+
+def test_ほしいのがサポートなら途中でサポートは使えない():
+    # ラムダでほかのサポートを手札に加えても、その番にはもう使えない
+    cards = {**CARDS, "ボスの指令": {"name": "ボスの指令", "section": "サポート"}}
+    deck = {"ボスの指令": 2, "ロケット団のラムダ": 4, "ニャースex": 1, "ハイパーボール": 4}
+    reach = odds.reach_to("ボスの指令", deck, cards, RULES)
+    assert "ロケット団のラムダ" not in reach.counts
+    # 特性とグッズを通る道は残る
+    assert reach.counts == {"ボスの指令": 2, "ニャースex": 1, "ハイパーボール": 4}
+
+
+def test_先攻の1番めでも使えるサポートは数える():
+    rules = {
+        "探す": {
+            "ロケット団のランス": {
+                "使い方": "サポート", "出す先": "手札", "区分": ["ポケモン"],
+                "たね": True, "名前に": "ロケット団の", "先攻でも": True,
+            }
+        }
+    }
+    cards = {
+        "ロケット団のランス": {"name": "ロケット団のランス", "section": "サポート"},
+        "ロケット団のヤミカラス": {"name": "ロケット団のヤミカラス", "section": "ポケモン", "stage": "たね"},
+    }
+    deck = {"ロケット団のランス": 4, "ロケット団のヤミカラス": 4}
+    reach = odds.reach_to("ロケット団のヤミカラス", deck, cards, rules, allow_supporter=False)
+    assert reach.total == 8
+
+
+def test_表に書いた条件の言葉はすべて使える言葉():
+    # 書きまちがえた条件は無視されて、何でも持ってこられるカードになってしまう
+    known = {
+        "使い方", "出す先", "区分", "たね", "進化", "HP上限", "非ルール", "ex",
+        "名前に", "名前", "基本", "タイプ", "最初だけ", "先攻でも",
+    }
+    for name, rule in odds.load_reach()["探す"].items():
+        for option in odds.options_of(rule):
+            assert set(option) <= known, name
+            assert option["使い方"] in ("グッズ", "サポート", "特性", "スタジアム"), name
+            assert option["出す先"] in ("手札", "ベンチ"), name
+
+
 def test_デッキのIDを名前にまとめる():
     cards = {"1": {"name": "ハイパーボール"}, "2": {"name": "ハイパーボール"}}
     assert odds.deck_counts_of({"1": 2, "2": 2}, cards) == {"ハイパーボール": 4}
