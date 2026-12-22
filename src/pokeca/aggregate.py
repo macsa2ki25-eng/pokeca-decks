@@ -11,13 +11,6 @@ from datetime import date, timedelta
 
 from src.pokeca.models import DeckResult
 
-# ランキングの集計期間 (日数)。子ども向けページのタブに対応する。
-PERIODS = {
-    "7d": ("さいきん 1しゅうかん", 7),
-    "30d": ("さいきん 1かげつ", 30),
-    "all": ("ぜんぶ", 0),
-}
-
 
 def _parse_date(value: str) -> date | None:
     try:
@@ -96,7 +89,7 @@ def deck_ranking(
 
 
 def deck_choices(results: list[DeckResult]) -> list[dict]:
-    """絞り込みチップ用のデッキ一覧 (登場回数の多い順)。"""
+    """デッキの一覧 (登場回数の多い順)。"""
     counts: dict[str, dict] = defaultdict(lambda: {"count": 0, "deck_name": ""})
     for record in results:
         if not record.deck_name:

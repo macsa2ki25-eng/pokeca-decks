@@ -1,0 +1,217 @@
+/* ==================================================================
+   きょうのポケカ (index.html) だけの見た目。色・絵の切り抜き・帯は report.css と同じ。
+   先に中身、ボタンはあと。押すところは、どれも指1本ぶん (44px) より大きく
+   ================================================================== */
+body{font-size:18px}
+main{padding:0 14px calc(96px + env(safe-area-inset-bottom));outline:none}
+h1{font-size:27px;color:var(--ink);text-align:left;margin:14px 0 0;line-height:1.5}
+h2{margin:30px 0 0}
+h1,h2,.grid small{word-break:keep-all;overflow-wrap:anywhere}
+#part{margin-top:14px}
+#part>:first-child{margin-top:0}
+h2 small{font-size:16px;color:var(--muted)}
+h3{font-size:18px;margin:26px 0 8px}
+.hint{font-size:15px;line-height:1.8;margin:2px 0 10px;text-wrap:pretty}
+.none{margin:26px 0;text-align:center;color:var(--muted)}
+.sample{margin:10px 0 0;padding:10px 14px;border-radius:14px;background:#FFE8E8;color:#B3242F;font-weight:700}
+/* ルビが上の行にぶつからないように、振るところは行を広めに取る */
+ruby{ruby-align:center}
+rt{font-size:.5em;font-weight:400;opacity:.8;letter-spacing:0}
+button{font-family:inherit;color:inherit;cursor:pointer}
+/* 金色は「いま選んでいるもの」だけに使う。押すと進むものは白 */
+a.all,.more{
+  display:block;width:100%;margin:12px 0 0;padding:12px;border:3px solid var(--line);border-radius:16px;
+  background:var(--card);box-shadow:var(--shadow);color:var(--ink);font-size:18px;font-weight:800;line-height:1.6;
+  text-align:center;text-decoration:none;
+}
+.more small{margin-left:10px;font-size:15px;font-weight:700;color:var(--muted)}
+a.all:active,.more:active,.win:active,.rows a:active,.best a:active{translate:0 2px;box-shadow:none}
+
+.hello{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}
+.hello h1{margin-top:8px}
+.hello p{font-size:13px;color:var(--muted)}
+
+/* --- デッキの顔。2枚のときは左右に分ける --- */
+.art i{position:absolute;inset:0;overflow:hidden}
+.art.two i:first-child{right:50%}
+.art.two i:last-child{left:50%;box-shadow:-3px 0 0 var(--card)}
+
+/* --- いま強いデッキ。1位を大きく、2位と3位を右に --- */
+.best{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:9px;height:244px}
+.best a{position:relative;overflow:hidden;border-radius:20px;color:#fff;text-decoration:none;box-shadow:0 3px 0 #C9B08C}
+.best a:first-child{grid-row:span 2}
+.best .art{position:absolute;inset:0;aspect-ratio:auto;background:linear-gradient(135deg,#5B4A86,#2B2118)}
+.best .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(20 12 6/.12) 30%,rgb(20 12 6/.9))}
+.best .name{position:absolute;left:12px;right:8px;bottom:9px;font-size:clamp(13px,4.1vw,16px);line-height:1.3;text-shadow:0 1px 3px rgb(0 0 0/.7)}
+.best a:first-child .name{left:14px;bottom:12px;font-size:clamp(18px,5.9vw,23px)}
+.best .won{
+  position:absolute;right:8px;top:8px;padding:0 9px;border-radius:99px;background:rgb(20 12 6/.78);
+  font-size:13px;line-height:1.9;font-weight:700;
+}
+.best .won b{font-size:18px}
+.best a:first-child .won{right:10px;top:10px;font-size:15px}
+.best a:first-child .won b{font-size:26px}
+.no{
+  position:absolute;left:8px;top:8px;z-index:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:var(--gold);color:#4A3200;font-style:normal;font-size:17px;line-height:1;font-weight:800;
+}
+.best a:first-child .no{left:10px;top:10px;width:38px;height:38px;font-size:21px}
+
+/* --- 選ぶボタン --- */
+.pick{display:flex;gap:8px;margin:12px 0 0}
+.pick button{
+  flex:1 1 0;min-width:0;min-height:52px;padding:5px 4px;border:3px solid var(--line);border-radius:16px;
+  background:var(--card);box-shadow:var(--shadow);font-size:18px;font-weight:800;line-height:1.5;
+}
+.pick button small{display:block;font-size:12px;font-weight:700;color:var(--muted);line-height:1.4}
+.pick button[aria-pressed="true"]{background:var(--gold);border-color:#E09B00;color:#3D2900}
+.pick button[aria-pressed="true"] small{color:#5A3E00}
+.pick.thin button{min-height:46px;font-size:16px;border-radius:14px}
+.pick.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.pick.six button{min-height:44px;font-size:15px;border-radius:13px}
+.pick.tight{gap:6px;margin-top:16px}
+.pick.tight button{flex:1 1 auto;font-size:clamp(13px,4.1vw,16px);padding:5px 4px;white-space:nowrap}
+
+/* --- 勝ったデッキ --- */
+.day{margin:22px 0 8px;font-size:19px}
+.win{
+  display:block;margin:0 0 14px;border:3px solid var(--line);border-radius:20px;overflow:hidden;
+  background:var(--card);box-shadow:var(--shadow);color:inherit;text-decoration:none;
+}
+.who{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:stretch}
+.who .art{aspect-ratio:auto;min-height:84px}
+.who>span:last-child{padding:9px 12px 9px 0;align-self:center;min-width:0}
+.who .name{display:block;font-size:21px;line-height:1.35;margin-top:2px}
+.line{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;font-size:14px;line-height:1.5;color:var(--muted)}
+.line .badge{font-size:13px;padding:1px 10px}
+.line>span:last-child{word-break:keep-all;overflow-wrap:anywhere}
+.line em{font-style:normal;font-weight:800;font-size:15px;color:#8A5A00;background:#FFF1D0;border-radius:8px;padding:0 8px}
+.win>.line{padding:12px 14px 4px;font-size:16px}
+.sheet{display:block;width:100%;height:auto;aspect-ratio:auto 3/2;padding:8px 8px 0;background:#fff;color:var(--muted);font-size:14px}
+.open{display:block;padding:7px 14px 10px;text-align:right;font-size:15px;font-weight:700;color:var(--link)}
+.top-who{margin-top:4px;border:3px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);box-shadow:var(--shadow);color:inherit;text-decoration:none}
+
+/* --- 順位の行 --- */
+.rows{display:grid;gap:10px;margin-top:14px}
+.rows a{
+  position:relative;display:grid;grid-template-columns:clamp(72px,25.6vw,100px) minmax(0,1fr) auto;gap:0 12px;align-items:center;min-height:76px;
+  border:3px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:var(--shadow);
+  padding-right:14px;color:inherit;text-decoration:none;
+}
+.rows .art{aspect-ratio:auto;align-self:stretch;min-height:70px}
+.rows .name{font-size:clamp(15px,4.6vw,18px);padding:6px 0}
+.rows .name small{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.rows .won{text-align:right;font-size:14px;font-weight:700;line-height:1.3;white-space:nowrap}
+.rows .won b{font-size:28px;font-variant-numeric:tabular-nums;margin-right:1px}
+.rows .won small{display:block;font-size:12px;color:var(--muted)}
+
+/* --- 1つ奥のページ。上の「もどる」は、いつも見えるところに --- */
+.under .top{display:none}
+.bar-top{position:sticky;top:0;z-index:5;margin:0 -14px;padding:8px 14px;background:linear-gradient(var(--bg) 82%,transparent)}
+.bar-top button{
+  min-height:46px;padding:0 20px 0 12px;border:3px solid var(--line);border-radius:99px;background:var(--card);
+  box-shadow:var(--shadow);font-size:17px;font-weight:800;
+}
+.bar-top button::before{content:"‹";margin-right:7px;font-size:26px;line-height:0;vertical-align:-2px}
+.hero{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 3px 0 #C9B08C}
+.hero .art{aspect-ratio:12/5;background:linear-gradient(135deg,#5B4A86,#2B2118)}
+.hero .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(20 12 6/0) 35%,rgb(20 12 6/.88))}
+.hero h1{position:absolute;left:16px;right:12px;bottom:12px;margin:0;color:#fff;font-size:28px;line-height:1.3;text-shadow:0 1px 4px rgb(0 0 0/.6)}
+.hero .art img{top:-54%;height:389%}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 14px;text-align:center}
+.counts div+div{border-left:2px solid var(--line)}
+.counts dt{font-size:14px;line-height:1.5;color:var(--muted)}
+.counts dd{margin:0;font-size:15px;font-weight:700;line-height:1.3}
+.counts b{font-size:28px;margin-right:1px;font-variant-numeric:tabular-nums}
+.lead{text-align:left;font-size:17px;line-height:1.95;margin:12px 0 0;padding:8px 14px;border-left:6px solid var(--gold);background:#FFF1D0;border-radius:0 14px 14px 0;text-wrap:pretty}
+
+/* --- カードを絵で並べる --- */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}
+.grid.wide{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
+.grid a,.want a{display:block;color:inherit;text-decoration:none}
+/* 7文字の名前が1行に入るように、カードの幅より少しだけ外へ広げる */
+.grid small{display:block;margin:5px -4px 0;font-size:clamp(11px,3.1vw,12px);font-weight:700;line-height:1.4;text-align:center}
+.grid.wide small{font-size:14px}
+.grid small i{display:block;font-style:normal;font-weight:400;font-size:11px;color:var(--muted)}
+.pic{position:relative;display:block}
+.pic b{
+  position:absolute;right:3px;bottom:3px;min-width:28px;padding:0 7px;border-radius:9px;text-align:center;
+  background:rgb(20 12 6/.88);color:#fff;font-size:18px;line-height:1.6;
+}
+@media (min-width:560px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}.grid.wide{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.types{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.types li{display:grid;grid-template-columns:38px minmax(0,8.4em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:16px;font-weight:700}
+.types .pic{min-height:20px}
+.types>li>i,.bar>i{display:block;height:14px;border-radius:7px;background:#F1E4D0;overflow:hidden}
+.types>li>i i,.bar>i i{display:block;height:100%;background:var(--blue)}
+.types b{text-align:right;font-variant-numeric:tabular-nums}
+
+/* --- 読み方 --- */
+.box{margin:12px 0 0;padding:12px 16px 14px;border:3px solid var(--line);border-radius:18px;background:var(--card);font-size:17px;line-height:2}
+.box h3{margin:0 0 4px;line-height:1.8}
+.box p+p{margin-top:8px}
+/* 見出しだけが並ぶ。押すと開く */
+details.box{padding:0}
+.box>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin:0;padding:10px 16px;font-size:18px;line-height:1.8;list-style:none}
+.box>summary::-webkit-details-marker{display:none}
+.box>summary::after{content:"＋";font-size:20px;color:var(--muted)}
+.box[open]>summary::after{content:"−"}
+.box[open]>summary{border-bottom:2px solid var(--line);margin-bottom:8px}
+details.box>div{padding:0 16px 14px}
+.box ul{margin:0;padding-left:1.15em}
+.box li+li{margin-top:5px}
+.box.sum{background:#FFF8E6;border-color:#FFD98A}
+.box.warn{background:#FFF1EC;border-color:#FFC9B5}
+.box.versus{background:#EEF2FF;border-color:#C6D2FF}
+/* カードに書いてある文。ルビは振らず、書いてあるとおりに見せる */
+.words{
+  margin:10px 0;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#FBF6EE;
+  font-size:15px;line-height:1.8;white-space:pre-line;
+}
+
+/* --- 引ける？ --- */
+.want{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:8px}
+.want p{font-size:15px;line-height:1.7}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:end;margin-top:8px;font-size:15px;line-height:1.7}
+.bar b{font-size:24px;line-height:1.3;font-variant-numeric:tabular-nums}
+.bar>i{grid-column:1/-1;margin-top:3px}
+.bar>i i{background:#A08E7B}
+.bar.key>i i{background:var(--blue)}
+.grid.tiny{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:12px}
+.grid.tiny .pic b{font-size:14px;min-width:20px;padding:0 5px}
+
+/* --- カード --- */
+#q{
+  width:100%;min-height:54px;margin:10px 0 0;padding:0 16px;border:3px solid var(--line);border-radius:16px;
+  background:#fff;color:var(--ink);font:inherit;font-weight:700;-webkit-appearance:none;appearance:none;
+}
+#q::placeholder{color:#8B7A68;font-weight:400}
+.one{display:grid;grid-template-columns:148px minmax(0,1fr);gap:16px;align-items:center}
+.one h1{font-size:24px;margin:0;line-height:1.4;overflow-wrap:anywhere}
+
+/* --- かくりつ --- */
+.result{margin:12px 0 0;padding:14px 16px 18px;border-radius:22px;background:var(--ink);color:#fff;text-align:center;font-weight:700}
+.result strong{display:block;font-size:76px;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
+.result strong small{font-size:36px}
+.ten{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:320px;margin:10px auto 12px}
+.ten i{aspect-ratio:63/88;border-radius:4px;background:rgb(255 255 255/.18)}
+.ten .hit{background:var(--gold)}
+.step{display:grid;grid-template-columns:minmax(0,1fr) 58px 84px 58px;align-items:center;margin-top:20px;font-weight:800;line-height:1.8}
+.step button{height:58px;border:3px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow);font-size:28px;font-weight:800;line-height:1}
+.step button:active{translate:0 2px;box-shadow:none}
+.step output{text-align:center;font-size:32px;line-height:1.2;font-variant-numeric:tabular-nums}
+.step output small{font-size:15px;margin-left:2px}
+.step+.hint{margin-top:10px}
+details>summary{margin-top:22px;padding:8px 0;font-weight:800;cursor:pointer}
+
+/* --- 下のメニュー --- */
+.tabs{
+  position:fixed;inset:auto 0 0;z-index:9;display:flex;justify-content:center;gap:4px;
+  padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:3px solid var(--line);
+}
+.tabs a{
+  flex:1 1 0;max-width:150px;display:grid;justify-items:center;padding:5px 0 4px;border-radius:16px;
+  color:var(--muted);font-size:13px;font-weight:800;line-height:1.4;text-decoration:none;
+}
+.tabs svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current]{background:#FFE3A0;color:#3D2900}

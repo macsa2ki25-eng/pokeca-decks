@@ -29,7 +29,7 @@ from src.pokeca import meta, scout, study
 from src.pokeca.facts import MIN_WEEK, SITE_URL, Facts, day, deck_url, span, won
 from src.pokeca.meta import UNKNOWN, Deck, Week
 from src.pokeca.pictures import Pictures, wording
-from src.pokeca.site import ASK_URL
+from src.pokeca.site import nav
 from src.pokeca.stats import percent
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
@@ -75,19 +75,6 @@ def shot(deck: Deck) -> str:
 # ------------------------------------------------------------------
 # ページの枠
 # ------------------------------------------------------------------
-
-
-def nav(current: str) -> str:
-    items = [
-        ("index", "index.html", "きょうのポケカ"),
-        ("report", "report.html", "週報"),
-        ("consult", ASK_URL, "Claudeに相談"),
-    ]
-    links = "".join(
-        f'<a href="{url}"{" aria-current=page" if key == current else ""}>{label}</a>'
-        for key, url, label in items
-    )
-    return f'<nav class="top" aria-label="ページ">{links}</nav>'
 
 
 def page(title: str, current: str, body: str, *, head: str = "", script: str = "") -> str:

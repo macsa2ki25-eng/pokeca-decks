@@ -421,14 +421,11 @@ def cmd_build(out: Path | None, body_only: bool) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(html, encoding="utf-8")
 
-    console.print(f"[green]生成しました[/green]: {target} ({len(html):,} バイト)")
+    console.print(f"[green]生成しました[/green]: {target} ({len(html.encode()):,} バイト)")
     console.print(f"  結果 {len(results)} 件 / デッキ {len(data['decks'])} 種類")
-    inside = data.get("contents") or {}
-    if inside:
-        console.print(
-            f"  なかみを のせたデッキ {len(inside)} 種類 / "
-            f"カード索引 {len(data.get('cardDecks') or {})} 枚"
-        )
+    console.print(
+        f"  載せた結果 {len(data['wins'])} 件 / 中身を載せたデッキ {len(data['inside'])} 種類 / カード {len(data['cards'])} 枚"
+    )
     if is_sample:
         console.print("[yellow]※ サンプルデータで生成しています。[/yellow]")
     if out is None and not body_only and not is_sample:
@@ -1571,7 +1568,7 @@ def cmd_sample(days: int, force: bool) -> None:
 @main.command("odds")
 @click.option("--deck", required=True, help="デッキ名 (例: メガドリュウズex)")
 @click.option("--card", required=True, help="引きたいカード名")
-@click.option("--draws", default=8, help="何枚めくるか (後攻の1番めは8枚)")
+@click.option("--draws", default=8, help="何枚めくるか (最初の手札7枚と、番のはじめに引く1枚で8枚)")
 @click.option("--first/--second", default=False, help="先攻なら1番めにサポートが使えない")
 def cmd_odds(deck: str, card: str, draws: int, first: bool) -> None:
     """引きたいカードにたどりつける確率を出す。

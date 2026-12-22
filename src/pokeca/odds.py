@@ -288,7 +288,8 @@ def startup_odds(
                 "p_plain": round(at_least_one(int(plain), DECK_SIZE, draws) * 100),
                 "p_reach": round(at_least_one(typical, DECK_SIZE, draws) * 100),
                 "draws": draws,
-                "how": sample.lines(5),
+                # たどりつけるカードと枚数。多い順
+                "cards": sorted(sample.counts.items(), key=lambda kv: (-kv[1], kv[0])),
             }
         )
     return out

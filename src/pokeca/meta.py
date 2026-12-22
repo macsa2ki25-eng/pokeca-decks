@@ -935,9 +935,9 @@ def main_pokemon(
 ) -> dict[str, list[str]]:
     """デッキ → 主役のポケモン。
 
-    デッキ名に入っているポケモンを一番に、次に、ほかのデッキには
-    あまり入っていないポケモンexを選ぶ。どのデッキにも入っている
-    ニャースexやキチキギスexは、主役ではないので外れる。
+    デッキ名と同じ名前のポケモンを一番に、次に、名前の一部が合うもの、
+    ほかのデッキにはあまり入っていないポケモンexの順に選ぶ。どのデッキにも
+    入っているニャースexやキチキギスexは、主役ではないので外れる。
 
     Args:
         groups: デッキ名 → そのデッキの一覧
@@ -966,7 +966,8 @@ def main_pokemon(
             )
             damage = _best_damage(card)
             score = (
-                (6 if name in family or family in name else 0)
+                # 「メガゲッコウガex」の顔が、同じデッキのゲッコウガexにならないように
+                (12 if name == family else 6 if name in family or family in name else 0)
                 + (3 if name.endswith("ex") and shared <= 3 else 0)
                 + _stage_number(card)
                 + (1 if damage >= 100 else 0)

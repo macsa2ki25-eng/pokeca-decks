@@ -332,9 +332,9 @@ def prune_results(results: list[DeckResult], keep_days: int = 180) -> list[DeckR
 
 
 def load_deck_themes() -> dict:
-    """デッキ名 → 色・絵文字・別名 の対応表を読む。"""
+    """デッキ名の表記ゆれを寄せる表を読む。"""
     if not DECK_THEMES_FILE.exists():
-        return {"default": {}, "decks": {}, "aliases": {}}
+        return {}
     with DECK_THEMES_FILE.open(encoding="utf-8") as f:
         return yaml.safe_load(f) or {}
 
