@@ -136,9 +136,10 @@ footer a{color:var(--muted)}
 h2.up{color:var(--up-ink)} h2.down{color:var(--down-ink)}
 .cards{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
 .cards a{position:relative;display:block;border-radius:7px;text-decoration:none;color:var(--ink)}
-.cards img{display:block;width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:7px;background:#E9D8BF}
-.cards span{
-  display:grid;place-items:center;aspect-ratio:63/88;padding:4px;border:2px solid var(--line);border-radius:7px;
+img.face{display:block;width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:7px;background:#E9D8BF}
+/* 絵が無いカード。名前を書いた札にする */
+span.face{
+  display:grid;place-items:center;width:100%;aspect-ratio:63/88;padding:4px;border:2px solid var(--line);border-radius:7px;
   background:var(--card);font-size:13px;font-weight:700;line-height:1.35;text-align:center;overflow-wrap:anywhere;
 }
 .cards b{
@@ -147,3 +148,110 @@ h2.up{color:var(--up-ink)} h2.down{color:var(--down-ink)}
 }
 .cards .in a{box-shadow:0 0 0 4px var(--gold)}
 @media (min-width:560px){.cards{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* --- 盤面。上が相手、下が自分。
+   大きさは全部、マットの横幅に対する割合 (--u が横幅の1%) で決める。スマホでもパソコンでも同じ形になる --- */
+.mat{--u:1vw;container-type:inline-size;margin:12px -14px 0;color:#fff;overflow:hidden;background:#1F4A69}
+@supports (width:1cqw){.mat{--u:1cqw}}
+@media (min-width:660px){.mat{margin-inline:0;border-radius:22px}}
+.half{display:grid;gap:calc(var(--u)*2.6);padding:calc(var(--u)*3) calc(var(--u)*2.4)}
+.half.me{background:linear-gradient(#34779F,#1D4766)}
+.half.foe{background:linear-gradient(#A04C57,#5F2932);rotate:180deg}
+/* 相手の側は丸ごと180度回す。数字と文字だけは、読める向きに戻す */
+.foe .up{rotate:180deg}
+.zone{position:relative;border-radius:calc(var(--u)*1.6);aspect-ratio:63/88;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.32)}
+.zone>small{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-size:max(9px,calc(var(--u)*2.4));letter-spacing:-.04em;line-height:1.2;font-weight:700;white-space:nowrap;
+  color:rgb(255 255 255/.72);
+}
+.zone button,.hand button{
+  position:relative;display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;
+}
+.mat .face{border-radius:calc(var(--u)*1.2);box-shadow:0 2px 5px rgb(0 0 0/.45)}
+.mat span.face{color:var(--ink);font-size:max(9px,calc(var(--u)*2.7));padding:2px}
+.front{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--u)*28) minmax(0,1fr);align-items:end}
+/* サイドは6枚を2列。取ったぶんは空ける */
+.prize{width:calc(var(--u)*17);aspect-ratio:auto;box-shadow:none}
+.prize>small{inset:auto 0 100% 0;padding-bottom:2px}
+.prizes{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1)}
+.prizes>*{margin-bottom:calc(var(--u)*-2.4)}
+.prizes>:nth-last-child(-n+2){margin-bottom:0}
+.back,.prizes .none{
+  display:block;position:relative;overflow:hidden;aspect-ratio:63/88;border-radius:calc(var(--u)*.9);
+}
+.back{
+  box-shadow:0 1px 3px rgb(0 0 0/.5),inset 0 0 0 calc(var(--u)*.5) #E9DFC2;
+  background:
+    radial-gradient(circle,#fff 0 9%,#26221E 9.5% 15%,transparent 15.5%),
+    linear-gradient(#26221E,#26221E) 50% 50%/46% 5% no-repeat,
+    radial-gradient(circle at 50% 50%,#D9483B 0 23%,transparent 23.5%),
+    linear-gradient(135deg,#2D6CB8,#173E78);
+}
+.back img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prizes .none{box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.28)}
+.count{
+  position:absolute;left:50%;top:50%;translate:-50% -50%;min-width:1.9em;padding:0 .4em;border-radius:99px;
+  background:rgb(12 12 16/.82);color:#fff;font-size:max(13px,calc(var(--u)*4.2));line-height:1.55;text-align:center;white-space:nowrap;
+}
+.stock{justify-self:end;width:calc(var(--u)*12.5);display:grid;gap:calc(var(--u)*2)}
+.bench{display:flex;gap:calc(var(--u)*1.6)}
+.seat{flex:0 0 calc((100% - (var(--n) - 1)*var(--u)*1.6)/var(--n))}
+/* スタジアムは、2匹のバトルポケモンの横 */
+.middle{position:relative;height:0;z-index:2}
+.stadium{position:absolute;left:calc(50% + var(--u)*15.2);top:0;translate:0 -50%;width:calc(var(--u)*14.4);background:rgb(0 0 0/.18)}
+/* 相手の手札は、裏向きで後ろに並べる */
+.backs{position:relative;display:flex;justify-content:center;margin-bottom:calc(var(--u)*-6)}
+.backs .back{width:calc(var(--u)*9)}
+.backs .back+.back{margin-left:calc(var(--u)*-3)}
+.backs .count{top:32%}
+
+/* ポケモンの上に出すもの。形は Pokémon TCG Live にならう */
+/* --f は、カードの大きさに合わせた倍率。ベンチが5匹より多いときは小さくする */
+.bench .poke{--f:min(1,5.6/var(--n))}
+.active .poke{--f:1.45}
+.foe .poke .energy svg{rotate:180deg}
+.poke .hp,.poke .hurt,.poke .mark,.poke .state{position:absolute;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+/* 残りHP */
+.poke .hp{
+  right:calc(var(--u)*-.6);top:calc(var(--u)*-.8);padding:.22em .42em;border-radius:99px;
+  background:rgb(12 12 16/.88);color:#fff;font-size:calc(var(--u)*3.3*var(--f));
+}
+.poke .hp.cut{color:#FFD94A}
+.poke .hp.low{color:#FF8D7A}
+/* ダメカン。のっている合計を1つの数字で */
+.poke .hurt{
+  right:calc(var(--u)*-.8);top:34%;display:grid;place-items:center;
+  width:calc(var(--u)*8.2*var(--f));height:calc(var(--u)*8.2*var(--f));border-radius:50%;
+  font-size:calc(var(--u)*3.8*var(--f));letter-spacing:-.03em;color:#fff;
+  background:radial-gradient(circle at 35% 28%,#FF9D3C,#E2381A 72%);
+  box-shadow:0 0 0 calc(var(--u)*.45) #fff,0 2px 6px rgb(0 0 0/.5);
+}
+.poke .mark{
+  left:calc(var(--u)*-.6);top:calc(var(--u)*-.8);min-width:1.5em;padding:.25em 0;border-radius:99px;
+  background:var(--gold);color:#3D2900;font-size:calc(var(--u)*3.2*var(--f));text-align:center;
+}
+.poke .energy{position:absolute;left:calc(var(--u)*.4);right:0;bottom:calc(var(--u)*-1);display:flex}
+.poke .energy svg{
+  flex:0 0 auto;width:calc(var(--u)*5.4*var(--f));height:calc(var(--u)*5.4*var(--f));border-radius:50%;
+  box-shadow:0 0 0 calc(var(--u)*.35) #fff,0 1px 3px rgb(0 0 0/.5);
+}
+.poke .energy svg+svg{margin-left:calc(var(--u)*-.9)}
+/* どうぐは、カードの左の真ん中に小さく差しこむ */
+.poke .tool{position:absolute;left:calc(var(--u)*-.8);top:30%;width:calc(var(--u)*5.6*var(--f))}
+.poke .tool+.tool{top:calc(30% + var(--u)*3*var(--f))}
+.poke .tool .face{border-radius:2px;box-shadow:0 0 0 1.5px #fff,0 1px 4px rgb(0 0 0/.6)}
+.poke .state{
+  left:50%;bottom:22%;translate:-50% 0;padding:.3em .6em;border-radius:6px;background:#7A3FA0;color:#fff;
+  font-size:calc(var(--u)*3*var(--f));white-space:nowrap;
+}
+.hand{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+@media (min-width:560px){.hand{grid-template-columns:repeat(9,minmax(0,1fr))}}
+.moves{margin:8px 0 0;padding-left:1.6em}
+.moves li{margin:4px 0;line-height:1.6}
+.moves li::marker{font-weight:800}
+#zoom{border:0;padding:0;background:none;width:min(84vw,360px);max-height:none}
+#zoom::backdrop{background:rgb(20 12 6/.8)}
+#zoom .big{color:#fff;font-weight:700;text-align:center;line-height:1.6}
+#zoom .face{border-radius:14px}
+#zoom p{margin-top:10px}

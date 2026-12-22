@@ -22,7 +22,7 @@ def test_週報と相談の入口とAI向けの資料を書き出す(tmp_path, m
     (tmp_path / "report-muse-2026-12-14.html").write_text("残すもの", encoding="utf-8")
     data = league()
     files = cli.build_adult_pages(data.results, data.decklists, CARDS, tmp_path)
-    for name in ("report.html", "consult.html", "deck.html", "data/cards.json", "ai/latest.md"):
+    for name in ("report.html", "consult.html", "deck.html", "board.html", "data/cards.json", "ai/latest.md"):
         assert name in files
         assert (tmp_path / name).read_text(encoding="utf-8") == files[name]
     # もう作らなくなった週のページは消し、手で置いたものは残す

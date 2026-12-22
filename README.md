@@ -60,6 +60,7 @@ python -m src.pokeca.cli decks-with マシマシラ   # そのカードを使う
 python -m src.pokeca.cli check <デッキコード>    # 自分のデッキと見比べる
 python -m src.pokeca.cli deck-link --code <デッキコード> --out "カード 1" --in "カード 1"
                                                  # 入れかえを確かめて、絵で見せるリンクを出す
+python -m src.pokeca.cli board-link 盤面.yaml    # 盤面を確かめて、プレイマットの形で見せるリンクを出す
 ```
 
 毎朝8時 (JST) に GitHub Actions が自動で収集・公開する。

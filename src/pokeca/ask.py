@@ -2,6 +2,7 @@
 
     site/consult.html      … 相談ページ (claude.ai の上にある) への入口
     site/deck.html         … 60枚をカードの絵で見せるページ。Claude が答えに付ける
+    site/board.html        … 盤面をカードの絵で見せるページ。中身は board.py で作る
     site/data/cards.json   … カードの中身 (公式の文)
 
 相談ページは「書いて、Claudeに送る」だけ。考えるのも調べるのも Claude がする。
@@ -29,7 +30,7 @@ from urllib.parse import quote
 from src.pokeca import meta, odds, report
 from src.pokeca.cardstore import has_text_gap
 from src.pokeca.facts import SITE_URL
-from src.pokeca.site import ASK_URL, CARD_IMAGE_BASE, CARD_IMAGE_PREFIX, SECTION_ORDER
+from src.pokeca.site import ASK_URL, CARD_BACK, CARD_IMAGE_BASE, CARD_IMAGE_PREFIX, SECTION_ORDER
 
 
 # ------------------------------------------------------------------
@@ -221,11 +222,19 @@ CONSULT = """<h1 class="title">Claudeに相談</h1>
 CONSULT_SCRIPT = """const code = /(?:^#|&)code=([A-Za-z0-9-]{8,40})(?:&|$)/.exec(location.hash);
 if (code) location.replace("https://www.pokemon-card.com/deck/confirm.html/deckID/" + code[1] + "/");"""
 
+FOOTER = (
+    '<footer>カードの画像は<a href="https://www.pokemon-card.com/" target="_blank" rel="noopener">公式サイト</a>のものです。'
+    "家族用の個人的なまとめで、公式とは関係ありません。</footer>"
+)
 DECK = """<h1 class="title" id="title">デッキ</h1>
 <p class="hint" id="total">読み込んでいます</p>
 <div id="swap"></div>
 <div id="list"></div>
-<footer>カードの画像は<a href="https://www.pokemon-card.com/" target="_blank" rel="noopener">公式サイト</a>のものです。家族用の個人的なまとめで、公式とは関係ありません。</footer>"""
+"""
+BOARD = """<h1 class="title" id="title">盤面</h1>
+<div id="scenes">読み込んでいます</div>
+<dialog id="zoom" aria-label="カード"></dialog>
+"""
 
 
 def build(decklists: dict[str, dict], cards: dict[str, dict]) -> dict[str, str]:
@@ -236,15 +245,19 @@ def build(decklists: dict[str, dict], cards: dict[str, dict]) -> dict[str, str]:
     )
     # 中身が変わったときだけ新しい道にする。古い控えを読まれないように
     mark = hashlib.md5(data.encode("utf-8")).hexdigest()[:10]
-    script = (report.WEB_DIR / "deck.js").read_text(encoding="utf-8")
     sections = json.dumps(list(SECTION_ORDER), ensure_ascii=False)
+
+    def drawn(title: str, body: str, script: str) -> str:
+        """カードの材料を読み込んで、アドレスの中身を絵にするページ。"""
+        parts = [(report.WEB_DIR / name).read_text(encoding="utf-8") for name in ("cards.js", script)]
+        head = f'const CARDS = "data/cards.json?v={mark}", SECTIONS = {sections}, BACK = "{CARD_BACK}";'
+        return report.page(title, "", body + FOOTER, script="\n".join([head, *parts]))
+
     return {
         "data/cards.json": data,
         "consult.html": report.page(
             "Claudeに相談", "consult", CONSULT.replace("__ASK__", ASK_URL), script=CONSULT_SCRIPT
         ),
-        "deck.html": report.page(
-            "デッキ", "", DECK,
-            script=f'const CARDS = "data/cards.json?v={mark}", SECTIONS = {sections};\n{script}',
-        ),
+        "deck.html": drawn("デッキ", DECK, "deck.js"),
+        "board.html": drawn("盤面", BOARD, "board.js"),
     }

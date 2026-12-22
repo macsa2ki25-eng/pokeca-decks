@@ -71,6 +71,8 @@ ASK_URL = "https://claude.ai/artifact/Jy9GPhqmAyE1MaF269dC4S"
 # 共通部分を落として持ち、表示するときに組み立て直す。
 CARD_IMAGE_BASE = "https://www.pokemon-card.com/assets/images/card_images/large/"
 CARD_IMAGE_PREFIX = "/assets/images/card_images/large/"
+# カードの裏。盤面で、山札とサイドに使う。引けないときは、似た絵を自分で描く
+CARD_BACK = "https://www.pokemon-card.com/assets/images/noimage/poke_ura.jpg"
 
 # 採用率のグループ名。子どもが読める言い方にする。
 GROUP_LABELS = {

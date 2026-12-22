@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>盤面</title>
+<style>
+/* 週報の見た目。トップページ (site.py の STYLE) と同じ色・同じ形にそろえる。
+   同じサイトなのに別のページに見えると、どこに来たのか分からなくなる。
+   表は使わない。カードの絵と大きな数字だけで読めるようにする。 */
+:root{
+  color-scheme:light;
+  --bg:#FFF7EC; --card:#FFFFFF; --ink:#2B2118; --muted:#6F5F4F;
+  --gold:#FFB703; --blue:#3A86FF; --link:#1F6FEB; --line:#EFE1CE; --shadow:0 3px 0 #E8D6BE;
+  --up-ink:#0B7A3B; --down-ink:#B3261E;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","ヒラギノ丸ゴ ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+  font-size:17px;line-height:1.7;
+}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{max-width:620px;margin:0 auto;padding:6px 14px 56px}
+.top{
+  max-width:620px;margin:0 auto;padding:8px 14px 0;display:flex;flex-wrap:wrap;gap:0 18px;
+}
+.top a{color:var(--muted);font-size:15px;font-weight:700;text-decoration:none;padding:9px 0}
+.top a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
+h1{font-size:17px;color:var(--muted);line-height:1.4;margin:14px 0 0;text-align:center}
+h2{font-size:22px;line-height:1.4;margin:44px 0 2px}
+h3{font-size:16px;line-height:1.4;margin:18px 0 8px}
+p{margin:0}
+.hint{font-size:14px;color:var(--muted);margin:0 0 12px}
+.nb{white-space:nowrap}
+
+/* --- 週の切りかえ --- */
+.switch{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;text-align:center}
+.switch b{font-size:27px;line-height:1.3;letter-spacing:.01em}
+h1 small{
+  display:inline-block;margin-left:4px;padding:1px 10px;border-radius:999px;
+  background:var(--ink);color:#fff;font-size:13px;line-height:1.7;
+}
+.switch a{
+  display:grid;place-items:center;height:52px;border-radius:16px;text-decoration:none;
+  border:3px solid var(--line);background:var(--card);color:var(--ink);box-shadow:var(--shadow);
+  font-size:28px;line-height:1;font-weight:800;padding-bottom:4px;
+}
+footer + .switch,.ideas + .switch,article + .switch,ul + .switch,ol + .switch{margin-top:44px}
+.lead{font-size:19px;font-weight:800;line-height:1.6;margin:14px 2px 0;text-align:center;text-wrap:balance}
+
+/* --- カードの絵だけを切り抜く。
+   カードは縦長で、上から1割が名前、その下の4割が絵。まわりの枠も落とす。
+   位置も高さも枠に対する割合なので、枠の背が伸びても絵のところだけが見える --- */
+.art{
+  position:relative;display:block;overflow:hidden;aspect-ratio:3/2;
+  background:linear-gradient(135deg,#E9D8BF,#D9C2A0);
+}
+.art img{position:absolute;left:-8%;width:116%;top:-25%;height:243%;max-width:none;object-fit:cover;display:block}
+
+/* --- 順位 --- */
+.rank{list-style:none;margin:0;padding:0}
+.rank li{
+  background:var(--card);border:3px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);margin:0 0 10px;overflow:hidden;
+}
+.rank summary{
+  display:grid;grid-template-columns:96px 22px minmax(0,1fr) auto;align-items:center;gap:0 9px;
+  cursor:pointer;list-style:none;padding-right:14px;
+}
+.rank summary::-webkit-details-marker{display:none}
+/* 名前が2行になる行は背が伸びる。絵の枠も一緒に伸ばす */
+.rank li:not(.first) .art,.versus .art{aspect-ratio:auto;align-self:stretch;min-height:64px}
+.rank li:not(.first) .name,.versus .name{padding:6px 0}
+.rank .no{font-size:18px;font-weight:800;color:var(--muted);text-align:center}
+.name{font-weight:800;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.rank .pct{font-size:29px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.rank .pct small{font-size:16px;margin-left:1px}
+.rank .was{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.5}
+.rank .was.up{color:var(--up-ink)} .rank .was.down{color:var(--down-ink)}
+.rank .inside{padding:12px 14px;border-top:3px solid var(--line);font-size:15px}
+/* 1位だけ、絵を大きく出して文字を上にのせる */
+.rank .first summary{display:block;position:relative;padding:0;color:#fff}
+.rank .first .art{aspect-ratio:2/1;background:linear-gradient(135deg,#5B4A86,#2B2118)}
+.rank .first .art img{top:-40%;height:324%}
+.rank .first .art::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgb(20 12 6 / 0) 35%,rgb(20 12 6 / .85));
+}
+.rank .first .no{
+  position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;background:var(--gold);color:#4A3200;font-size:20px;
+}
+.rank .first .name{position:absolute;left:16px;bottom:10px;right:120px;font-size:25px;line-height:1.25}
+.rank .first .pct{position:absolute;right:16px;bottom:12px;font-size:46px;line-height:1}
+.rank .first .pct small{font-size:23px}
+.rank .first .was{color:#fff;font-size:14px;margin-top:2px}
+
+/* --- 決勝の成績 --- */
+.versus{list-style:none;margin:0;padding:0;background:var(--card);border:3px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.versus li{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:12px;align-items:center;padding-right:14px}
+.versus li + li{border-top:2px solid var(--line)}
+.versus .score{font-weight:800;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* --- 注目デッキ --- */
+article{
+  background:var(--card);border:3px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:14px 16px;margin:12px 0 0;
+}
+article h3{font-size:23px;margin:4px 0 4px;overflow-wrap:anywhere}
+article .label{font-size:14px;color:var(--muted);margin-top:10px}
+.badge{display:inline-block;border-radius:999px;padding:2px 14px;font-size:15px;font-weight:800}
+.badge.r1{background:var(--gold);color:#4A3200}
+.badge.r2{background:var(--blue);color:#fff}
+.when{font-size:15px;color:var(--muted);margin-left:10px}
+.fresh{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 0;padding:0}
+.fresh li{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.fresh img{display:block;width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:6px;margin-bottom:4px}
+.fresh b{display:block;font-size:15px}
+.shot{display:block;width:100%;height:auto;margin:10px 0 4px;border-radius:12px;border:2px solid var(--line);background:#fff}
+.go{display:inline-block;padding:8px 0 4px;font-size:16px;font-weight:700;text-decoration:none}
+
+/* --- よそで話題 --- */
+.ideas{list-style:none;margin:10px 0 0;padding:0}
+.ideas li{
+  display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;
+  background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:12px;margin:0 0 10px;
+}
+.ideas .art{border-radius:10px}
+.ideas b{line-height:1.4} .ideas p{font-size:15px;line-height:1.6} .ideas .hint{font-size:13px;margin:4px 0 0}
+footer{margin-top:36px;font-size:13px;color:var(--muted);line-height:1.8}
+footer a{color:var(--muted)}
+
+/* --- 60枚を絵で見せるページと、相談の入口 --- */
+.title{font-size:27px;color:var(--ink);text-align:left;margin:18px 0 6px;overflow-wrap:anywhere}
+.button{
+  display:block;margin:18px 0 0;padding:16px;border-radius:20px;text-align:center;text-decoration:none;
+  background:var(--gold);color:#3D2900;font-size:21px;font-weight:800;box-shadow:0 4px 0 #C98F00;
+}
+h2.up{color:var(--up-ink)} h2.down{color:var(--down-ink)}
+.cards{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
+.cards a{position:relative;display:block;border-radius:7px;text-decoration:none;color:var(--ink)}
+img.face{display:block;width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:7px;background:#E9D8BF}
+/* 絵が無いカード。名前を書いた札にする */
+span.face{
+  display:grid;place-items:center;width:100%;aspect-ratio:63/88;padding:4px;border:2px solid var(--line);border-radius:7px;
+  background:var(--card);font-size:13px;font-weight:700;line-height:1.35;text-align:center;overflow-wrap:anywhere;
+}
+.cards b{
+  position:absolute;right:4px;bottom:4px;min-width:30px;padding:0 7px;border-radius:9px;text-align:center;
+  background:rgb(20 12 6 / .86);color:#fff;font-size:18px;line-height:1.6;
+}
+.cards .in a{box-shadow:0 0 0 4px var(--gold)}
+@media (min-width:560px){.cards{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* --- 盤面。上が相手、下が自分。
+   大きさは全部、マットの横幅に対する割合 (--u が横幅の1%) で決める。スマホでもパソコンでも同じ形になる --- */
+.mat{--u:1vw;container-type:inline-size;margin:12px -14px 0;color:#fff;overflow:hidden;background:#1F4A69}
+@supports (width:1cqw){.mat{--u:1cqw}}
+@media (min-width:660px){.mat{margin-inline:0;border-radius:22px}}
+.half{display:grid;gap:calc(var(--u)*2.6);padding:calc(var(--u)*3) calc(var(--u)*2.4)}
+.half.me{background:linear-gradient(#34779F,#1D4766)}
+.half.foe{background:linear-gradient(#A04C57,#5F2932);rotate:180deg}
+/* 相手の側は丸ごと180度回す。数字と文字だけは、読める向きに戻す */
+.foe .up{rotate:180deg}
+.zone{position:relative;border-radius:calc(var(--u)*1.6);aspect-ratio:63/88;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.32)}
+.zone>small{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-size:max(9px,calc(var(--u)*2.4));letter-spacing:-.04em;line-height:1.2;font-weight:700;white-space:nowrap;
+  color:rgb(255 255 255/.72);
+}
+.zone button,.hand button{
+  position:relative;display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;
+}
+.mat .face{border-radius:calc(var(--u)*1.2);box-shadow:0 2px 5px rgb(0 0 0/.45)}
+.mat span.face{color:var(--ink);font-size:max(9px,calc(var(--u)*2.7));padding:2px}
+.front{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--u)*28) minmax(0,1fr);align-items:end}
+/* サイドは6枚を2列。取ったぶんは空ける */
+.prize{width:calc(var(--u)*17);aspect-ratio:auto;box-shadow:none}
+.prize>small{inset:auto 0 100% 0;padding-bottom:2px}
+.prizes{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1)}
+.prizes>*{margin-bottom:calc(var(--u)*-2.4)}
+.prizes>:nth-last-child(-n+2){margin-bottom:0}
+.back,.prizes .none{
+  display:block;position:relative;overflow:hidden;aspect-ratio:63/88;border-radius:calc(var(--u)*.9);
+}
+.back{
+  box-shadow:0 1px 3px rgb(0 0 0/.5),inset 0 0 0 calc(var(--u)*.5) #E9DFC2;
+  background:
+    radial-gradient(circle,#fff 0 9%,#26221E 9.5% 15%,transparent 15.5%),
+    linear-gradient(#26221E,#26221E) 50% 50%/46% 5% no-repeat,
+    radial-gradient(circle at 50% 50%,#D9483B 0 23%,transparent 23.5%),
+    linear-gradient(135deg,#2D6CB8,#173E78);
+}
+.back img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prizes .none{box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.28)}
+.count{
+  position:absolute;left:50%;top:50%;translate:-50% -50%;min-width:1.9em;padding:0 .4em;border-radius:99px;
+  background:rgb(12 12 16/.82);color:#fff;font-size:max(13px,calc(var(--u)*4.2));line-height:1.55;text-align:center;white-space:nowrap;
+}
+.stock{justify-self:end;width:calc(var(--u)*12.5);display:grid;gap:calc(var(--u)*2)}
+.bench{display:flex;gap:calc(var(--u)*1.6)}
+.seat{flex:0 0 calc((100% - (var(--n) - 1)*var(--u)*1.6)/var(--n))}
+/* スタジアムは、2匹のバトルポケモンの横 */
+.middle{position:relative;height:0;z-index:2}
+.stadium{position:absolute;left:calc(50% + var(--u)*15.2);top:0;translate:0 -50%;width:calc(var(--u)*14.4);background:rgb(0 0 0/.18)}
+/* 相手の手札は、裏向きで後ろに並べる */
+.backs{position:relative;display:flex;justify-content:center;margin-bottom:calc(var(--u)*-6)}
+.backs .back{width:calc(var(--u)*9)}
+.backs .back+.back{margin-left:calc(var(--u)*-3)}
+.backs .count{top:32%}
+
+/* ポケモンの上に出すもの。形は Pokémon TCG Live にならう */
+/* --f は、カードの大きさに合わせた倍率。ベンチが5匹より多いときは小さくする */
+.bench .poke{--f:min(1,5.6/var(--n))}
+.active .poke{--f:1.45}
+.foe .poke .energy svg{rotate:180deg}
+.poke .hp,.poke .hurt,.poke .mark,.poke .state{position:absolute;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+/* 残りHP */
+.poke .hp{
+  right:calc(var(--u)*-.6);top:calc(var(--u)*-.8);padding:.22em .42em;border-radius:99px;
+  background:rgb(12 12 16/.88);color:#fff;font-size:calc(var(--u)*3.3*var(--f));
+}
+.poke .hp.cut{color:#FFD94A}
+.poke .hp.low{color:#FF8D7A}
+/* ダメカン。のっている合計を1つの数字で */
+.poke .hurt{
+  right:calc(var(--u)*-.8);top:34%;display:grid;place-items:center;
+  width:calc(var(--u)*8.2*var(--f));height:calc(var(--u)*8.2*var(--f));border-radius:50%;
+  font-size:calc(var(--u)*3.8*var(--f));letter-spacing:-.03em;color:#fff;
+  background:radial-gradient(circle at 35% 28%,#FF9D3C,#E2381A 72%);
+  box-shadow:0 0 0 calc(var(--u)*.45) #fff,0 2px 6px rgb(0 0 0/.5);
+}
+.poke .mark{
+  left:calc(var(--u)*-.6);top:calc(var(--u)*-.8);min-width:1.5em;padding:.25em 0;border-radius:99px;
+  background:var(--gold);color:#3D2900;font-size:calc(var(--u)*3.2*var(--f));text-align:center;
+}
+.poke .energy{position:absolute;left:calc(var(--u)*.4);right:0;bottom:calc(var(--u)*-1);display:flex}
+.poke .energy svg{
+  flex:0 0 auto;width:calc(var(--u)*5.4*var(--f));height:calc(var(--u)*5.4*var(--f));border-radius:50%;
+  box-shadow:0 0 0 calc(var(--u)*.35) #fff,0 1px 3px rgb(0 0 0/.5);
+}
+.poke .energy svg+svg{margin-left:calc(var(--u)*-.9)}
+/* どうぐは、カードの左の真ん中に小さく差しこむ */
+.poke .tool{position:absolute;left:calc(var(--u)*-.8);top:30%;width:calc(var(--u)*5.6*var(--f))}
+.poke .tool+.tool{top:calc(30% + var(--u)*3*var(--f))}
+.poke .tool .face{border-radius:2px;box-shadow:0 0 0 1.5px #fff,0 1px 4px rgb(0 0 0/.6)}
+.poke .state{
+  left:50%;bottom:22%;translate:-50% 0;padding:.3em .6em;border-radius:6px;background:#7A3FA0;color:#fff;
+  font-size:calc(var(--u)*3*var(--f));white-space:nowrap;
+}
+.hand{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+@media (min-width:560px){.hand{grid-template-columns:repeat(9,minmax(0,1fr))}}
+.moves{margin:8px 0 0;padding-left:1.6em}
+.moves li{margin:4px 0;line-height:1.6}
+.moves li::marker{font-weight:800}
+#zoom{border:0;padding:0;background:none;width:min(84vw,360px);max-height:none}
+#zoom::backdrop{background:rgb(20 12 6/.8)}
+#zoom .big{color:#fff;font-weight:700;text-align:center;line-height:1.6}
+#zoom .face{border-radius:14px}
+#zoom p{margin-top:10px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="ページ"><a href="index.html">きょうのポケカ</a><a href="report.html">週報</a><a href="https://claude.ai/artifact/Jy9GPhqmAyE1MaF269dC4S">Claudeに相談</a></nav>
+<main>
+<h1 class="title" id="title">盤面</h1>
+<div id="scenes">読み込んでいます</div>
+<dialog id="zoom" aria-label="カード"></dialog>
+<footer>カードの画像は<a href="https://www.pokemon-card.com/" target="_blank" rel="noopener">公式サイト</a>のものです。家族用の個人的なまとめで、公式とは関係ありません。</footer>
+</main>
+<script>const CARDS = "data/cards.json?v=e590f5d534", SECTIONS = ["ポケモン", "ポケモンのどうぐ", "グッズ", "サポート", "スタジアム", "エネルギー"], BACK = "https://www.pokemon-card.com/assets/images/noimage/poke_ura.jpg";
+// deck.html と board.html が使う、カードの材料と部品
+const $ = (id) => document.getElementById(id);
+
+const el = (tag, words, cls) => {
+  const node = document.createElement(tag);
+  if (words) node.textContent = words;
+  if (cls) node.className = cls;
+  return node;
+};
+
+const CARD = { base: "", byId: new Map() };
+const loadCards = async () => {
+  const data = await (await fetch(CARDS)).json();
+  CARD.base = data.base;
+  for (const card of data.cards) for (const id of [card.id, ...(card.ids || [])]) CARD.byId.set(id, card);
+};
+
+// カードの絵。読めないときは、名前を書いた札にする
+const picture = (id) => {
+  const card = CARD.byId.get(id), name = el("span", card ? card.n : id, "face");
+  if (!card?.i) return name;
+  const img = el("img", "", "face");
+  img.alt = card.n;
+  img.loading = "lazy";
+  img.src = CARD.base + card.i;
+  img.addEventListener("error", () => img.replaceWith(name));
+  return img;
+};
+
+// 実際の盤面 (プレイマット) を、カードの画像で再現する。
+// 中身はアドレスの # のうしろに入っている (board.py の packed)。
+//   {t: 見出し, s: [場面, …]}
+//   場面 {t: 見出し, v: [動き, …], m: 自分, f: 相手, s: スタジアムのID}
+//   自分・相手 {a: バトル場, b: [ベンチ, …], h: [手札のID, …] か枚数, p: サイドの残り, k: 山札, x: [トラッシュのID, …]}
+//   ポケモン [ID, しるし, エネルギー, ダメージ, [ついているカードのID, …], 状態]
+//
+// 置き場所は公式のプレイマットと同じ。自分から見て、左にサイド、右の手前に山札、その奥にトラッシュ、
+// スタジアムはバトル場の横。相手の側は、同じものを180度回して置く (数字だけは読める向きに戻す)。
+
+// エネルギーのしるし: [明るい色, 暗い色, しるしの色, 形]
+const ENERGY = {
+  草: ["#8FD15A", "#2F8A3A", "#10240F", "M5 19C4 10 10 5 20 4c0 10-5 16-13 15l7-9-9 9z"],
+  炎: ["#FF9A5A", "#D8331F", "#2A0B06", "M12 2c1 4 6.5 6 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 8 9 8 6c2 1 3 2.5 3 4.5C12.5 8 12.5 5 12 2z"],
+  水: ["#7CC8F5", "#1F74C4", "#071C33", "M12 2.5c4 5 6.5 8 6.5 11.7a6.5 6.5 0 0 1-13 0C5.5 10.5 8 7.5 12 2.5z"],
+  雷: ["#FFEE7A", "#E8B400", "#2B2000", "M14 2 5 13.5h5.5L9 22l10-12.5h-6z"],
+  超: ["#D7A3E8", "#8A45AE", "#22092E", "M2.5 12c3-4.5 6-6.5 9.5-6.5s6.5 2 9.5 6.5c-3 4.5-6 6.5-9.5 6.5S5.5 16.5 2.5 12zM12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z"],
+  闘: ["#EBA468", "#A9541C", "#2A1204", "M5 11V7.5h3V11h.8V5.5h3V11h.8V5.5h3V11h.8V7.5H19V15a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z"],
+  悪: ["#7D9BA3", "#1F3A44", "#040A0C", "M14.5 3.5a9 9 0 1 0 6 13.5A9.5 9.5 0 0 1 14.5 3.5z"],
+  鋼: ["#E3EAEE", "#8496A0", "#1B2429", "M12 2.5l8.3 4.8v9.4L12 21.5l-8.3-4.8V7.3zM12 8.3a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4z"],
+  無: ["#FFFFFF", "#CFC9BF", "#2B2723", "M12 2.5l2.3 5.5 5.9-1.2L16.7 12l3.5 5.2-5.9-1.2L12 21.5 9.7 16l-5.9 1.2L7.3 12 3.8 6.8 9.7 8z"],
+};
+const NS = "http://www.w3.org/2000/svg";
+const symbol = (type, label) => {
+  const [light, dark, ink, path] = ENERGY[type] || ENERGY.無;
+  const svg = document.createElementNS(NS, "svg"), p = document.createElementNS(NS, "path");
+  svg.setAttribute("viewBox", "-4 -4 32 32");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", label);
+  svg.style.background = `radial-gradient(circle at 35% 28%, ${light}, ${dark} 78%)`;
+  p.setAttribute("d", path);
+  p.setAttribute("fill", ink);
+  p.setAttribute("fill-rule", "evenodd");
+  svg.append(p);
+  return svg;
+};
+const nameOf = (id) => CARD.byId.get(id)?.n || id;
+const isEnergy = (id) => CARD.byId.get(id)?.s === SECTIONS.length - 1;
+// 特殊エネルギーは、名前にあるタイプのしるしで出す
+const typeOf = (id) => [...nameOf(id)].find((c) => ENERGY[c]) || "無";
+
+// 裏向きのカード
+const back = () => {
+  const box = el("span", "", "back"), img = el("img");
+  img.alt = "";
+  img.src = BACK;
+  img.addEventListener("error", () => img.remove());
+  box.append(img);
+  return box;
+};
+
+// 押すと大きく見える
+const zoom = (id, words) => {
+  const box = $("zoom"), big = el("div", "", "big");
+  big.append(picture(id), el("p", words));
+  box.replaceChildren(big);
+  box.showModal();
+};
+const tap = (id, words, cls) => {
+  const button = el("button", "", cls);
+  button.type = "button";
+  button.setAttribute("aria-label", words);
+  button.append(picture(id));
+  button.addEventListener("click", () => zoom(id, words));
+  return button;
+};
+
+const pokemon = ([id, mark, energy, damage, items, state]) => {
+  const full = CARD.byId.get(id)?.h, left = full && full - (damage || 0);
+  const energies = [...(energy || "")].map((t) => [t, `${t}エネルギー`]);
+  const tools = [];
+  for (const item of items || []) isEnergy(item) ? energies.push([typeOf(item), nameOf(item)]) : tools.push(item);
+  const words = [
+    nameOf(id) + (mark || ""), full && `HP${left}/${full}`, damage && `ダメージ${damage}`,
+    energies.length && energies.map((x) => x[1]).join("、"), tools.map(nameOf).join("、"), state,
+  ].filter(Boolean).join("　");
+  const box = tap(id, words, "poke");
+  if (mark) box.append(el("b", mark, "mark up"));
+  if (full) box.append(el("b", String(left), "hp up" + (left <= full / 3 ? " low" : damage ? " cut" : "")));
+  if (damage) box.append(el("b", String(damage), "hurt up"));
+  if (energies.length) {
+    const row = el("span", "", "energy");
+    row.append(...energies.map(([type, label]) => symbol(type, label)));
+    box.append(row);
+  }
+  for (const tool of tools) { const t = el("span", "", "tool"); t.append(picture(tool)); box.append(t); }
+  if (state) box.append(el("b", state, "state up"));
+  return box;
+};
+
+const zone = (cls, label, ...inside) => {
+  const box = el("div", "", "zone " + cls);
+  if (label) box.append(el("small", label, "up"));
+  box.append(...inside.filter(Boolean));
+  return box;
+};
+const count = (n) => (n == null ? null : el("b", String(n), "count up"));
+
+const half = (side, foe) => {
+  const box = el("div", "", "half " + (foe ? "foe" : "me"));
+  const prizes = el("div", "", "prizes");
+  for (let i = 0; i < 6; i++) prizes.append(i < (side.p ?? 6) ? back() : el("span", "", "none"));
+  const active = side.a ? pokemon(side.a) : null;
+  const trash = side.x || [];
+  const stock = el("div", "", "stock");
+  stock.append(
+    zone("deck", "山札", side.k === 0 ? null : back(), count(side.k)),
+    zone("trash", "トラッシュ", trash.length ? tap(trash.at(-1), `トラッシュ: ${trash.map(nameOf).join("、")}`, "top") : null,
+      trash.length ? count(trash.length) : null),
+  );
+  const front = el("div", "", "front");
+  front.append(zone("prize", "サイド", prizes, count(side.p)), zone("active", "バトル場", active), stock);
+  // 相手の側は丸ごと回すので、書かれた順が左から並ぶように、先に逆にしておく
+  const list = foe ? [...(side.b || [])].reverse() : side.b || [];
+  const bench = el("div", "", "bench"), seats = Math.max(5, list.length);
+  bench.style.setProperty("--n", seats);
+  const cards = list.map((p) => zone("seat", "", pokemon(p)));
+  while (cards.length < seats) foe ? cards.unshift(zone("seat", "")) : cards.push(zone("seat", ""));
+  bench.append(...cards);
+  box.append(front, bench);
+  if (foe && typeof side.h === "number") {
+    const hand = el("div", "", "backs");
+    for (let i = 0; i < Math.min(side.h, 12); i++) hand.append(back());
+    hand.append(el("b", `手札 ${side.h}`, "count up"));
+    box.append(hand);
+  }
+  return box;
+};
+
+const fan = (words, ids) => {
+  const list = el("div", "", "hand");
+  list.append(...ids.map((id) => tap(id, nameOf(id), "one")));
+  return [el("h3", words), list];
+};
+
+const scene = (s) => {
+  const box = el("section"), mat = el("div", "", "mat"), middle = el("div", "", "middle");
+  box.append(el("h2", s.t));
+  if (s.v?.length) {
+    const moves = el("ol", "", "moves");
+    moves.append(...s.v.map((move) => el("li", move)));
+    box.append(moves);
+  }
+  middle.append(zone("stadium", s.s ? "" : "スタジアム", s.s ? tap(s.s, nameOf(s.s), "top") : null));
+  mat.append(half(s.f, true), middle, half(s.m, false));
+  box.append(mat);
+  if (Array.isArray(s.m.h) && s.m.h.length) box.append(...fan(`手札 ${s.m.h.length}枚`, s.m.h));
+  else if (typeof s.m.h === "number") box.append(el("h3", `手札 ${s.m.h}枚`));
+  if (s.m.x?.length) box.append(...fan(`自分のトラッシュ ${s.m.x.length}枚`, s.m.x));
+  if (s.f.x?.length) box.append(...fan(`相手のトラッシュ ${s.f.x.length}枚`, s.f.x));
+  return box;
+};
+
+async function show() {
+  const code = /(?:^#|&)b=([\w-]+)/.exec(location.hash)?.[1];
+  if (!code) { $("scenes").textContent = "盤面の中身がありません。"; return; }
+  const bytes = Uint8Array.from(atob(code.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+  const data = JSON.parse(new TextDecoder().decode(bytes));
+  await loadCards();
+  $("title").textContent = document.title = data.t || "盤面";
+  $("scenes").replaceChildren(...data.s.map(scene));
+}
+
+const start = () => show().catch(() => { $("scenes").textContent = "読み込めませんでした。開き直してください。"; });
+$("zoom").addEventListener("click", () => $("zoom").close());
+addEventListener("hashchange", start);
+start();
+</script>
+</body>
+</html>

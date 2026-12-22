@@ -4,6 +4,7 @@
     python -m src.pokeca.cli build            # site/ のページを全部作る
     python -m src.pokeca.cli scout-check      # muse が集めた話の形を確かめる
     python -m src.pokeca.cli deck-link        # 60枚を確かめて、絵で見せるリンクを出す
+    python -m src.pokeca.cli board-link       # 盤面を確かめて、絵で見せるリンクを出す
     python -m src.pokeca.cli list --rank 1    # 親がターミナルで確認する用
     python -m src.pokeca.cli rank --days 7    # ランキングを表示
     python -m src.pokeca.cli sample           # サンプルデータを入れて動作確認
@@ -21,6 +22,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import click
+import yaml
 from bs4 import BeautifulSoup
 from rich.console import Console
 from rich.markup import escape
@@ -808,6 +810,34 @@ def cmd_deck_link(code: str, list_file: Path | None, out_, in_, title: str) -> N
     click.echo("\n" + ask.link(deck, versions, title=title, out=out, into=into, unseen=set(unseen)))
 
 
+@main.command("board-link")
+@click.argument("file", type=click.Path(exists=True, path_type=Path))
+@click.option("--title", default="", help="ページの見出し")
+def cmd_board_link(file: Path, title: str) -> None:
+    """盤面を確かめ、出ているカードの文を並べて、絵で見せるリンクを出す。
+
+    Claude が「次の一手は？」に答えるときに使う (docs/ASK.md)。書き方は board.py にある。
+    """
+    from src.pokeca import ask, board
+    from src.pokeca.cardstore import load_cards, load_decklists
+
+    versions = ask.Versions(load_cards(), load_decklists())
+    try:
+        scenes = board.read(file.read_text(encoding="utf-8"), versions)
+    except (ValueError, TypeError, AttributeError, yaml.YAMLError) as error:
+        console.print(f"[red]{escape(str(error))}[/red]")
+        sys.exit(1)
+    wrong = []
+    for scene in scenes:
+        click.echo(board.sheet(scene, versions) + "\n")
+        wrong += [f"{scene.title}: {text}" for text in board.problems(scene, versions)]
+    for text in wrong:
+        console.print(f"[red]{escape(text)}[/red]")
+    if wrong:
+        sys.exit(1)
+    click.echo(board.link(scenes, versions, title=title))
+
+
 # ------------------------------------------------------------------
 # fetch-decks / fetch-cards
 # ------------------------------------------------------------------
@@ -1181,7 +1211,7 @@ def cmd_check_images(count: int) -> None:
     """
     from src.pokeca import http
     from src.pokeca.cardstore import load_cards
-    from src.pokeca.site import CARD_IMAGE_BASE, CARD_IMAGE_PREFIX
+    from src.pokeca.site import CARD_BACK, CARD_IMAGE_BASE, CARD_IMAGE_PREFIX
 
     paths = [
         card["image"][len(CARD_IMAGE_PREFIX):]
@@ -1191,6 +1221,13 @@ def cmd_check_images(count: int) -> None:
     if not paths:
         console.print("[yellow]カード画像のURLをまだ持っていません。[/yellow]")
         return
+
+    # カードの裏は、引けなければ自分で描いた絵に替わる。止めずに、知らせるだけ
+    try:
+        back = http.get(CARD_BACK, respect_robots=False)
+        console.print(f"  カードの裏: {back.status_code} {back.headers.get('Content-Type')} {len(back.content):,}バイト")
+    except Exception as exc:
+        console.print(f"  カードの裏: 引けない ({type(exc).__name__})")
 
     ok = 0
     for path in paths[:count]:
