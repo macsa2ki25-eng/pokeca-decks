@@ -21,7 +21,7 @@ import json
 import re
 import unicodedata
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
@@ -29,6 +29,7 @@ from urllib.parse import urlparse
 import yaml
 
 from src.pokeca import meta
+from src.pokeca.models import EVENT_CITY
 from src.pokeca.stats import fisher
 from src.pokeca.store import POKECA_DIR
 
@@ -67,6 +68,7 @@ class Check:
     label: str
     what: str = ""
     history: list[tuple[int, int]] | None = None
+    found: list[meta.Deck] = field(default_factory=list)  # その工夫で入賞した60枚
 
 
 def _plain(text: str) -> str:
@@ -264,12 +266,48 @@ def known_names(results, cards: dict[str, dict]) -> tuple[list[str], list[str]]:
 # ------------------------------------------------------------------
 
 
+def _has(deck: meta.Deck, note: Note) -> bool:
+    """話に出てきたカードやデッキに当てはまるか。"""
+    if note.card:
+        return (not note.deck or deck.family == note.deck) and note.card in deck.counts
+    return deck.family == note.deck
+
+
+def _debut(note: Note, week: meta.Week, history: list[tuple[int, int]]) -> Check:
+    """まだ見ない工夫だという話。今シーズン、もう入賞していないかを調べる。
+
+    この環境だけを見て「まだ1件も入賞していない」と書いたことがあった。
+    実際は、しんかジャマー入りのドラパルトexが前の環境のシティで優勝していた。
+    前の環境と、結果が先に出やすいジムバトルまで見る。
+    """
+    here = [d for d in [*week.before, *week.decks] if _has(d, note)]
+    codes = {d.code for d in here}
+    past = [d for d in week.earlier if _has(d, note) and d.code not in codes]
+    gym = [d for d in week.gym if _has(d, note)]
+    found = sorted([*here, *past, *gym], key=lambda d: d.date, reverse=True)
+    found.sort(key=lambda d: (d.event != EVENT_CITY, d.rank))
+    if here:
+        verdict, label = "合っている", f"この環境で{len(here)}件が入賞"
+    elif past:
+        verdict, label = "合っている", f"前の環境で{len(past)}件が入賞していた"
+    elif gym:
+        verdict, label = "まだ", f"シティではまだ。ジムバトルで{len(gym)}件が優勝"
+    else:
+        verdict, label = "まだ", "今シーズンまだ1件も入賞していない"
+    return Check(verdict, label, _what(note), history, found[:3])
+
+
 def _count(decks: list[meta.Deck], note: Note) -> tuple[int, int]:
     """(当てはまる件数, 分母)。"""
     if note.card:
         pool = [d for d in decks if not note.deck or d.family == note.deck]
         return sum(1 for d in pool if note.card in d.counts), len(pool)
     return sum(1 for d in decks if d.family == note.deck), len(decks)
+
+
+def about(note: Note) -> str:
+    """何についての話か。「ドータクン・ドラパルトex」"""
+    return "・".join(x for x in (note.card, note.deck) if x) or "全体"
 
 
 def _what(note: Note) -> str:
@@ -298,11 +336,8 @@ def check(note: Note, week: meta.Week) -> Check:
         return Check("まだ", "このサイトの入賞デッキにはまだ出ていない", "・".join(note.unseen))
     history = [_count(g, note) for g in week.by_week()]
     what = _what(note)
-    hits = sum(k for k, _ in history)
     if note.expect == "new":
-        if hits:
-            return Check("合っている", f"この環境で{hits}件が入賞", what, history)
-        return Check("まだ", "まだ1件も入賞していない", what, history)
+        return _debut(note, week, history)
     if note.expect == "none":
         return Check("不明", "数字を並べておく", what, history)
     if not week.before:

@@ -149,6 +149,46 @@ def test_まだ入賞していないカードも載せて確認だけ頼む():
     assert scout.check(note, facts[-1].week).verdict == "まだ"
 
 
+def with_newcomer(day, event="city", rank=1):
+    """ユキメノコを入れたドラパルトexが、その日に1件だけ入賞したシーズン。"""
+    league = season()
+    code = league.add(day, "ドラパルトex", {**PLAIN, "ユキメノコ": 1}, rank, "店", event=event)
+    return code, league
+
+
+@pytest.mark.parametrize(
+    "day, event, verdict, words_, link",
+    [
+        ("2026-12-19", "city", "合っている", "この環境で1件が入賞", "consult.html#code="),
+        ("2026-09-27", "city", "合っている", "前の環境で1件が入賞していた", "consult.html#code="),
+        ("2026-10-18", "gym", "まだ", "ジムバトルで1件が優勝", "deckID/"),
+    ],
+)
+def test_新しい工夫は前の環境とジムバトルまで調べる(day, event, verdict, words_, link):
+    note, _ = read(card="ユキメノコ", expect="new")
+    code, league = with_newcomer(day, event)
+    pages, facts = make(league, notes=[note])
+    found = scout.check(note, facts[-1].week)
+    assert found.verdict == verdict and words_ in found.label
+    assert [d.code for d in found.found] == [code]
+    assert f"{link}{code}" in pages["report.html"]
+
+
+def test_だれも入賞していない工夫はそう書く():
+    note, _ = read(card="ユキメノコ", expect="new")
+    pages, facts = make(season(), notes=[note])
+    found = scout.check(note, facts[-1].week)
+    assert found.label == "今シーズンまだ1件も入賞していない" and found.found == []
+    assert "入賞した60枚" not in pages["report.html"]
+
+
+def test_ジムバトルは週報の件数に入れない():
+    _, plain = make(season())
+    _, league = with_newcomer("2026-12-19", "gym")
+    _, mixed = make(league)
+    assert len(mixed[-1].week.decks) == len(plain[-1].week.decks)
+
+
 @pytest.mark.parametrize(
     "change, word",
     [

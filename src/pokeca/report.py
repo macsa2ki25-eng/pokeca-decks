@@ -28,6 +28,7 @@ from urllib.parse import quote
 
 from src.pokeca import meta, scout
 from src.pokeca.meta import UNKNOWN, Deck, Move, Week
+from src.pokeca.models import EVENT_GYM
 from src.pokeca.stats import percent
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
@@ -173,6 +174,21 @@ def place(deck: Deck) -> str:
     rank = "優勝" if deck.rank == 1 else "準優勝"
     where = f"{deck.prefecture} {deck.store}".strip()
     return f"{day_long(deck.date)} {where} {rank}".replace("  ", " ")
+
+
+def won(deck: Deck) -> str:
+    """「9/27 熊本 優勝」「10/18 ジムバトル優勝」。文の中に置く短い形。"""
+    if deck.event == EVENT_GYM:
+        return f"{day(deck.date)} ジムバトル優勝"
+    rank = "優勝" if deck.rank == 1 else "準優勝"
+    return " ".join(x for x in (day(deck.date), deck.prefecture, rank) if x)
+
+
+def won_link(deck: Deck) -> str:
+    """その60枚を開くリンク。相談室に入っているのはシティリーグの分だけ。"""
+    if deck.event == EVENT_GYM:
+        return f'<a href="{e(deck_url(deck.code))}" target="_blank" rel="noopener">{e(won(deck))}</a>'
+    return f'<a href="{e(consult_url(deck.code))}">{e(won(deck))}</a>'
 
 
 def card_level(move: Move) -> str:
@@ -719,16 +735,16 @@ def section_verdicts(f: Facts) -> str:
 def scout_card(n: scout.Note, check: scout.Check, table: str) -> str:
     """1件の話と、数字での裏取り。"""
     tone = {"合っている": "up", "逆": "down"}.get(check.verdict, "")
-    about = "・".join(x for x in (n.card, n.deck) if x)
     src = e(n.source_title or "出典")
     if n.source_url:
         src = f'<a href="{e(n.source_url)}" target="_blank" rel="noopener">{src}</a>'
     when = f"（{day(n.source_date)}）" if n.source_date else ""
     return (
-        f'<div class="card"><p><b>{e(about) if about else "全体"}</b>'
+        f'<div class="card"><p><b>{e(scout.about(n))}</b>'
         f' <span class="tag {tone}">{e(check.label)}</span></p>'
         f"<p>{e(n.claim)}{f' {e(n.why)}' if n.why else ''}</p>"
-        f'<p class="small">出典: {src}{when}</p>{table}</div>'
+        + (f'<p>入賞した60枚: {"、".join(map(won_link, check.found))}</p>' if check.found else "")
+        + f'<p class="small">出典: {src}{when}</p>{table}</div>'
     )
 
 
@@ -924,7 +940,10 @@ def build(
         ({ファイル名: HTML}, 週ごとの計算結果 (古い順))
     """
     decks = meta.city_decks(results, decklists, cards)
-    weeks = meta.split_weeks(decks, meta.environments(results, decklists, cards))
+    weeks = meta.split_weeks(
+        decks, meta.environments(results, decklists, cards),
+        meta.gym_decks(results, decklists, cards),
+    )
     if not weeks:
         return {}, []
     facts = gather(weeks, today)

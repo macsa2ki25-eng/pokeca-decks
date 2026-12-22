@@ -167,10 +167,17 @@ def build(
         for n in mine:
             c = scout.check(n, week)
             numbers = f" [{_steps(c.history)}]" if c.history else ""
-            out.append(f"- {n.claim} → {c.label}{numbers}。出典 {n.source_url}")
+            lists = "、".join(f"{report.won(d)} {d.code}" for d in c.found)
+            out.append(
+                f"- {scout.about(n)}: {n.claim} → {c.label}{numbers}"
+                + (f"（{lists}）" if lists else "")
+                + f"。出典 {n.source_url}"
+            )
         for n, c in later:
             numbers = f" [{_steps(c.history)}]" if c.history else ""
-            out.append(f"- （{day(n.week)}の週の話）{n.claim} → {c.label}{numbers}")
+            out.append(
+                f"- （{day(n.week)}の週の話）{scout.about(n)}: {n.claim} → {c.label}{numbers}"
+            )
         out.append("")
 
     out += ["## museへの連絡", ""]

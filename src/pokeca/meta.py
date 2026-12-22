@@ -30,7 +30,7 @@ import yaml
 
 from src.pokeca.cardstore import load_cards
 from src.pokeca.classify import deck_counts
-from src.pokeca.models import EVENT_CITY, DeckResult
+from src.pokeca.models import EVENT_CITY, EVENT_GYM, DeckResult
 from src.pokeca.stats import fisher, percent, stratified, trend
 from src.pokeca.store import POKECA_DIR
 
@@ -142,7 +142,7 @@ def environments(
 
 @dataclass(frozen=True, eq=False)
 class Deck:
-    """シティリーグで入賞した1つのデッキ。"""
+    """入賞した1つのデッキ。"""
 
     code: str
     name: str
@@ -152,6 +152,7 @@ class Deck:
     prefecture: str = ""
     venue: str = ""  # 同じ大会の優勝と準優勝を組にする手がかり
     counts: dict[str, int] = field(default_factory=dict)
+    event: str = EVENT_CITY
 
     @property
     def family(self) -> str:
@@ -187,12 +188,13 @@ def week_end(monday: str) -> str:
 
 
 def city_decks(
-    results: list[DeckResult], decklists: dict[str, dict], cards: dict[str, dict]
+    results: list[DeckResult], decklists: dict[str, dict], cards: dict[str, dict],
+    *, event: str = EVENT_CITY,
 ) -> list[Deck]:
     """シティリーグの結果と60枚の中身を組にする。古い順。"""
     out = []
     for r in results:
-        if r.event_type != EVENT_CITY or r.deck_code not in decklists or not r.date:
+        if r.event_type != event or r.deck_code not in decklists or not r.date:
             continue
         counts = deck_counts(decklists[r.deck_code], cards)
         if not counts:
@@ -206,10 +208,21 @@ def city_decks(
             Deck(
                 code=r.deck_code, name=r.deck_name, date=r.date, rank=r.rank,
                 store=r.store, prefecture=r.prefecture, venue=venue, counts=counts,
+                event=event,
             )
         )
     out.sort(key=lambda d: (d.date, d.venue, d.rank, d.code))
     return out
+
+
+def gym_decks(
+    results: list[DeckResult], decklists: dict[str, dict], cards: dict[str, dict]
+) -> list[Deck]:
+    """ジムバトルの優勝。
+
+    週報の件数や割合には入れない。新しい工夫がもう試されているかを調べるときだけ使う。
+    """
+    return city_decks(results, decklists, cards, event=EVENT_GYM)
 
 
 def overlap(a: Deck | dict[str, int], b: Deck | dict[str, int]) -> int:
@@ -237,6 +250,7 @@ class Week:
     earlier: list[Deck]  # 今シーズンの、この週より前すべて
     weeks: list[str]  # 同じ環境の週 (この週まで)。月曜日の並び
     left_out: int = 0  # 新弾の発売前だったので数えなかった件数
+    gym: list[Deck] = field(default_factory=list)  # ジムバトルの優勝。今シーズン、この週まで
 
     @property
     def end(self) -> str:
@@ -255,7 +269,9 @@ class Week:
         return [groups[w] for w in self.weeks]
 
 
-def split_weeks(decks: list[Deck], envs: list[Environment]) -> list[Week]:
+def split_weeks(
+    decks: list[Deck], envs: list[Environment], gym: list[Deck] | None = None
+) -> list[Week]:
     """結果のあった週だけを、古い順に返す。"""
 
     def env_at(day: str) -> Environment | None:
@@ -281,6 +297,7 @@ def split_weeks(decks: list[Deck], envs: list[Environment]) -> list[Week]:
                 earlier=[d for d in decks if d.week < start],
                 weeks=sorted({d.week for d in [*before, *mine]}),
                 left_out=len(whole) - len(mine),
+                gym=[d for d in gym or [] if d.date <= week_end(start)],
             )
         )
     return [w for w in out if w.decks]
