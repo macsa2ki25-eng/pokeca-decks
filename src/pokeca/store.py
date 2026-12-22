@@ -8,12 +8,19 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
 
-from src.pokeca.models import EVENT_GYM, DeckResult, normalize_deck_name
+from src.pokeca.models import (
+    EVENT_CITY,
+    EVENT_GYM,
+    DeckResult,
+    normalize_deck_name,
+    normalize_store,
+)
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 POKECA_DIR = ROOT / "data" / "pokeca"
@@ -83,8 +90,26 @@ def merge_results(
             added += 1
             continue
 
-        # 既存レコードの空欄だけを埋める (すでに入っている値は上書きしない)
         changed = False
+
+        # 店名が分からないまま入っていた記録に、店名つきのものが来た。
+        # 平日のまとめ記事を日付の見出しごと1つの店として読んでいた時期があり、
+        # そのときの記録は日付も大会ページのリンクもずれているので、
+        # 空欄を埋めるのではなく、場所にかかわるものをまとめて置きかえる。
+        if (
+            current.event_type == EVENT_CITY == record.event_type
+            and not current.store
+            and record.store
+        ):
+            current.date = record.date
+            current.store = record.store
+            current.store_key = record.store_key
+            for fieldname in ("prefecture", "source_url", "event_url"):
+                if getattr(record, fieldname):
+                    setattr(current, fieldname, getattr(record, fieldname))
+            changed = True
+
+        # 既存レコードの空欄だけを埋める (すでに入っている値は上書きしない)
         for fieldname in (
             "prefecture",
             "league",
@@ -135,12 +160,56 @@ def load_deck_catalog() -> set[str]:
     return {normalize_deck_name(n) for n in data.get("decks", []) if n}
 
 
+def repair_stores(results: list[DeckResult]) -> int:
+    """日付の見出しが店名に入ってしまった記録を直す。
+
+    「シティリーグ12/8【火】」という店は無い。平日のまとめ記事の見出しで、
+    そこに書いてある日付のほうが本当の開催日。日付をそこから取り直し、
+    店名は「分からない」に戻す。店名は記事を読み直したときに入る。
+
+    「〇〇店（大阪）-2」のように番号が付いて都道府県が取れていなかったものも、
+    ここで分ける。
+
+    Returns:
+        直した件数
+    """
+    from src.pokeca.sources.pokecabook import article_of, heading_date, split_store
+
+    today = now_jst().date()
+    fixed = 0
+    # 日付の見出し1つに1店舗だけなら、付いている大会ページのリンクは正しい
+    winners: Counter[tuple[str, str]] = Counter(
+        (article_of(r), r.store) for r in results if r.rank == 1 and r.store
+    )
+    for record in results:
+        if record.event_type != EVENT_CITY or not record.store:
+            continue
+        day = heading_date(record.store, today)
+        if day:
+            if winners[(article_of(record), record.store)] > 1:
+                record.event_url = ""
+            record.date = day
+            record.store = ""
+            record.store_key = ""
+            fixed += 1
+            continue
+        if not record.prefecture:
+            store, prefecture = split_store(record.store)
+            if prefecture:
+                record.store = store
+                record.store_key = normalize_store(store)
+                record.prefecture = prefecture
+                fixed += 1
+    return fixed
+
+
 def sanitize_results(
     results: list[DeckResult], known_decks: set[str] | None = None
 ) -> tuple[list[DeckResult], int]:
     """デッキ名として妥当でないものを空にする。
 
-    2段階で判定する。
+    先に、店名のところに日付の見出しが入ってしまった記録を直す
+    (repair_stores)。そのあと、デッキ名を2段階で判定する。
 
     1. 形からおかしいもの ―「8/10(月)」のような日付、「〜環境」「〜まとめ」
     2. デッキ一覧ページに載っていない名前 ―「アビスアイ」「ストームエメラルダ」
@@ -158,7 +227,7 @@ def sanitize_results(
     known = known_decks if known_decks is not None else load_deck_catalog()
     today = now_jst().date().isoformat()
 
-    fixed = 0
+    fixed = repair_stores(results)
     for record in results:
         # 未来の開催日は、年の判定を誤ったもの。1年戻せば正しい日付になる。
         # マージは空欄しか埋めないので、放置すると永久に直らない。

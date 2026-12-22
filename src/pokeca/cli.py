@@ -188,6 +188,9 @@ def cmd_collect(
     collected = apply_aliases(collected)
     existing = load_results()
 
+    if "pokecabook" in targets and "pokecabook" not in unreachable:
+        collected.extend(_reread_articles(existing, collected))
+
     # 本物のデータが取れたら、動作確認用のサンプルは役目を終える。
     # 混ざったまま集計するとランキングが嘘になるので捨てる。
     samples = [r for r in existing if r.source == "sample"]
@@ -235,6 +238,31 @@ def cmd_collect(
 
     if failures:
         console.print("[yellow]一部の収集元で失敗しています:[/yellow] " + " / ".join(failures))
+
+
+def _reread_articles(
+    existing: list[DeckResult], collected: list[DeckResult]
+) -> list[DeckResult]:
+    """店名が分からないままの記事を、1日に数本だけ読み直す。
+
+    読めた記事は「読んだ日」を今日にしておく。それでも店名が取れなければ
+    記事のほうに書かれていないということなので、毎日取りに行き続けない。
+    """
+    from src.pokeca.sources import pokecabook
+
+    just_read = {pokecabook.article_of(r) for r in collected}
+    urls = pokecabook.to_revisit(existing, just_read)
+    if not urls:
+        return []
+    found, seen = pokecabook.revisit(urls, log=console.print)
+    stamp = now_jst().isoformat(timespec="seconds")
+    for record in found:
+        record.collected_at = stamp
+    for record in existing:
+        if not record.store and pokecabook.article_of(record) in seen:
+            record.collected_at = stamp
+    console.print(f"  店名を取り直すために {len(seen)} 記事を読み直しました")
+    return found
 
 
 def _prune_orphan_decklists(results: list[DeckResult]) -> None:

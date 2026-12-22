@@ -62,6 +62,7 @@ def test_store_normalization_ignores_spacing():
         ("BOOKOFFPLUS　アミューあつぎ店（神奈川）", ("BOOKOFFPLUS アミューあつぎ店", "神奈川")),
         ("バトロコミニ苫小牧バイパス店（北海道）", ("バトロコミニ苫小牧バイパス店", "北海道")),
         ("店舗名だけで括弧なし", ("店舗名だけで括弧なし", "")),
+        ("GIRAFULLなんば店（大阪）-2", ("GIRAFULLなんば店-2", "大阪")),
     ],
 )
 def test_split_store(heading, expected):
@@ -135,6 +136,170 @@ def test_extract_date_handles_year_boundary():
 
 def test_parse_post_survives_empty_content():
     assert pokecabook.parse_post("", POST_TITLE, POST_URL, PUBLISHED) == []
+
+
+# ------------------------------------------------------------------
+# 平日のまとめ記事 (日付の見出しの下に、店舗の見出しが並ぶ)
+#
+# 実物は手元に無いので、保存済みデータの目次番号の並び
+# (日付の見出しどうしの間にある目次の数が、その日の店舗数と一致する) から
+# 組み立てた形。1店舗ぶんの中身は test fixture の実物と同じ並びにしてある。
+# ------------------------------------------------------------------
+
+
+def _shop(level: str, toc: int, name: str, event: int, first: str, second: str) -> str:
+    def fig(label: str, code: str, n: int) -> str:
+        return (
+            '<figure class="wp-block-image"><a href="x.png">'
+            f'<img src="https://pokecabook.com/wp-content/uploads/1_{n}_{code}.png"></a>'
+            '<figcaption><a href="https://www.pokemon-card.com/deck/confirm.html/deckID/'
+            f'{code}">{label}</a></figcaption></figure>'
+        )
+
+    return (
+        f'<{level}><span id="toc{toc}">{name}</span></{level}>'
+        f'<p><a href="https://players.pokemon-card.com/event/detail/{event}/result">'
+        "大会結果</a></p>"
+        f'<figure class="wp-block-gallery">{fig("優勝", first, 1)}'
+        f'{fig("準優勝", second, 2)}{fig("TOP4", "zzz-zzz-zzz", 3)}</figure>'
+    )
+
+
+WEEKDAY_HTML = (
+    '<div class="entry-content">'
+    '<h2><span id="toc1">シティリーグ12/7【月】</span></h2>'
+    + _shop("h3", 2, "宝島　高蔵寺店（愛知）-1", 101, "aaa-1", "aaa-2")
+    + _shop("h3", 3, "宝島　高蔵寺店（愛知）-2", 102, "bbb-1", "bbb-2")
+    + '<h2><span id="toc4">シティリーグ12/8【火】</span></h2>'
+    + _shop("h3", 5, "バトロコ高田馬場（東京）", 103, "ccc-1", "ccc-2")
+    + "<h2>まとめ</h2><p>おわり</p></div>"
+)
+WEEKDAY_URL = "https://pokecabook.com/archives/356449"
+
+
+def _weekday() -> list[DeckResult]:
+    return pokecabook.parse_post(
+        WEEKDAY_HTML, "シティリーグ12/7【月】〜12/11【金】ベスト16デッキまとめ",
+        WEEKDAY_URL, date(2026, 12, 12),
+    )
+
+
+def test_weekday_article_reads_the_store_under_each_date():
+    """日付の見出しを店名にしない。日付もその見出しのものになる。"""
+    winners = [(r.date, r.store, r.prefecture) for r in _weekday() if r.rank == 1]
+    assert winners == [
+        ("2026-12-07", "宝島 高蔵寺店-1", "愛知"),
+        ("2026-12-07", "宝島 高蔵寺店-2", "愛知"),
+        ("2026-12-08", "バトロコ高田馬場", "東京"),
+    ]
+
+
+def test_weekday_article_keeps_each_stores_own_links():
+    by_code = {r.deck_code: r for r in _weekday()}
+    assert by_code["ccc-1"].event_url.endswith("/103/result")
+    assert by_code["bbb-2"].event_url.endswith("/102/result")
+    assert by_code["bbb-2"].source_url == f"{WEEKDAY_URL}#toc3"
+    assert "zzz-zzz-zzz" not in by_code
+
+
+def test_date_heading_without_stores_does_not_invent_a_shop():
+    """店舗の見出しが無い形でも、日付は拾い、店名は「分からない」にする。
+
+    先頭の店の大会ページを全員に付けると、うその出典になるので付けない。
+    """
+    html = WEEKDAY_HTML.replace("h3>", "p>").replace("<h3", "<p")
+    records = pokecabook.parse_post(html, "シティリーグ12/7", WEEKDAY_URL, date(2026, 12, 12))
+    assert {r.date for r in records} == {"2026-12-07", "2026-12-08"}
+    assert {r.store for r in records} == {""}
+    assert {r.event_url for r in records if r.date == "2026-12-07"} == {""}
+    assert all(r.event_url.endswith("/103/result") for r in records if r.date == "2026-12-08")
+
+
+def test_small_heading_inside_a_store_is_not_a_store():
+    html = WEEKDAY_HTML.replace(
+        '<figure class="wp-block-gallery">', "<h4>デッキ一覧</h4><figure>"
+    )
+    stores = {
+        r.store
+        for r in pokecabook.parse_post(html, "シティリーグ12/7", WEEKDAY_URL, date(2026, 12, 12))
+    }
+    assert "デッキ一覧" not in stores
+
+
+@pytest.mark.parametrize(
+    "heading,expected",
+    [
+        ("シティリーグ12/8【火】", "2026-12-08"),
+        ("12/8(火)", "2026-12-08"),
+        ("シティリーグ 12月8日", "2026-12-08"),
+        ("バトロコ高田馬場（東京）", ""),
+        ("カードショップ12/8号店", ""),
+    ],
+)
+def test_heading_date(heading, expected):
+    assert pokecabook.heading_date(heading, date(2026, 12, 12)) == expected
+
+
+def test_repair_moves_the_date_out_of_the_store_name():
+    """過去に取り込んだ「シティリーグ12/8【火】」という店を直す。"""
+    from src.pokeca.store import repair_stores
+
+    broken = [
+        DeckResult(
+            date="2026-12-07", store="シティリーグ12/8【火】", rank=rank, deck_name="",
+            deck_code=code, source_url=f"{WEEKDAY_URL}#toc5", event_url="https://e/first",
+        )
+        for rank, code in ((1, "a"), (2, "b"), (1, "c"), (2, "d"))
+    ]
+    alone = DeckResult(
+        date="2026-12-07", store="シティリーグ12/9【水】", rank=1, deck_name="",
+        deck_code="e", source_url=f"{WEEKDAY_URL}#toc9", event_url="https://e/only",
+    )
+    numbered = DeckResult(
+        date="2026-12-19", store="遊ING博多店（福岡）-2", rank=1, deck_name="", deck_code="f",
+    )
+    assert repair_stores([*broken, alone, numbered]) == 6
+    assert {(r.date, r.store, r.store_key, r.event_url) for r in broken} == {
+        ("2026-12-08", "", "", "")
+    }
+    # その日に1店舗だけなら、付いていたリンクは正しい
+    assert (alone.date, alone.event_url) == ("2026-12-09", "https://e/only")
+    assert (numbered.store, numbered.prefecture) == ("遊ING博多店-2", "福岡")
+    # 2回かけても変わらない
+    assert repair_stores([*broken, alone, numbered]) == 0
+
+
+def test_merge_replaces_place_and_date_when_the_store_was_unknown():
+    current = DeckResult(
+        date="2026-12-07", store="", rank=1, deck_name="ドラパルトex", deck_code="ccc-1",
+        source_url=f"{WEEKDAY_URL}#toc4",
+    )
+    incoming = next(r for r in _weekday() if r.deck_code == "ccc-1")
+    merged, added, updated = merge_results([current], [incoming])
+    assert (added, updated) == (0, 1)
+    only = merged[0]
+    assert (only.date, only.store, only.prefecture) == ("2026-12-08", "バトロコ高田馬場", "東京")
+    assert only.event_url.endswith("/103/result")
+    assert only.deck_name == "ドラパルトex"
+
+
+def test_revisit_asks_only_for_old_records_without_a_store():
+    def record(**kw):
+        base = dict(
+            date="2026-10-06", store="", rank=1, deck_name="", deck_code="x",
+            source_url="https://pokecabook.com/archives/339264#toc3",
+            collected_at="2026-10-11T08:00:00+09:00",
+        )
+        return DeckResult(**{**base, **kw})
+
+    old = record()
+    healed = record(deck_code="y", store="バトロコ高田馬場",
+                    source_url="https://pokecabook.com/archives/1#toc1")
+    reread = record(deck_code="z", source_url="https://pokecabook.com/archives/2#toc1",
+                    collected_at="2099-01-01T08:00:00+09:00")
+    url = "https://pokecabook.com/archives/339264"
+    assert pokecabook.to_revisit([old, healed, reread]) == [url]
+    assert pokecabook.to_revisit([old], just_read={url}) == []
 
 
 # ------------------------------------------------------------------
