@@ -44,7 +44,11 @@ pokecabook (シティリーグまとめ記事)      deckindex (デッキ別ペ�
                         ↓
    data/pokeca/results.json に追記 (古い分は削除)
                         ↓
-   site/index.html を生成 → GitHub Pages に公開
+   site/ のページを全部作る → GitHub Pages に公開
+     index.html           子ども向け
+     report*.html         シティリーグ週報 (大人向け)
+     consult.html, data/  デッキ相談室 (大人向け)
+     ai/latest.md         AIに読ませる資料
                         ↓
    子どもはホーム画面のアイコンをタップするだけ
 ```
@@ -182,7 +186,8 @@ Source を **GitHub Actions** に変更する。
 ```bash
 python -m src.pokeca.cli collect              # 収集して results.json を更新
 python -m src.pokeca.cli collect --dry-run    # 保存せず結果だけ見る
-python -m src.pokeca.cli build                # site/index.html を生成
+python -m src.pokeca.cli build                # site/ のページを全部作る
+python -m src.pokeca.cli scout-check          # muse が集めた話の形を確かめる
 
 python -m src.pokeca.cli list --rank 1 --event city   # シティリーグの優勝だけ
 python -m src.pokeca.cli rank --days 7 --event gym    # ジムバトルのランキング
@@ -421,6 +426,42 @@ jobs:
 push すると走る。**一番知りたいことは最後のステップに置く**こと。
 ログは末尾しか読めないことが多い。
 
+## 5-5. 週報と相談室のしくみ
+
+だれが何を受け持つかは [MUSE.md](./MUSE.md)。ここには作りだけを書く。
+
+### 手で直すファイル
+
+| ファイル | いつ直すか |
+|---|---|
+| `data/pokeca/environments.yaml` | 新しいセットが出たとき。週報は区切りをまたいで比べない |
+| `data/pokeca/deck_types.yaml` | デッキの中で型が分かれてきたとき |
+| `data/pokeca/deck_faces.yaml` | デッキの顔にするポケモンが合っていないとき |
+| `data/pokeca/reach.yaml` | 山札からカードを持ってくる新しいカードが出たとき |
+| `data/pokeca/scout/*.yaml` | muse が毎週書く |
+| `data/pokeca/readings/*.yaml` | Claude が毎週書く |
+
+`site/` の中は毎回作り直されるので、手で直しても消える。
+
+### 週報の数え方 (`stats.py` `meta.py` `report.py`)
+
+- 週は月曜から日曜まで。発売日をまたぐ週は、発売前の結果を数えない
+- 「採用が動いた」は、採用率が20ポイント以上変わり、フィッシャーの検定で5%未満のもの。
+  1週に数百枚を調べるので、これだけでは偶然の動きが混ざる
+- そこで、**今週と以前のデッキをでたらめに混ぜて分け直し、それでも何件出るか**を数えて並べる。
+  その2倍を超えたときだけ「動いた週」と書く
+- いつも一緒に入るカード (アチャモとバシャーモexなど) は1件と数える
+- 決勝の勝敗は、同じ日・同じ店の優勝と準優勝を組にしたもの。店が分からない結果は使わない
+
+### 相談室の計算 (`web/consult.js`)
+
+- 前半が計算、後半が画面。計算は node で動かして、Python 側 (`odds.py`) と同じ答えに
+  なるかをテストしている。`odds.py` の決まりを変えたら、両方を直す
+- GitHub Pages には鍵を隠せないので、ページの中からAIを直接は呼ばない。
+  相談文を作って渡し、返ってきた60枚を確かめるところまでを受け持つ
+- 名前が同じでもワザがちがうポケモン (リオルなど) は、別のカードとして持つ
+- いまの60枚はアドレスに書いてあるので、読み直しても消えず、そのまま人に送れる
+
 ## 6. 収集が止まったときの通知
 
 サイト構造が変わると、エラーは出ないのにデータだけ増えない状態になりやすい。
@@ -472,6 +513,13 @@ src/pokeca/
 ├── store.py            # results.json の読み書き・マージ・期限切れ削除
 ├── aggregate.py        # ランキング集計
 ├── site.py             # 子ども向けHTMLの生成
+├── stats.py            # 偶然かどうかを見る検定
+├── meta.py             # 週・環境・型・採用の動き・決勝の勝敗の計算
+├── report.py           # シティリーグ週報のHTML
+├── consult.py          # デッキ相談室のHTMLと材料 (JSON)
+├── brief.py            # AIに読ませる資料 (ai/latest.md)
+├── scout.py            # muse が集めた話の読み込みと、数字での裏取り
+├── web/                # 大人向けページの見た目と動き (adult.css, consult.css, consult.js)
 ├── http.py             # robots.txt 遵守・アクセス間隔制御
 ├── cli.py              # コマンド
 └── sources/
@@ -484,10 +532,12 @@ data/pokeca/
 ├── deck_themes.yaml    # デッキの色・絵文字・表記ゆれ統合
 └── _inspect/           # inspect コマンドの出力 (gitignore)
 
-site/index.html         # 生成物。GitHub Pages で公開される
+site/                   # 生成物。GitHub Pages で公開される
 
 tests/
 ├── test_pokeca.py                            # パーサー・マージ・集計のテスト
+├── test_meta.py, test_report.py              # 週報の数え方と文章のテスト
+├── test_consult.py                           # 相談室のテスト (node も使う)
 └── fixtures/
     ├── pokecabook_city_league.html           # 実物HTMLの抜粋
     ├── pokecabook_deck_page.html             # 実物HTMLの抜粋

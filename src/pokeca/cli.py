@@ -423,9 +423,24 @@ def cmd_build(out: Path | None, body_only: bool) -> None:
     if is_sample:
         console.print("[yellow]※ サンプルデータで生成しています。[/yellow]")
     if out is None and not body_only and not is_sample:
-        files = build_adult_pages(results, decklists, cards, SITE_DIR)
-        size = sum(len(text.encode("utf-8")) for text in files.values())
-        console.print(f"  週報・相談室・AI向けの資料 {len(files)} 個 ({size:,} バイト)")
+        try:
+            files = build_adult_pages(results, decklists, cards, SITE_DIR)
+        except Exception:
+            # 週報が作れなくても、子ども向けページの公開は止めない。
+            # 前の日のページが残り、healthcheck が日時のずれを見つけて知らせる
+            console.print_exception()
+            console.print("[red]週報と相談室を作れませんでした。前のページのままです。[/red]")
+        else:
+            size = sum(len(text.encode("utf-8")) for text in files.values())
+            console.print(f"  週報・相談室・AI向けの資料 {len(files)} 個 ({size:,} バイト)")
+
+
+def _adult_pages_behind() -> bool:
+    """週報と相談室が、いまの結果から作られたものになっていないか。"""
+    brief_file = SITE_DIR / "ai" / "latest.md"
+    if not brief_file.exists():
+        return False
+    return f"データを集めた日時: {_last_updated()}" not in brief_file.read_text(encoding="utf-8")
 
 
 @main.command("scout-check")
@@ -1307,6 +1322,12 @@ def cmd_healthcheck(max_age_days: int) -> None:
         console.print(
             f"[red]{max_age_days} 日以上更新されていません。"
             "収集元の構造が変わった可能性があります。[/red]"
+        )
+        sys.exit(1)
+    if _adult_pages_behind():
+        console.print(
+            "[red]週報と相談室が、集めた結果より古いままです。"
+            "build のログに出ているエラーを確かめてください。[/red]"
         )
         sys.exit(1)
     console.print("[green]正常です。[/green]")

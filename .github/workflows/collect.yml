@@ -198,8 +198,20 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      # 直前に上げたものを GitHub 側がまだ見つけられず、失敗することがある
+      # (2026-12-22 に起きた)。少し待って、一度だけやり直す。
+      - name: Wait before retrying
+        if: ${{ steps.deployment.outcome == 'failure' }}
+        run: sleep 45
+
+      - name: Deploy to GitHub Pages (retry)
+        id: retry
+        if: ${{ steps.deployment.outcome == 'failure' }}
         uses: actions/deploy-pages@v4

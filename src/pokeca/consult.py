@@ -316,7 +316,7 @@ BODY = """
   <p class="sub">いまの60枚、上の診断、カードの公式の文を1つの相談文にまとめる。Claudeやmuseなどのチャットに、そのまま貼り付ける。</p>
   <div class="seg wrap" id="theme" role="group" aria-label="相談の種類"></div>
   <div id="themeMore"></div>
-  <label for="free">困っていること・やってみたいこと</label>
+  <label for="free" id="freeLabel">困っていること・やってみたいこと</label>
   <textarea id="free" rows="4"></textarea>
   <div class="actions">
     <button class="btn main" id="copy" type="button">相談文をコピーする</button>

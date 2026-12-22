@@ -11,6 +11,9 @@
 const SECTIONS = ["ポケモン", "ポケモンのどうぐ", "グッズ", "サポート", "スタジアム", "エネルギー"];
 const DECK_SIZE = 60;
 const POKEMON = 0, SUPPORTER = 3, ENERGY = 5;
+/* このサイトに文が無いカード。まだ入賞していない工夫を試すとき、名前だけで入れておく */
+const STRANGER = 6;
+const GROUPS = [...SECTIONS, "データの無いカード"];
 
 /* 表記ゆれを吸収する。全角と半角、空白、中点のちがいを無くす */
 function plain(text) {
@@ -401,6 +404,23 @@ if (typeof document !== "undefined") (function () {
     return { type, list: out, current: out.find((s) => s.key === now.scope) || out[0] || null };
   }
 
+  /* 入賞デッキに一度も出ていないカード。名前だけの札を作る */
+  function stranger(raw) {
+    const name = String(raw).normalize("NFKC").trim().slice(0, 40), known = lookup.get(plain(name));
+    if (known) return versionFor(known);
+    const v = cards.push({ id: "x:" + name, n: name, s: STRANGER }) - 1;
+    byName.set(name, [v]);
+    byId.set("x:" + name, v);
+    lookup.set(plain(name), name);
+    return v;
+  }
+  const versionOf = (id) => (String(id).startsWith("x:") ? stranger(String(id).slice(2)) : byId.get(String(id)));
+  /* 名前と枚数の一覧 → 版と枚数。知らない名前は名前だけの札にする */
+  const listOf = (got) => [
+    ...[...got.cards].map(([name, n]) => [versionFor(name), n]),
+    ...[...got.unknown].map(([name, n]) => [stranger(name), n]),
+  ];
+
   /* ================= デッキを用意する ================= */
 
   function open(list, { from = "", code = "", family = "", start = null, order = null } = {}) {
@@ -428,15 +448,40 @@ if (typeof document !== "undefined") (function () {
   function toPick() {
     ["deck", "check", "ask", "bar"].forEach((id) => ($(id).hidden = true));
     ["pick", "lead"].forEach((id) => ($(id).hidden = false));
+    clearTimeout(waitingUrl);
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     renderMine();
     scrollTo(0, 0);
   }
 
   const pack = (deck) => [...deck].filter(([, n]) => n > 0).map(([v, n]) => [cards[v].id, n]);
-  const unpack = (rows) => (rows || []).map(([id, n]) => [byId.get(String(id)), n]).filter(([v, n]) => v != null && n > 0);
+  const unpack = (rows) => (rows || []).map(([id, n]) => [versionOf(id), n]).filter(([v, n]) => v != null && n > 0);
 
   function remember() {
     store.set(LAST, { deck: pack(now.deck), start: pack(now.start), from: now.from, code: now.code, family: now.family });
+    // すぐ書く。続けて押したときだけ間をあける (Safariは短い間に書きすぎると止める)
+    const rest = 350 - (Date.now() - wroteUrl);
+    clearTimeout(waitingUrl);
+    if (rest <= 0) writeUrl();
+    else waitingUrl = setTimeout(writeUrl, rest);
+  }
+
+  /* いまの60枚を、いつもアドレスに持たせておく。
+     スマホは別のアプリから戻ると読み直すことがあり、そのとき元に戻ってしまわないように */
+  let waitingUrl = 0, wroteUrl = 0;
+  function writeUrl() {
+    clearTimeout(waitingUrl);
+    wroteUrl = Date.now();
+    if ($("deck").hidden) return;
+    // 名前だけの札は、区切りの記号とぶつからない形にして載せる
+    const safe = (id) => (id.startsWith("x:")
+      ? encodeURIComponent(encodeURIComponent(id).replace(/[-.]/g, (c) => "%" + c.charCodeAt(0).toString(16))) : id);
+    const same = now.code && !difference(counts(now.start), counts()).length;
+    const parts = [
+      now.code ? `code=${now.code}` : "",
+      same ? "" : `d=${pack(now.deck).map(([id, n]) => `${safe(id)}.${n}`).join("-")}`,
+    ];
+    try { history.replaceState(null, "", "#" + parts.filter(Boolean).join("&")); } catch (e) { /* 続けて押しすぎたとき */ }
   }
   function recall(saved) {
     const list = unpack(saved.deck);
@@ -479,11 +524,10 @@ if (typeof document !== "undefined") (function () {
     }
     now.family = "";
     now.family = guessFamily(got.cards);
-    const list = [...got.cards].map(([name, n]) => [versionFor(name), n]);
-    const lost = [...got.unknown].map(([name, n]) => `${name} ${n}枚`);
+    const list = listOf(got), names = list.map(([v]) => cards[v]).filter((c) => c.s === STRANGER).map((c) => c.n);
     open(list, { from: "貼り付けた一覧", family: now.family });
-    $("deckNote").innerHTML = lost.length
-      ? `読み取れなかったもの: ${esc(lost.join("、"))}。今シーズンの入賞デッキに一度も出ていないカードは、このページでは扱えない。` : "";
+    $("rules").insertAdjacentHTML("beforeend", names.length
+      ? `<p class="notice">${esc(names.join("、"))}は、集めた入賞デッキに一度も出ていない。名前だけで入れてある。名前がちがうだけなら、減らして入れ直す。</p>` : "");
     return true;
   }
 
@@ -492,7 +536,7 @@ if (typeof document !== "undefined") (function () {
     const d = decks.find((x) => x.code === code);
     if (d) { openRecord(d); return true; }
     $("codeResult").innerHTML = `<p class="notice">このサイトが集めた入賞デッキの中には無いコードだった。` +
-      `<a href="${officialUrl(code)}" target="_blank" rel="noopener">公式のページ</a>で中身を見て、近い入賞デッキを開いてから枚数を直すのが早い。</p>`;
+      `<a href="${officialUrl(code)}" target="_blank" rel="noopener">公式のページ</a>を開き、カードの名前と枚数を写して、上の「カード名の一覧を貼り付ける」に貼る。</p>`;
     return false;
   }
 
@@ -533,7 +577,7 @@ if (typeof document !== "undefined") (function () {
 
     const entries = now.order.map((v) => [v, now.deck.get(v) || 0]);
     const html = [];
-    SECTIONS.forEach((label, s) => {
+    GROUPS.forEach((label, s) => {
       const mine = entries.filter(([v]) => cards[v].s === s);
       if (!mine.length) return;
       html.push(`<h3 class="head">${label} <small>${mine.reduce((a, [, n]) => a + n, 0)}枚</small></h3>`);
@@ -563,7 +607,8 @@ if (typeof document !== "undefined") (function () {
       const table = scope ? adoption(scope.pool) : new Map();
       names = [...byName.keys()].filter((n) => kana(n).includes(word))
         .sort((a, b) => ((table.get(b) || { n: 0 }).n - (table.get(a) || { n: 0 }).n) || a.length - b.length || (a < b ? -1 : 1)).slice(0, 12);
-      $("findNote").textContent = names.length ? "" : "今シーズンの入賞デッキに出てきたカードの中には見つからない。";
+      $("findNote").innerHTML = names.length ? "" : `集めた入賞デッキに出てきたカードの中には無い。` +
+        `<button class="link" type="button" id="addName">「${esc($("find").value.trim())}」を名前だけで足す</button>`;
     } else if (scope) {
       const { table, total } = compare(mine, scope.pool);
       names = [...table].filter(([n, r]) => !mine.has(n) && r.n / total >= 0.12).sort((a, b) => b[1].n - a[1].n).slice(0, 8).map(([n]) => n);
@@ -580,7 +625,9 @@ if (typeof document !== "undefined") (function () {
 
   /* ================= カードの中身 ================= */
 
+  const NO_TEXT = "このサイトに文が無いカード。効果と、いま使えるカードかを公式のカード検索で確かめる。";
   function textOf(card) {
+    if (card.s === STRANGER) return [NO_TEXT];
     const lines = [];
     if (card.s === POKEMON) {
       lines.push(`HP${card.h}・${card.t}・${["たね", "1進化", "2進化"][card.e] || ""}・弱点 ${card.w || "なし"}・にげる ${card.r}`);
@@ -694,7 +741,8 @@ if (typeof document !== "undefined") (function () {
     const total = basics.reduce((a, [, n]) => a + n, 0);
     const starts = basics.map(([name, n]) => [name, onlyStarter(n, total)]).sort((a, b) => b[1] - a[1]).slice(0, 4);
     $("open").innerHTML = total ? `<p>たねポケモンは${total}枚。最初の7枚に1枚も無くて引き直しになるのは<b>${pctOf(1 - atLeastOne(total, 7))}</b>。</p>` +
-      `<p>そのポケモンだけで始まる確率: ${starts.map(([name, p]) => `${esc(name)} ${pctOf(p)}`).join("、")}。</p>` : "";
+      `<p>そのポケモンだけで始まる確率: ${starts.map(([name, p]) => `${esc(name)} ${pctOf(p)}`).join("、")}。</p>` +
+      ([...mine.keys()].some((n) => (infoHere(n) || {}).s === STRANGER) ? `<p class="small">データの無いカードは、たねポケモンに数えていない。</p>` : "") : "";
 
     const select = $("want"), names = [...mine.keys()];
     if (!mine.has(draw.want)) {
@@ -702,7 +750,7 @@ if (typeof document !== "undefined") (function () {
       const line = basics.slice().sort((a, b) => b[1] - a[1]);
       draw.want = (line[0] || names.map((n) => [n]).find(([n]) => main.includes(n)) || [names[0]])[0] || "";
     }
-    select.innerHTML = SECTIONS.map((label, s) => {
+    select.innerHTML = GROUPS.map((label, s) => {
       const items = names.filter((n) => (infoHere(n) || {}).s === s);
       return items.length ? `<optgroup label="${label}">${items.map((n) => `<option${n === draw.want ? " selected" : ""}>${esc(n)}</option>`).join("")}</optgroup>` : "";
     }).join("");
@@ -768,8 +816,11 @@ if (typeof document !== "undefined") (function () {
   const THEMES = {
     look: { label: "いまの60枚を見てほしい", hint: "例: 後攻の1ターン目にやることが無いことが多い",
       text: () => "いまの60枚を見てほしい。良いところと弱いところ、直すならどこからかを、優先順位を付けて教えてほしい。" },
-    foe: { label: "この相手に勝ちたい", hint: "例: 先にサイドを3枚取られて、間に合わなくなる",
+    foe: { label: "この相手に勝ちたい", foe: true, hint: "例: 先にサイドを3枚取られて、間に合わなくなる",
       text: () => `${ask.foe}に勝ちたい。攻撃の回数とサイドの取り方をどう組み立てるかと、そのための入れ替えを考えてほしい。ほかの相手に弱くなる分も書いてほしい。` },
+    board: { label: "この場面の次の一手", foe: true, hint: "いまの場面を書く",
+      text: () => `${ask.foe}と対戦中の、下の場面での次の一手を考えてほしい。先に、いま使えるカード・特性・手貼り・サポート・にげるを全部書き出す。` +
+        "次に、進め方を2つ以上くらべる。相手が次の番にできることまで読んで、どれを選ぶかと、その理由を書く。書いてないことは決めつけず、最初に聞き返す。" },
     room: { label: "枠を空けたい", hint: "例: ボスの指令をもう1枚入れたい",
       text: () => "枠を空けたい。抜いても困りにくいカードを、抜くと何が弱くなるかと一緒に、順番を付けて挙げてほしい。" },
     idea: { label: "まだ流行っていない工夫を試したい", hint: "例: サイドを取られる枚数を減らす方向で考えたい",
@@ -777,23 +828,33 @@ if (typeof document !== "undefined") (function () {
     free: { label: "自由に聞く", hint: "聞きたいことを書く", text: () => "" },
   };
 
+  const BOARD = ["いまの番: 自分の◯ターン目（先攻・後攻）", "この番に使ったもの: 手貼り 未・サポート 未", "",
+    "【自分】", "バトル場: ポケモン名、エネルギー、ダメカン", "ベンチ: ", "手札: ", "トラッシュ: ", "サイドの残り: ", "",
+    "【相手】", "バトル場: ポケモン名、エネルギー、ダメカン", "ベンチ: ", "手札の枚数: ", "サイドの残り: ", "スタジアム: "].join("\n");
+
   function renderAsk() {
     $("theme").innerHTML = Object.entries(THEMES).map(([key, t]) =>
       `<button type="button" data-theme="${key}" aria-pressed="${key === ask.theme}">${t.label}</button>`).join("");
-    if (ask.theme === "foe") {
+    if (THEMES[ask.theme].foe) {
       const names = foes().map(([n]) => n);
       if (!ask.foe) ask.foe = names.find((n) => n !== now.family) || names[0] || "";
       const rest = Object.keys(env.fam).filter((n) => !names.includes(n));
       $("themeMore").innerHTML = `<label for="foe">相手のデッキ</label><select id="foe">` +
         [...names, ...rest].map((n) => `<option${n === ask.foe ? " selected" : ""}>${esc(n)}</option>`).join("") + `</select>`;
     } else $("themeMore").innerHTML = "";
-    $("free").placeholder = THEMES[ask.theme].hint;
+    // 場面の相談は、書き落としがあると答えが狂う。書く欄を先に並べておく
+    const free = $("free");
+    if (ask.theme === "board" && !free.value.trim()) free.value = BOARD;
+    else if (ask.theme !== "board" && free.value === BOARD) free.value = "";
+    free.rows = ask.theme === "board" ? 14 : 4;
+    free.placeholder = THEMES[ask.theme].hint;
+    $("freeLabel").textContent = ask.theme === "board" ? "いまの場面" : "困っていること・やってみたいこと";
     renderPacket();
   }
 
   const listText = (rows) => {
     const out = [];
-    SECTIONS.forEach((label, s) => {
+    GROUPS.forEach((label, s) => {
       const mine = rows.filter(([v, n]) => n > 0 && cards[v].s === s);
       if (mine.length) out.push(`【${label} ${mine.reduce((a, [, n]) => a + n, 0)}】`, ...mine.map(([v, n]) => `${cards[v].n} ${n}`));
     });
@@ -807,15 +868,27 @@ if (typeof document !== "undefined") (function () {
     const L = [];
     const free = $("free").value.trim(), theme = THEMES[ask.theme].text();
     L.push("ポケモンカード（スタンダード）のデッキの相談です。下の資料をもとに、日本語で答えてください。", "");
-    L.push("# 相談したいこと", ...[theme, free].filter(Boolean), "");
-    L.push("# 答え方の決まり",
-      "1. カードの効果は、下の「カードの文」のとおりに扱う。ここに無いカードをすすめるときは、効果と、いま使えるカードかを確かめる。確かめられなければ、そう書く。",
-      "2. 弱点を並べて終わりにしない。どう補うか、そのために何を何枚入れるか、合わせて何枠かかるかまで考える。",
-      "3. 入れ替えは「抜くカード」と「入れるカード」を同じ枚数で示す。抜いて弱くなる場面も書く。",
-      "4. サイドの話は、攻撃1回ごとに「取る枚数・取られる枚数・お互いの残り・必要なポケモンの数」を表にしてから結論を書く。",
-      "5. 盤面の話は、先に両方のバトル場・ベンチ・エネルギー・ダメカン・手札を書き出し、1手ごとに書き直す。その番に使った手貼り・サポート・特性も書く。",
-      "6. 件数の少ない数字や1つの例から「流行っている」「強い」と言わない。",
-      "7. 最後に、直したあとの60枚を「カード名 枚数」で1行に1種類ずつ書く。合計が60枚か数え直す。", "");
+    const wish = [theme, free].filter(Boolean);
+    L.push("# 相談したいこと", ...(wish.length ? wish : ["（聞きたいことは、この資料のあとに書きます）"]), "");
+    const board = ask.theme === "board";
+    const rules = [
+      "カードの効果は、下の「カードの文」のとおりに扱う。ここに無いカードをすすめるときは、効果と、いま使えるカードかを確かめる。確かめられなければ、そう書く。",
+      ...(board ? [] : [
+        "弱点を並べて終わりにしない。どう補うか、そのために何を何枚入れるか、合わせて何枠かかるかまで考える。",
+        "入れ替えは「抜くカード」と「入れるカード」を同じ枚数で示す。抜いて弱くなる場面も書く。",
+      ]),
+      "サイドの話は、勝つまでに攻撃を何回するかを先に数える。攻撃1回ごとに「取る枚数・取られる枚数・お互いの残り・必要なポケモンの数」を表にし、サイドを何枚取られるまでに誰を何体用意するかを逆算してから結論を書く。",
+      "盤面の話は、先に両方のバトル場・ベンチ・エネルギー・ダメカン・手札を書き出し、1手ごとに書き直す。その番に使った手貼り・サポート・特性も書く。",
+      "件数の少ない数字や1つの例から「流行っている」「強い」と言わない。",
+      board ? "最後に、選んだ進め方を1手ずつ、番号を付けて書く。"
+        : "最後に、直したあとの60枚を「カード名 枚数」で1行に1種類ずつ書く。合計が60枚か数え直す。",
+    ];
+    L.push("# 答え方の決まり", ...rules.map((r, i) => `${i + 1}. ${r}`), "");
+    L.push("# まちがえやすいルール",
+      "- きぜつで取られるサイドは、メガシンカex（名前が「メガ」で始まるex）が3枚、そのほかのポケモンexが2枚、それ以外が1枚。",
+      "- 先攻の最初の番は、ワザもサポートも使えない。",
+      "- サポートと、手札からエネルギーをつけること（手貼り）は、それぞれ1つの番に1回。",
+      "- 弱点の計算をするのはバトルポケモンへのダメージだけ。ダメカンをのせる効果は、弱点を計算しない。", "");
     L.push(`# いまの60枚${now.family ? `（${now.family}${found.type && found.type !== "そのほか" ? "・" + found.type : ""}）` : ""}`, ...listText(rows), `合計 ${check.total}`);
     if (check.problems.length) L.push(`注意: ${check.problems.join("。")}`);
     const moved = difference(counts(now.start), mine);
@@ -861,7 +934,7 @@ if (typeof document !== "undefined") (function () {
 
     const texts = new Map();
     rows.forEach(([v]) => { if (!cards[v].n.startsWith("基本")) texts.set(v, cards[v]); });
-    if (ask.theme === "foe" && ask.foe) {
+    if (THEMES[ask.theme].foe && ask.foe) {
       const f = env.fam[ask.foe] || {}, theirs = decks.filter((d) => d.family === ask.foe && inEnv(d));
       const sample = (f.top && theirs.find((d) => d.code === f.top[0])) || theirs.find((d) => d.rank === 1) || theirs[0];
       if (sample) {
@@ -915,20 +988,19 @@ if (typeof document !== "undefined") (function () {
       box.innerHTML = `<p class="notice">60枚の一覧を見つけられなかった。「ドラパルトex 3」のように、名前と枚数が1行ずつ並んだ部分を貼る。</p>`;
       return;
     }
-    const list = [...got.cards].map(([name, n]) => {
-      const here = [...now.deck.keys()].find((v) => cards[v].n === name);
-      return [here != null ? here : versionFor(name), n];
+    const list = listOf(got).map(([v, n]) => {
+      const here = [...now.deck.keys()].find((x) => cards[x].n === cards[v].n);
+      return [here != null ? here : v, n];
     });
-    const check = ruleCheck(list.map(([v, n]) => ({ card: cards[v], n })));
-    const lost = [...got.unknown], missing = lost.reduce((a, [, n]) => a + n, 0);
-    const problems = check.problems.filter((p) => !(missing && /足りない|多い/.test(p)));
-    if (missing && check.total + missing !== DECK_SIZE) problems.push(`知らないカードを合わせても${check.total + missing}枚`);
-    const diff = difference(counts(), got.cards);
+    // 自分で入れておいた名前だけの札は、もう承知のうえなので知らせない
+    const lost = list.filter(([v]) => cards[v].s === STRANGER && !now.deck.get(v)).map(([v, n]) => [cards[v].n, n]);
+    const { problems } = ruleCheck(list.map(([v, n]) => ({ card: cards[v], n })));
+    const diff = difference(counts(), counts(new Map(list)));
     const plus = diff.filter((x) => x.by > 0), minus = diff.filter((x) => x.by < 0);
     box.innerHTML = `<div class="card">` +
       `<p><b>${problems.length || lost.length ? "直すところがある" : "60枚そろっていて、決まりにも合っている"}</b></p>` +
       (problems.length ? `<p class="down">${problems.map(esc).join("。")}。</p>` : "") +
-      (lost.length ? `<p class="down">今シーズンの入賞デッキに一度も出ていない名前: ${lost.map(([n, k]) => `${esc(n)} ${k}枚`).join("、")}。実際にあるカードか、いま使えるかを<a href="https://www.pokemon-card.com/card-search/" target="_blank" rel="noopener">公式のカード検索</a>で確かめる。</p>` : "") +
+      (lost.length ? `<p class="down">集めた入賞デッキに一度も出ていない名前: ${lost.map(([n, k]) => `${esc(n)} ${k}枚`).join("、")}。実際にあるカードか、いま使えるかを<a href="https://www.pokemon-card.com/card-search/" target="_blank" rel="noopener">公式のカード検索</a>で確かめる。</p>` : "") +
       (diff.length ? `<p>入れる: ${plus.map((x) => `${esc(x.name)} ${signed(x.by)}`).join("、") || "なし"}<br>抜く: ${minus.map((x) => `${esc(x.name)} ${signed(x.by)}`).join("、") || "なし"}</p>` : `<p>いまの60枚と同じ。</p>`) +
       `<div class="actions"><button class="btn" type="button" id="adopt">この60枚に替えて診断する</button></div></div>`;
     box.querySelector("#adopt").onclick = () => {
@@ -944,11 +1016,6 @@ if (typeof document !== "undefined") (function () {
   function renderAll(keepSheet) {
     renderDeck(); renderHits(); renderCheck(); renderAsk();
     if (keepSheet && $("sheet").open) showCard(+$("sheet").dataset.v);
-  }
-
-  function shareLink() {
-    const code = [...now.deck].filter(([, n]) => n > 0).map(([v, n]) => `${cards[v].id}.${n}`).join("-");
-    return `${location.origin}${location.pathname}#d=${code}`;
   }
 
   async function saveDeck() {
@@ -978,7 +1045,7 @@ if (typeof document !== "undefined") (function () {
     else if (d.scope) { now.scope = d.scope; renderAll(); }
     else if (d.when) { draw.when = +d.when; renderOdds(counts()); renderPacket(); }
     else if (d.theme) { ask.theme = d.theme; renderAsk(); }
-    else if (d.foe) { ask.theme = "foe"; ask.foe = d.foe; renderAsk(); $("ask").scrollIntoView(); }
+    else if (d.foe) { if (!THEMES[ask.theme].foe) ask.theme = "foe"; ask.foe = d.foe; renderAsk(); $("ask").scrollIntoView(); }
     else if ("last" in d) recall(store.get(LAST, {}));
     else if (d.saved) recall(store.get(SAVED, [])[+d.saved]);
     else if (d.drop) {
@@ -986,14 +1053,18 @@ if (typeof document !== "undefined") (function () {
       if (confirm(`「${saved[+d.drop].name}」を消しますか？`)) { saved.splice(+d.drop, 1); store.set(SAVED, saved); renderMine(); }
     } else if (t.id === "undo") {
       now.deck = new Map(now.start); now.order = [...now.start.keys()]; remember(); renderAll();
+    } else if (t.id === "addName") {
+      const v = stranger($("find").value);
+      $("find").value = "";
+      setCount(v, (now.deck.get(v) || 0) + 1);
     } else if (t.id === "other") toPick();
     else if (t.id === "save") saveDeck();
     else if (t.id === "share") {
-      const link = shareLink();
-      history.replaceState(null, "", link);
-      navigator.clipboard && navigator.clipboard.writeText(link).then(
-        () => ($("deckNote").textContent = "この60枚が開くリンクをコピーした。"),
-        () => ($("deckNote").textContent = "ページのアドレスが、この60枚を開くリンクになった。"));
+      writeUrl();
+      const say = (text) => () => ($("deckNote").textContent = text);
+      const failed = say("自動ではコピーできなかった。ページのアドレスが、この60枚を開くリンクになっている。");
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(say("この60枚が開くリンクをコピーした。"), failed);
+      else failed();
     } else if (t.id === "pasteGo") { if (openPasted($("paste").value, $("pasteResult"))) scrollTo(0, 0); }
     else if (t.id === "codeGo") { if (openCode($("code").value)) scrollTo(0, 0); }
     else if (t.id === "copy") copyPacket();
@@ -1014,18 +1085,23 @@ if (typeof document !== "undefined") (function () {
   });
   $("sheet").addEventListener("click", (event) => { if (event.target === $("sheet")) $("sheet").close(); });
 
-  /* 番地 (#code=… / #d=…) で決まった60枚を開く */
+  /* 番地で決まった60枚を開く。#code=入賞デッキ / #d=60枚 / 両方なら、code から d に直したもの */
   function openHash() {
     const at = new URLSearchParams(location.hash.slice(1));
-    if (at.get("code")) {
-      const d = decks.find((x) => x.code === at.get("code"));
-      if (d) { openRecord(d); return true; }
+    const base = at.get("code") && decks.find((x) => x.code === at.get("code"));
+    let list = [];
+    try {
+      list = unpack((at.get("d") || "").split("-").filter(Boolean).map((x) => { const [id, n] = x.split("."); return [decodeURIComponent(id), +n]; }));
+    } catch (e) { /* 途中で切れたリンク */ }
+    if (!list.length) {
+      if (base) openRecord(base);
+      return !!base;
     }
-    if (at.get("d")) {
-      const list = unpack(at.get("d").split("-").map((x) => { const [id, n] = x.split("."); return [id, +n]; }));
-      if (list.length) { open(list, { from: "受け取ったリンク" }); return true; }
-    }
-    return false;
+    if (base) {
+      const order = [...new Set([...base.list.map(([v]) => v), ...list.map(([v]) => v)])];
+      open(list, { from: `${place(base)}の60枚`, code: base.code, family: base.family, start: base.list, order });
+    } else open(list, { from: "リンク" });
+    return true;
   }
 
   load().then(() => {
@@ -1034,6 +1110,7 @@ if (typeof document !== "undefined") (function () {
     renderFaces(false);
     if (!openHash()) toPick();
     addEventListener("hashchange", () => { if (/^#(code|d)=/.test(location.hash)) { openHash(); scrollTo(0, 0); } });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) writeUrl(); });
   }).catch((error) => {
     $("status").textContent = "材料を読み込めなかった。電波の届くところで開き直す。";
     console.warn(error);

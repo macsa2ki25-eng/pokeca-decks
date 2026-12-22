@@ -24,13 +24,29 @@ Settings > Pages を有効にすると、ここに公開される。
 
 スマホの共有メニューから「ホーム画面に追加」すると、アプリのように使える。
 
+## 大人向けページ
+
+上の子ども向けページの一番上にも、小さくリンクを置いてある。
+
+| ページ | できること |
+|---|---|
+| [シティリーグ週報](https://macsa2ki25-eng.github.io/pokeca-decks/report.html) | 1週間の入賞の分布、デッキごとの型と採用、初めて入賞した工夫、何度も入賞している60枚、決勝の勝敗 |
+| [デッキ相談室](https://macsa2ki25-eng.github.io/pokeca-decks/consult.html) | 60枚を入賞デッキと見くらべる、引ける確率を出す、AIに渡す相談文を作る、AIが返した60枚を確かめる |
+| [AI向けの資料](https://macsa2ki25-eng.github.io/pokeca-decks/ai/latest.md) | 週報と主なデッキの採用枚数を、1つの文書にまとめたもの |
+
+週報の数字は、すべて結果から計算している。「増えた」と書くのは、週をでたらめに
+入れ替えても出てしまう件数より、はっきり多いときだけ。
+
+だれが何を受け持つか（自動・muse・Claude・人）は **[docs/MUSE.md](./docs/MUSE.md)** に書いてある。
+
 ## 使い方
 
 ```bash
 pip install -r requirements.txt
 
 python -m src.pokeca.cli collect     # 収集して results.json を更新
-python -m src.pokeca.cli build       # site/index.html を生成
+python -m src.pokeca.cli build       # site/ のページを全部作る
+python -m src.pokeca.cli scout-check # muse が集めた話の形を確かめる
 python -m src.pokeca.cli rank        # 直近1週間の優勝ランキング
 python -m src.pokeca.cli list --rank 1 --event city   # シティリーグの優勝だけ
 ```

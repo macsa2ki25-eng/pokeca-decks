@@ -55,3 +55,29 @@ def test_museの書いた話に直すところがあれば知らせる(tmp_path,
     )
     good = CliRunner().invoke(cli.main, ["scout-check"])
     assert good.exit_code == 0 and "載るもの 1件" in good.output
+
+
+def test_週報が作れなくても子ども向けページは作る(tmp_path, monkeypatch):
+    data = league()
+    monkeypatch.setattr(cli, "SITE_DIR", tmp_path)
+    monkeypatch.setattr(cli, "load_results", lambda: data.results)
+
+    def broken(*_args):
+        raise RuntimeError("こわれた")
+
+    monkeypatch.setattr(cli, "build_adult_pages", broken)
+    done = CliRunner().invoke(cli.main, ["build"])
+    assert done.exit_code == 0
+    assert (tmp_path / "index.html").exists()
+    assert "作れませんでした" in done.output
+
+
+def test_週報が結果より古いままなら気づける(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "SITE_DIR", tmp_path)
+    monkeypatch.setattr(cli, "_last_updated", lambda: "2026/12/22 08:10")
+    assert not cli._adult_pages_behind()
+    (tmp_path / "ai").mkdir()
+    (tmp_path / "ai" / "latest.md").write_text("データを集めた日時: 2026/12/21 10:42\n", encoding="utf-8")
+    assert cli._adult_pages_behind()
+    (tmp_path / "ai" / "latest.md").write_text("データを集めた日時: 2026/12/22 08:10\n", encoding="utf-8")
+    assert not cli._adult_pages_behind()
