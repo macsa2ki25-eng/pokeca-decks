@@ -395,13 +395,15 @@ def build_data(
 # ------------------------------------------------------------------
 
 
-# どのページも、この形で始まる。
-# referrer: カードの画像を読み込むときもリンクを押したときも、このページのアドレスを
+# カードの画像を読み込むときもリンクを押したときも、このページのアドレスを
 # 相手のサイトに伝えない。アドレスに GitHub のアカウント名が入っているため
+NO_REFERRER = '<meta name="referrer" content="no-referrer">\n'
+
+# どのページも、この形で始まる
 HEAD = (
     '<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n'
     '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
-    '<meta name="referrer" content="no-referrer">\n'
+    f"{NO_REFERRER}"
 )
 
 

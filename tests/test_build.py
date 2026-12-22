@@ -48,6 +48,27 @@ def test_どのページも相手のサイトに自分のアドレスを伝え�
         assert not re.search(r"referrerpolicy|crossorigin", text, re.IGNORECASE), name
 
 
+def test_手で置いたページにもアドレスを伝えない指定が入る(tmp_path):
+    line = '<meta name="referrer" content="no-referrer">'
+    pages = {
+        "a.html": '<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n<title>あ</title></head><body></body></html>',
+        "b.html": '<!DOCTYPE html><html><HEAD lang="ja"><title>い</title></HEAD></html>',
+        "c.html": "<!doctype html>\n<title>う</title><p>頭が無い</p>",
+        "d.html": "<p>宣言も無い</p>",
+        "e.html": f"<!doctype html><head>{line}</head>",
+    }
+    for name, text in pages.items():
+        (tmp_path / name).write_text(text, encoding="utf-8")
+    assert cli.hide_address(tmp_path) == ["a.html", "b.html", "c.html", "d.html"]
+    for name, text in pages.items():
+        now = (tmp_path / name).read_text(encoding="utf-8")
+        assert now.count(line) == 1 and now.replace(line + "\n", "") == text.replace(line + "\n", ""), name
+        # 宣言より前に入れると、古い表示のしかたに変わってしまう
+        assert now.lower().startswith("<!doctype") == text.lower().startswith("<!doctype"), name
+    # 2回目は何もしない
+    assert cli.hide_address(tmp_path) == []
+
+
 def test_シティリーグの結果がまだ無ければ何も書かない(tmp_path):
     assert cli.build_adult_pages([], {}, CARDS, tmp_path) == {}
     assert list(tmp_path.iterdir()) == []

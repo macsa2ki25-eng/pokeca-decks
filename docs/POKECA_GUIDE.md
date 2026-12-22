@@ -503,7 +503,7 @@ python -m src.pokeca.cli healthcheck --max-age-days 10
   順位とデッキの対応だけ分かれば目的は達成できる
 - **相手のサイトに、こちらのアドレスを伝えない**。アドレスには GitHub のアカウント名が入っている。
   どのページも頭に `<meta name="referrer" content="no-referrer">` を置く (`site.py` の `HEAD`)。
-  手で足すページにも、同じ1行を入れる
+  手で足したページには、`build` のときに同じ1行が自動で入る
 
 ### トップページの作り
 

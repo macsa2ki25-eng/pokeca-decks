@@ -395,6 +395,23 @@ def build_adult_pages(results, decklists, cards, folder: Path) -> dict[str, str]
     return files
 
 
+def hide_address(folder: Path) -> list[str]:
+    """手で置いたページにも、アドレスを相手のサイトに伝えない1行を入れる。直した名前を返す。"""
+    fixed = []
+    for path in sorted(folder.glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        if 'name="referrer"' in text:
+            continue
+        # 画像より前、できるだけ頭に。<head> が無いページでも、宣言のすぐ後なら効く
+        spot = re.search(r"<head[^>]*>\n?", text, re.IGNORECASE) or re.match(
+            r"\s*<!doctype[^>]*>\n?", text, re.IGNORECASE
+        )
+        at = spot.end() if spot else 0
+        path.write_text(text[:at] + site.NO_REFERRER + text[at:], encoding="utf-8")
+        fixed.append(path.name)
+    return fixed
+
+
 @main.command("build")
 @click.option("--out", type=click.Path(path_type=Path), default=None, help="出力先HTML")
 @click.option("--body-only", is_flag=True, help="body の中身だけ出力する")
@@ -439,6 +456,9 @@ def cmd_build(out: Path | None, body_only: bool) -> None:
         else:
             size = sum(len(text.encode("utf-8")) for text in files.values())
             console.print(f"  週報・AI向けの資料など {len(files)} 個 ({size:,} バイト)")
+    if out is None and not body_only:
+        for name in hide_address(SITE_DIR):
+            console.print(f"  {name} に、アドレスを伝えない指定を足しました")
 
 
 def _adult_pages_behind() -> bool:
