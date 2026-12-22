@@ -47,18 +47,24 @@ BEHIND = 3
 # 名前と、実物のデッキ
 # ------------------------------------------------------------------
 
+# 長い名前を折り返すところ。トップページの top.js (CUT) と同じ考え方
+CUT = re.compile(r"＋|の(?=.{3})|^メガ(?=.{5})")
+
 
 def unbroken(text: str, names: list[str]) -> str:
-    """文の中のデッキ名を、途中で折り返さないようにする。"""
+    """文の中のデッキ名を、途中で折り返さない。すぐあとの「が」「と」も離さない。"""
     out = e(text)
     for name in sorted({e(n) for n in names}, key=len, reverse=True):
-        out = re.sub(rf"(?<!>){re.escape(name)}(?![^<]*</span>)", f'<span class="nb">{name}</span>', out)
+        found = rf"{re.escape(name)}[はがをもとにでの、。」）]*(?![^<]*</span>)"  # もう囲んだ中は見ない
+        out = re.sub(found, r'<span class="nb">\g<0></span>', out)
     return out
 
 
 def split_name(name: str) -> str:
-    """「シロナのガブリアスex」は「シロナの」のあとで折り返す。"""
-    return e(name).replace("の", "の<wbr>", 1) if len(name) > 8 else e(name)
+    """「シロナの / ガブリアスex」「メガ / ルカリオZex」と、言葉の切れ目で折り返す。"""
+    pieces = CUT.sub(r"\g<0>\n", name).split("\n")
+    # 「＋」は行の終わりに置く (前の字とくっつける)
+    return "<wbr>".join(e(piece).replace("＋", "\u2060＋") for piece in pieces if piece)
 
 
 def shot(deck: Deck) -> str:

@@ -58,6 +58,22 @@ def words(html: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<style.*?</style>|<[^>]+>", " ", html, flags=re.S))
 
 
+@pytest.mark.parametrize("name, pieces", [
+    ("シロナのガブリアスex", ["シロナの", "ガブリアスex"]),
+    ("メガルカリオZex", ["メガ", "ルカリオZex"]),
+    ("ドラパルトex＋バシャーモex", ["ドラパルトex\u2060＋", "バシャーモex"]),  # 「＋」は行の終わり
+    ("おまつりおんど", ["おまつりおんど"]),
+])
+def test_長い名前は言葉の切れ目で折り返す(name, pieces):
+    assert report.split_name(name).split("<wbr>") == pieces
+
+
+def test_文の中の名前は途中で折り返さない():
+    names = ["ドラパルトex", "ヤドキング", "ドラパルトex＋バシャーモex"]
+    text = report.unbroken("ドラパルトex＋バシャーモexとヤドキングが増えました。ドラパルトexは1位。", names)
+    assert re.findall(r'<span class="nb">(.*?)</span>', text) == ["ドラパルトex＋バシャーモexと", "ヤドキングが", "ドラパルトexは"]
+
+
 # ------------------------------------------------------------------
 # 週報
 # ------------------------------------------------------------------
@@ -243,7 +259,7 @@ def test_人が書かない週は初めての組み合わせを出す():
     league.add("2026-12-19", "ドラパルトex", {**PLAIN, "危ない廃墟": 0, "ユキメノコ": 4}, 1, "店")
     text = words(make(league)[0]["report.html"])
     assert "初めて入賞した組み合わせ" in text and "ユキメノコ ×4" in text
-    assert "ドラパルトex が今週も1位。" in text
+    assert "ドラパルトexが 今週も1位。" in text
 
 
 def test_カード名の空白は消さない():

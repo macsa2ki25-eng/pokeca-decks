@@ -11,7 +11,7 @@ h1,h2,.grid small{word-break:keep-all;overflow-wrap:anywhere}
 #part>:first-child{margin-top:0}
 h2 small{font-size:16px;color:var(--muted)}
 h3{font-size:18px;margin:26px 0 8px}
-.hint{font-size:15px;line-height:1.8;margin:2px 0 10px;text-wrap:pretty}
+.hint{font-size:15px;line-height:1.8;margin:2px 0 10px}
 .none{margin:26px 0;text-align:center;color:var(--muted)}
 .sample{margin:10px 0 0;padding:10px 14px;border-radius:14px;background:#FFE8E8;color:#B3242F;font-weight:700}
 /* ルビが上の行にぶつからないように、振るところは行を広めに取る */
