@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>デッキ</title>
+<style>
+/* 週報の見た目。トップページ (site.py の STYLE) と同じ色・同じ形にそろえる。
+   同じサイトなのに別のページに見えると、どこに来たのか分からなくなる。
+   表は使わない。カードの絵と大きな数字だけで読めるようにする。 */
+:root{
+  color-scheme:light;
+  --bg:#FFF7EC; --card:#FFFFFF; --ink:#2B2118; --muted:#6F5F4F;
+  --gold:#FFB703; --blue:#3A86FF; --link:#1F6FEB; --line:#EFE1CE; --shadow:0 3px 0 #E8D6BE;
+  --up-ink:#0B7A3B; --down-ink:#B3261E;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","ヒラギノ丸ゴ ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+  font-size:17px;line-height:1.7;
+}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{max-width:620px;margin:0 auto;padding:6px 14px 56px}
+.top{
+  max-width:620px;margin:0 auto;padding:8px 14px 0;display:flex;flex-wrap:wrap;gap:0 18px;
+}
+.top a{color:var(--muted);font-size:15px;font-weight:700;text-decoration:none;padding:9px 0}
+.top a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
+h1{font-size:17px;color:var(--muted);line-height:1.4;margin:14px 0 0;text-align:center}
+h2{font-size:22px;line-height:1.4;margin:44px 0 2px}
+h3{font-size:16px;line-height:1.4;margin:18px 0 8px}
+p{margin:0}
+.hint{font-size:14px;color:var(--muted);margin:0 0 12px}
+.nb{white-space:nowrap}
+
+/* --- 週の切りかえ --- */
+.switch{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;text-align:center}
+.switch b{font-size:27px;line-height:1.3;letter-spacing:.01em}
+h1 small{
+  display:inline-block;margin-left:4px;padding:1px 10px;border-radius:999px;
+  background:var(--ink);color:#fff;font-size:13px;line-height:1.7;
+}
+.switch a{
+  display:grid;place-items:center;height:52px;border-radius:16px;text-decoration:none;
+  border:3px solid var(--line);background:var(--card);color:var(--ink);box-shadow:var(--shadow);
+  font-size:28px;line-height:1;font-weight:800;padding-bottom:4px;
+}
+footer + .switch,.ideas + .switch,article + .switch,ul + .switch,ol + .switch{margin-top:44px}
+.lead{font-size:19px;font-weight:800;line-height:1.6;margin:14px 2px 0;text-align:center;text-wrap:balance}
+
+/* --- カードの絵だけを切り抜く。
+   カードは縦長で、上から1割が名前、その下の4割が絵。まわりの枠も落とす。
+   位置も高さも枠に対する割合なので、枠の背が伸びても絵のところだけが見える --- */
+.art{
+  position:relative;display:block;overflow:hidden;aspect-ratio:3/2;
+  background:linear-gradient(135deg,#E9D8BF,#D9C2A0);
+}
+.art img{position:absolute;left:-8%;width:116%;top:-25%;height:243%;max-width:none;object-fit:cover;display:block}
+
+/* --- 順位 --- */
+.rank{list-style:none;margin:0;padding:0}
+.rank li{
+  background:var(--card);border:3px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);margin:0 0 10px;overflow:hidden;
+}
+.rank summary{
+  display:grid;grid-template-columns:96px 22px minmax(0,1fr) auto;align-items:center;gap:0 9px;
+  cursor:pointer;list-style:none;padding-right:14px;
+}
+.rank summary::-webkit-details-marker{display:none}
+/* 名前が2行になる行は背が伸びる。絵の枠も一緒に伸ばす */
+.rank li:not(.first) .art,.versus .art{aspect-ratio:auto;align-self:stretch;min-height:64px}
+.rank li:not(.first) .name,.versus .name{padding:6px 0}
+.rank .no{font-size:18px;font-weight:800;color:var(--muted);text-align:center}
+.name{font-weight:800;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.rank .pct{font-size:29px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.rank .pct small{font-size:16px;margin-left:1px}
+.rank .was{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.5}
+.rank .was.up{color:var(--up-ink)} .rank .was.down{color:var(--down-ink)}
+.rank .inside{padding:12px 14px;border-top:3px solid var(--line);font-size:15px}
+/* 1位だけ、絵を大きく出して文字を上にのせる */
+.rank .first summary{display:block;position:relative;padding:0;color:#fff}
+.rank .first .art{aspect-ratio:2/1;background:linear-gradient(135deg,#5B4A86,#2B2118)}
+.rank .first .art img{top:-40%;height:324%}
+.rank .first .art::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgb(20 12 6 / 0) 35%,rgb(20 12 6 / .85));
+}
+.rank .first .no{
+  position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;background:var(--gold);color:#4A3200;font-size:20px;
+}
+.rank .first .name{position:absolute;left:16px;bottom:10px;right:120px;font-size:25px;line-height:1.25}
+.rank .first .pct{position:absolute;right:16px;bottom:12px;font-size:46px;line-height:1}
+.rank .first .pct small{font-size:23px}
+.rank .first .was{color:#fff;font-size:14px;margin-top:2px}
+
+/* --- 決勝の成績 --- */
+.versus{list-style:none;margin:0;padding:0;background:var(--card);border:3px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.versus li{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:12px;align-items:center;padding-right:14px}
+.versus li + li{border-top:2px solid var(--line)}
+.versus .score{font-weight:800;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* --- 注目デッキ --- */
+article{
+  background:var(--card);border:3px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:14px 16px;margin:12px 0 0;
+}
+article h3{font-size:23px;margin:4px 0 4px;overflow-wrap:anywhere}
+article .label{font-size:14px;color:var(--muted);margin-top:10px}
+.badge{display:inline-block;border-radius:999px;padding:2px 14px;font-size:15px;font-weight:800}
+.badge.r1{background:var(--gold);color:#4A3200}
+.badge.r2{background:var(--blue);color:#fff}
+.when{font-size:15px;color:var(--muted);margin-left:10px}
+.fresh{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 0;padding:0}
+.fresh li{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.fresh img{display:block;width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:6px;margin-bottom:4px}
+.fresh b{display:block;font-size:15px}
+.shot{display:block;width:100%;height:auto;margin:10px 0 4px;border-radius:12px;border:2px solid var(--line);background:#fff}
+.go{display:inline-block;padding:8px 0 4px;font-size:16px;font-weight:700;text-decoration:none}
+
+/* --- よそで話題 --- */
+.ideas{list-style:none;margin:10px 0 0;padding:0}
+.ideas li{
+  display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;
+  background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:12px;margin:0 0 10px;
+}
+.ideas .art{border-radius:10px}
+.ideas b{line-height:1.4} .ideas p{font-size:15px;line-height:1.6} .ideas .hint{font-size:13px;margin:4px 0 0}
+footer{margin-top:36px;font-size:13px;color:var(--muted);line-height:1.8}
+footer a{color:var(--muted)}
+
+/* --- 60枚を絵で見せるページと、相談の入口 --- */
+.title{font-size:27px;color:var(--ink);text-align:left;margin:18px 0 6px;overflow-wrap:anywhere}
+.button{
+  display:block;margin:18px 0 0;padding:16px;border-radius:20px;text-align:center;text-decoration:none;
+  background:var(--gold);color:#3D2900;font-size:21px;font-weight:800;box-shadow:0 4px 0 #C98F00;
+}
+h2.up{color:var(--up-ink)} h2.down{color:var(--down-ink)}
+.cards{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
+.cards a{position:relative;display:block;border-radius:7px;text-decoration:none;color:var(--ink)}
+.cards img{display:block;width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:7px;background:#E9D8BF}
+.cards span{
+  display:grid;place-items:center;aspect-ratio:63/88;padding:4px;border:2px solid var(--line);border-radius:7px;
+  background:var(--card);font-size:13px;font-weight:700;line-height:1.35;text-align:center;overflow-wrap:anywhere;
+}
+.cards b{
+  position:absolute;right:4px;bottom:4px;min-width:30px;padding:0 7px;border-radius:9px;text-align:center;
+  background:rgb(20 12 6 / .86);color:#fff;font-size:18px;line-height:1.6;
+}
+.cards .in a{box-shadow:0 0 0 4px var(--gold)}
+@media (min-width:560px){.cards{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="ページ"><a href="index.html">きょうのポケカ</a><a href="report.html">週報</a><a href="https://claude.ai/artifact/Jy9GPhqmAyE1MaF269dC4S">Claudeに相談</a></nav>
+<main>
+<h1 class="title" id="title">デッキ</h1>
+<p class="hint" id="total">読み込んでいます</p>
+<div id="swap"></div>
+<div id="list"></div>
+<footer>カードの画像は<a href="https://www.pokemon-card.com/" target="_blank" rel="noopener">公式サイト</a>のものです。家族用の個人的なまとめで、公式とは関係ありません。</footer>
+</main>
+<script>const CARDS = "data/cards.json?v=e590f5d534", SECTIONS = ["ポケモン", "ポケモンのどうぐ", "グッズ", "サポート", "スタジアム", "エネルギー"];
+// 60枚をカードの絵で見せる。中身はアドレスの # のうしろに入っている。
+//   d=カードID.枚数-…   60枚
+//   o=…  i=…            抜くカードと入れるカード (あれば上に出す)
+//   t=…                 見出し
+//   x=[[ID,区分,名前,絵],…]  まだ入賞していないカード (data/cards.json に無い)
+const $ = (id) => document.getElementById(id);
+
+const read = (params, key) =>
+  (params.get(key) || "").split("-")
+    .map((part) => /^(\d{1,7})\.(\d{1,2})$/.exec(part)).filter(Boolean)
+    .map((m) => [m[1], Number(m[2])]);
+
+async function show() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  const [deck, out, into] = ["d", "o", "i"].map((key) => read(params, key));
+  const title = params.get("t") || "デッキ";
+  $("title").textContent = document.title = title;
+  if (!deck.length) { $("total").textContent = "デッキの中身がありません。"; return; }
+
+  const data = await (await fetch(CARDS)).json();
+  const byId = new Map();
+  for (const [id, s, n, i] of JSON.parse(params.get("x") || "[]")) byId.set(id, { id, s, n, i });
+  for (const card of data.cards) for (const id of [card.id, ...(card.ids || [])]) byId.set(id, card);
+
+  const el = (tag, words, cls) => {
+    const node = document.createElement(tag);
+    if (words) node.textContent = words;
+    if (cls) node.className = cls;
+    return node;
+  };
+  // カードの絵を並べる。押すと、公式のカードの説明が開く
+  const cards = (pairs, fresh = new Set()) => {
+    const list = el("ul", "", "cards");
+    for (const [id, count] of pairs) {
+      const card = byId.get(id);
+      const item = el("li", "", fresh.has(id) ? "in" : "");
+      const a = el("a");
+      a.href = `https://www.pokemon-card.com/card-search/details.php/card/${id}/regu/all`;
+      a.target = "_blank";
+      a.rel = "noopener";
+      const name = el("span", card ? card.n : id);
+      if (card?.i) {
+        const img = el("img");
+        img.alt = card.n;
+        img.loading = "lazy";
+        img.src = data.base + card.i;
+        img.addEventListener("error", () => img.replaceWith(name));
+        a.append(img);
+      } else a.append(name);
+      a.append(el("b", String(count)));
+      item.append(a);
+      list.append(item);
+    }
+    return list;
+  };
+
+  $("total").textContent = `${deck.reduce((sum, [, n]) => sum + n, 0)}枚`;
+  $("swap").replaceChildren();
+  for (const [pairs, words, cls] of [[out, "抜くカード", "down"], [into, "入れるカード", "up"]])
+    if (pairs.length) $("swap").append(el("h2", words, cls), cards(pairs));
+
+  $("list").replaceChildren();
+  const fresh = new Set(into.map(([id]) => id));
+  SECTIONS.forEach((name, s) => {
+    const mine = deck.filter(([id]) => (byId.get(id)?.s ?? SECTIONS.length - 1) === s);
+    if (!mine.length) return;
+    $("list").append(el("h2", `${name} ${mine.reduce((sum, [, n]) => sum + n, 0)}枚`), cards(mine, fresh));
+  });
+}
+
+const start = () => show().catch(() => { $("total").textContent = "読み込めませんでした。開き直してください。"; });
+addEventListener("hashchange", start);
+start();
+</script>
+</body>
+</html>

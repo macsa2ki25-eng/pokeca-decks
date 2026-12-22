@@ -16,13 +16,13 @@ def league():
     return out
 
 
-def test_週報と相談室とAI向けの資料を書き出す(tmp_path, monkeypatch):
+def test_週報と相談の入口とAI向けの資料を書き出す(tmp_path, monkeypatch):
     monkeypatch.setattr(scout, "SCOUT_DIR", tmp_path / "none")
     (tmp_path / "report-2026-01-05.html").write_text("前のシーズン", encoding="utf-8")
     (tmp_path / "report-muse-2026-12-14.html").write_text("残すもの", encoding="utf-8")
     data = league()
     files = cli.build_adult_pages(data.results, data.decklists, CARDS, tmp_path)
-    for name in ("report.html", "consult.html", "data/cards.json", "data/decks.json", "data/env.json", "ai/latest.md"):
+    for name in ("report.html", "consult.html", "deck.html", "data/cards.json", "ai/latest.md"):
         assert name in files
         assert (tmp_path / name).read_text(encoding="utf-8") == files[name]
     # もう作らなくなった週のページは消し、手で置いたものは残す
@@ -33,12 +33,6 @@ def test_週報と相談室とAI向けの資料を書き出す(tmp_path, monkeyp
 def test_シティリーグの結果がまだ無ければ何も書かない(tmp_path):
     assert cli.build_adult_pages([], {}, CARDS, tmp_path) == {}
     assert list(tmp_path.iterdir()) == []
-
-
-def test_ページに選手の名前の欄が無い(tmp_path):
-    data = league()
-    files = cli.build_adult_pages(data.results, data.decklists, CARDS, tmp_path)
-    assert "player" not in files["data/decks.json"]
 
 
 def test_museの書いた話に直すところがあれば知らせる(tmp_path, monkeypatch):

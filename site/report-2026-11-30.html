@@ -5,200 +5,168 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>シティリーグ週報 11/30〜12/6</title>
 <style>
-/* 週報とデッキ相談室の見た目。
-   子ども向けのトップページ (site.py の STYLE) とは別にしてある。
-   こちらは数字を読むページなので、飾りを減らして表を読みやすくする。
-
-   図の色は、色の見え方がちがう人でも隣どうしを見分けられるか確かめた並び。
-   型の内訳のように色で分けるところは、必ず名前と数字を一緒に出す。 */
+/* 週報の見た目。トップページ (site.py の STYLE) と同じ色・同じ形にそろえる。
+   同じサイトなのに別のページに見えると、どこに来たのか分からなくなる。
+   表は使わない。カードの絵と大きな数字だけで読めるようにする。 */
 :root{
   color-scheme:light;
-  --page:#f9f9f9; --surface:#ffffff; --raised:#f4f4f2;
-  --ink:#191919; --ink2:#5c5c5c; --line:#e2e2e0; --axis:#c2c2c2;
-  --brand:#ffb703; --link:#1b64be; --focus:#257de0;
-  --s1:37 125 224; --s2:244 114 48; --s3:0 184 148; --s4:242 166 0; --s0:150 150 146;
-  --up:#006c10; --down:#b32425;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    color-scheme:dark;
-    --page:#0b0b0b; --surface:#191919; --raised:#232323;
-    --ink:#efefef; --ink2:#a6a6a6; --line:#333333; --axis:#474747;
-    --link:#84b9f3; --focus:#338ced;
-    --s1:51 140 237; --s2:231 102 36; --s3:0 168 136; --s4:210 142 5; --s0:120 120 116;
-    --up:#53c556; --down:#f08a8a;
-  }
+  --bg:#FFF7EC; --card:#FFFFFF; --ink:#2B2118; --muted:#6F5F4F;
+  --gold:#FFB703; --blue:#3A86FF; --link:#1F6FEB; --line:#EFE1CE; --shadow:0 3px 0 #E8D6BE;
+  --up-ink:#0B7A3B; --down-ink:#B3261E;
 }
 *{box-sizing:border-box}
-html{background:var(--page);-webkit-text-size-adjust:100%}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{
-  margin:0;background:var(--page);color:var(--ink);
-  font-family:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN",
-    "Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
-  font-size:16px;line-height:1.75;
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","ヒラギノ丸ゴ ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+  font-size:17px;line-height:1.7;
 }
-a{color:var(--link);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
-.top{border-top:5px solid var(--brand);background:var(--surface);border-bottom:1px solid var(--line)}
-.top nav{
-  max-width:760px;margin:0 auto;padding:6px 10px;display:flex;flex-wrap:wrap;gap:2px;
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{max-width:620px;margin:0 auto;padding:6px 14px 56px}
+.top{
+  max-width:620px;margin:0 auto;padding:8px 14px 0;display:flex;flex-wrap:wrap;gap:0 18px;
 }
-.top nav a{
-  color:var(--ink2);text-decoration:none;font-size:14px;font-weight:600;
-  padding:9px 8px;border-radius:8px;
-}
-.top nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--brand);border-radius:0}
-main{max-width:760px;margin:0 auto;padding:20px 16px 72px}
-h1{font-size:25px;line-height:1.35;margin:0 0 4px;text-wrap:balance}
-h2{font-size:20px;line-height:1.45;margin:44px 0 6px;text-wrap:balance}
-h3{font-size:17px;line-height:1.5;margin:24px 0 6px}
-h4{font-size:15px;line-height:1.5;margin:20px 0 6px;color:var(--ink)}
-p{margin:0 0 12px}
-.sub{color:var(--ink2);font-size:14px;line-height:1.7;margin:0 0 12px}
-small,.small{font-size:13px;color:var(--ink2)}
-.card{
-  background:var(--surface);border:1px solid var(--line);border-radius:12px;
-  padding:14px 16px;margin:0 0 12px;
-}
-.card>:last-child{margin-bottom:0}
-ul.points{margin:0;padding-left:1.2em}
-ul.points li{margin:0 0 8px}
-ul.points li:last-child{margin-bottom:0}
-.tag{
-  display:inline-block;font-size:12px;font-weight:700;line-height:1.5;
-  padding:1px 8px;border-radius:999px;border:1px solid var(--axis);color:var(--ink2);
-  white-space:nowrap;
-}
-.tag.up{color:var(--up);border-color:currentColor}
-.tag.down{color:var(--down);border-color:currentColor}
-.tag.first{background:var(--brand);border-color:var(--brand);color:#2b1d00}
+.top a{color:var(--muted);font-size:15px;font-weight:700;text-decoration:none;padding:9px 0}
+.top a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
+h1{font-size:17px;color:var(--muted);line-height:1.4;margin:14px 0 0;text-align:center}
+h2{font-size:22px;line-height:1.4;margin:44px 0 2px}
+h3{font-size:16px;line-height:1.4;margin:18px 0 8px}
+p{margin:0}
+.hint{font-size:14px;color:var(--muted);margin:0 0 12px}
+.nb{white-space:nowrap}
 
-/* --- 週をまたぐ表。どの表も同じ読み方にする: 左が名前、右へ行くほど新しい --- */
-table.weeks{width:100%;border-collapse:separate;border-spacing:2px;margin:0 0 12px;table-layout:fixed}
-table.weeks th{font-weight:600;font-size:14px;line-height:1.4;text-align:left;padding:5px 4px 5px 0;overflow-wrap:anywhere}
-table.weeks thead th{font-size:12px;color:var(--ink2);text-align:center;padding:2px 0;font-weight:500;vertical-align:bottom}
-table.weeks thead th:first-child{text-align:left}
-table.weeks .name{width:var(--name,38%)}
-table.weeks td{
-  text-align:center;padding:5px 2px;border-radius:5px;line-height:1.25;
-  background:rgb(var(--s1) / var(--a,0));font-variant-numeric:tabular-nums;
+/* --- 週の切りかえ --- */
+.switch{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;text-align:center}
+.switch b{font-size:27px;line-height:1.3;letter-spacing:.01em}
+h1 small{
+  display:inline-block;margin-left:4px;padding:1px 10px;border-radius:999px;
+  background:var(--ink);color:#fff;font-size:13px;line-height:1.7;
 }
-table.weeks td b{display:block;font-size:14px}
-table.weeks td span{display:block;font-size:11px;color:var(--ink)}
-table.weeks td.none{background:none;color:var(--ink2)}
-table.weeks td.none b{font-size:13px;white-space:nowrap}
-table.weeks td b.up{color:var(--up)} table.weeks td b.down{color:var(--down)}
-table.weeks th small{font-weight:400;line-height:1.45}
-table.weeks .mark{display:block;font-size:12px;font-weight:700}
+.switch a{
+  display:grid;place-items:center;height:52px;border-radius:16px;text-decoration:none;
+  border:3px solid var(--line);background:var(--card);color:var(--ink);box-shadow:var(--shadow);
+  font-size:28px;line-height:1;font-weight:800;padding-bottom:4px;
+}
+footer + .switch,.ideas + .switch,article + .switch,ul + .switch,ol + .switch{margin-top:44px}
+.lead{font-size:19px;font-weight:800;line-height:1.6;margin:14px 2px 0;text-align:center;text-wrap:balance}
 
-/* --- 横棒 (入賞の分布) --- */
-.bars{margin:0 0 8px;padding:0;list-style:none}
-.bars li{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0}
-.bars .n{font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
-.bars .track{height:16px;position:relative}
-.bars .fill{display:block;height:100%;border-radius:0 4px 4px 0;background:rgb(var(--s1));min-width:2px}
-.bars .v{font-size:14px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;min-width:4em}
-.bars .v b{font-size:15px}
+/* --- カードの絵だけを切り抜く。
+   カードは縦長で、上から1割が名前、その下の4割が絵。まわりの枠も落とす。
+   位置も高さも枠に対する割合なので、枠の背が伸びても絵のところだけが見える --- */
+.art{
+  position:relative;display:block;overflow:hidden;aspect-ratio:3/2;
+  background:linear-gradient(135deg,#E9D8BF,#D9C2A0);
+}
+.art img{position:absolute;left:-8%;width:116%;top:-25%;height:243%;max-width:none;object-fit:cover;display:block}
 
-/* --- 型の内訳 (1本を分ける棒) --- */
-.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px;padding:0;list-style:none;font-size:13px;color:var(--ink2)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:rgb(var(--c))}
-.split{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:6px 8px;align-items:center;margin:0 0 12px}
-.split .w{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
-.split .bar{display:flex;gap:2px;height:28px}
-.split .seg{
-  flex:var(--n) 1 0;min-width:0;background:rgb(var(--c));border-radius:4px;
-  font-size:13px;font-weight:700;line-height:28px;padding-left:7px;color:#fff;white-space:nowrap;
+/* --- 順位 --- */
+.rank{list-style:none;margin:0;padding:0}
+.rank li{
+  background:var(--card);border:3px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);margin:0 0 10px;overflow:hidden;
 }
-.split .seg.dark{color:#0b0b0b}
-.c1{--c:var(--s1)} .c2{--c:var(--s2)} .c3{--c:var(--s3)} .c4{--c:var(--s4)} .c0{--c:var(--s0)}
+.rank summary{
+  display:grid;grid-template-columns:96px 22px minmax(0,1fr) auto;align-items:center;gap:0 9px;
+  cursor:pointer;list-style:none;padding-right:14px;
+}
+.rank summary::-webkit-details-marker{display:none}
+/* 名前が2行になる行は背が伸びる。絵の枠も一緒に伸ばす */
+.rank li:not(.first) .art,.versus .art{aspect-ratio:auto;align-self:stretch;min-height:64px}
+.rank li:not(.first) .name,.versus .name{padding:6px 0}
+.rank .no{font-size:18px;font-weight:800;color:var(--muted);text-align:center}
+.name{font-weight:800;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.rank .pct{font-size:29px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.rank .pct small{font-size:16px;margin-left:1px}
+.rank .was{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.5}
+.rank .was.up{color:var(--up-ink)} .rank .was.down{color:var(--down-ink)}
+.rank .inside{padding:12px 14px;border-top:3px solid var(--line);font-size:15px}
+/* 1位だけ、絵を大きく出して文字を上にのせる */
+.rank .first summary{display:block;position:relative;padding:0;color:#fff}
+.rank .first .art{aspect-ratio:2/1;background:linear-gradient(135deg,#5B4A86,#2B2118)}
+.rank .first .art img{top:-40%;height:324%}
+.rank .first .art::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgb(20 12 6 / 0) 35%,rgb(20 12 6 / .85));
+}
+.rank .first .no{
+  position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;background:var(--gold);color:#4A3200;font-size:20px;
+}
+.rank .first .name{position:absolute;left:16px;bottom:10px;right:120px;font-size:25px;line-height:1.25}
+.rank .first .pct{position:absolute;right:16px;bottom:12px;font-size:46px;line-height:1}
+.rank .first .pct small{font-size:23px}
+.rank .first .was{color:#fff;font-size:14px;margin-top:2px}
 
-/* --- 決勝の勝ち負け --- */
-.duel{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0;font-size:14px}
-.duel .n{font-weight:600;line-height:1.35;overflow-wrap:anywhere}
-.duel .bar{display:flex;gap:2px;height:14px}
-.duel .bar i{display:block;border-radius:3px;min-width:0}
-.duel .bar .won{background:rgb(var(--s1));flex:var(--n) 1 0}
-.duel .bar .lost{background:rgb(var(--s0) / .45);flex:var(--n) 1 0}
-.duel .v{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.6em;text-align:right}
+/* --- 決勝の成績 --- */
+.versus{list-style:none;margin:0;padding:0;background:var(--card);border:3px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.versus li{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:12px;align-items:center;padding-right:14px}
+.versus li + li{border-top:2px solid var(--line)}
+.versus .score{font-weight:800;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
 
-/* --- デッキごとの折りたたみ --- */
-details.deck{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 10px}
-details.deck>summary{
-  list-style:none;cursor:pointer;padding:11px 16px;border-radius:12px;min-height:48px;
-  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:baseline;
+/* --- 注目デッキ --- */
+article{
+  background:var(--card);border:3px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:14px 16px;margin:12px 0 0;
 }
-details.deck>summary small{grid-column:1;line-height:1.6}
-details.deck>summary::-webkit-details-marker{display:none}
-details.deck>summary::after{
-  content:"開く";grid-column:2;grid-row:1 / span 2;align-self:center;font-size:14px;color:var(--link);
-}
-details.deck[open]>summary::after{content:"閉じる"}
-details.deck>summary b{font-size:17px;overflow-wrap:anywhere}
-details.deck>.inside{padding:2px 16px 16px;border-top:1px solid var(--line)}
-details.more>summary{cursor:pointer;color:var(--link);font-size:14px;padding:8px 0}
+article h3{font-size:23px;margin:4px 0 4px;overflow-wrap:anywhere}
+article .label{font-size:14px;color:var(--muted);margin-top:10px}
+.badge{display:inline-block;border-radius:999px;padding:2px 14px;font-size:15px;font-weight:800}
+.badge.r1{background:var(--gold);color:#4A3200}
+.badge.r2{background:var(--blue);color:#fff}
+.when{font-size:15px;color:var(--muted);margin-left:10px}
+.fresh{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 0;padding:0}
+.fresh li{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.fresh img{display:block;width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:6px;margin-bottom:4px}
+.fresh b{display:block;font-size:15px}
+.shot{display:block;width:100%;height:auto;margin:10px 0 4px;border-radius:12px;border:2px solid var(--line);background:#fff}
+.go{display:inline-block;padding:8px 0 4px;font-size:16px;font-weight:700;text-decoration:none}
 
-/* --- 実物のデッキ --- */
-.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff;margin:8px 0}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;
-  border-radius:10px;border:1px solid var(--axis);background:var(--surface);color:var(--ink);
-  font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;line-height:1.35;
+/* --- よそで話題 --- */
+.ideas{list-style:none;margin:10px 0 0;padding:0}
+.ideas li{
+  display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;
+  background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:12px;margin:0 0 10px;
 }
-.btn.main{background:var(--brand);border-color:var(--brand);color:#2b1d00}
-.fresh{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.fresh li{background:var(--raised);border-radius:8px;padding:4px 10px;font-size:14px;font-weight:600}
-.weeklist{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
-.weeklist a,.weeklist b{
-  display:inline-block;padding:7px 12px;border-radius:8px;border:1px solid var(--line);
-  background:var(--surface);font-size:14px;text-decoration:none;font-variant-numeric:tabular-nums;
+.ideas .art{border-radius:10px}
+.ideas b{line-height:1.4} .ideas p{font-size:15px;line-height:1.6} .ideas .hint{font-size:13px;margin:4px 0 0}
+footer{margin-top:36px;font-size:13px;color:var(--muted);line-height:1.8}
+footer a{color:var(--muted)}
+
+/* --- 60枚を絵で見せるページと、相談の入口 --- */
+.title{font-size:27px;color:var(--ink);text-align:left;margin:18px 0 6px;overflow-wrap:anywhere}
+.button{
+  display:block;margin:18px 0 0;padding:16px;border-radius:20px;text-align:center;text-decoration:none;
+  background:var(--gold);color:#3D2900;font-size:21px;font-weight:800;box-shadow:0 4px 0 #C98F00;
 }
-.weeklist b{border-color:var(--ink);font-weight:700}
-.notice{border-left:4px solid var(--brand);background:var(--surface);padding:10px 14px;margin:0 0 16px;font-size:15px}
-footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2);line-height:1.8}
-@media (min-width:640px){
-  main{padding-top:28px}
-  h1{font-size:30px}
-  table.weeks .name{width:var(--name-wide,34%)}
+h2.up{color:var(--up-ink)} h2.down{color:var(--down-ink)}
+.cards{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
+.cards a{position:relative;display:block;border-radius:7px;text-decoration:none;color:var(--ink)}
+.cards img{display:block;width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:7px;background:#E9D8BF}
+.cards span{
+  display:grid;place-items:center;aspect-ratio:63/88;padding:4px;border:2px solid var(--line);border-radius:7px;
+  background:var(--card);font-size:13px;font-weight:700;line-height:1.35;text-align:center;overflow-wrap:anywhere;
 }
-@media print{.top,.actions,details.more>summary{display:none}}
+.cards b{
+  position:absolute;right:4px;bottom:4px;min-width:30px;padding:0 7px;border-radius:9px;text-align:center;
+  background:rgb(20 12 6 / .86);color:#fff;font-size:18px;line-height:1.6;
+}
+.cards .in a{box-shadow:0 0 0 4px var(--gold)}
+@media (min-width:560px){.cards{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header class="top"><nav aria-label="ページ"><a href="index.html">きょうのポケカ</a><a href="report.html" aria-current=page>週報</a><a href="consult.html">デッキ相談室</a></nav></header>
+<nav class="top" aria-label="ページ"><a href="index.html">きょうのポケカ</a><a href="report.html" aria-current=page>週報</a><a href="https://claude.ai/artifact/Jy9GPhqmAyE1MaF269dC4S">Claudeに相談</a></nav>
 <main>
-<h1>シティリーグ週報<br>11/30〜12/6</h1>
-<p class="sub">ハドウシーカー環境で1週目のシティリーグ。優勝73件と準優勝73件。データは2026/12/22 12:36に集めたもの。</p>
-<div class="card"><ul class="points"><li>一番多かったのは<b>ドラパルトex</b>で46件（32%）。</li><li>新しい環境になって最初の週。採用の増減は、来週から比べられるようになる。</li><li>今までの入賞リストに無かったカードを入れたデッキが23件入賞した（うち優勝11件）。</li><li>入賞が一番多いドラパルトexは、決勝では14勝18敗。</li></ul></div>
-<h2>入賞したデッキの分布</h2>
-<p class="sub">優勝と準優勝、合わせて146件の内訳。使う人が多いデッキは入賞も増えるので、強さの順ではない。</p>
-<ul class="bars"><li><span class="n">ドラパルトex</span><span class="track"><span class="fill" style="width:100.0%" title="優勝21・準優勝25"></span></span><span class="v"><b>46</b> 32%</span></li><li><span class="n">メガルカリオZex</span><span class="track"><span class="fill" style="width:23.9%" title="優勝4・準優勝7"></span></span><span class="v"><b>11</b> 8%</span></li><li><span class="n">メガルカリオex</span><span class="track"><span class="fill" style="width:19.6%" title="優勝5・準優勝4"></span></span><span class="v"><b>9</b> 6%</span></li><li><span class="n">シロナのガブリアスex</span><span class="track"><span class="fill" style="width:13.0%" title="優勝5・準優勝1"></span></span><span class="v"><b>6</b> 4%</span></li><li><span class="n">メガレックウザex</span><span class="track"><span class="fill" style="width:13.0%" title="優勝5・準優勝1"></span></span><span class="v"><b>6</b> 4%</span></li><li><span class="n">ヤドキング</span><span class="track"><span class="fill" style="width:13.0%" title="優勝4・準優勝2"></span></span><span class="v"><b>6</b> 4%</span></li><li><span class="n">おまつりおんど</span><span class="track"><span class="fill" style="width:10.9%" title="優勝3・準優勝2"></span></span><span class="v"><b>5</b> 3%</span></li><li><span class="n">タケルライコex</span><span class="track"><span class="fill" style="width:10.9%" title="優勝5・準優勝0"></span></span><span class="v"><b>5</b> 3%</span></li><li><span class="n">フーディン</span><span class="track"><span class="fill" style="width:10.9%" title="優勝1・準優勝4"></span></span><span class="v"><b>5</b> 3%</span></li><li><span class="n">メガドリュウズex</span><span class="track"><span class="fill" style="width:8.7%" title="優勝4・準優勝0"></span></span><span class="v"><b>4</b> 3%</span></li><li><span class="n">ロケット団のドンカラス</span><span class="track"><span class="fill" style="width:8.7%" title="優勝2・準優勝2"></span></span><span class="v"><b>4</b> 3%</span></li><li><span class="n">Nのゾロアークex</span><span class="track"><span class="fill" style="width:6.5%" title="優勝0・準優勝3"></span></span><span class="v"><b>3</b> 2%</span></li></ul>
-<p class="small">ほかに: ばけがくれ 3、オリーヴァex 3、カミツオロチex 3、プリズムバレット 3、ヒビキのバクフーン 2、ボムファイアロー 2、ボムフーディン 2、メガサメハダーex 2、メタングバレット 2、ソウブレイズex 1、ドデカバシ 1、ネコにこばん 1、ブリジュラスex 1、ブースターex 1、マリィのオーロンゲex 1、メガディアンシーex 1、メガフシギバナex 1、メガミミロップex 1、メガリザードンXex 1、ロケット団のミュウツーex 1、名前を決められなかったデッキ 3</p>
-<h2>デッキごとに見る</h2>
-<p class="sub">今週5件以上入賞したデッキ。開くと、型の内訳と、入れるかどうかが分かれているカードが出る。</p>
-<details class=deck open><summary><b>ドラパルトex</b><small>46件・32%・うち優勝21</small></summary><div class="inside"><h4>型の内訳</h4><ul class=legend><li><i class="c1"></i>バシャーモ型</li><li><i class="c2"></i>ヨノワール型</li><li><i class="c3"></i>ハンマー型</li><li><i class="c4"></i>ノココッチ型</li><li><i class="c0"></i>そのほか</li></ul><div class="split" role="img" aria-label="ドラパルトexの型の内訳。数字は下の表と同じ"><span class="w">11/30〜</span><span class="bar"><span class="seg c1" style="--n:18" title="バシャーモ型 18/46">18</span><span class="seg c2" style="--n:7" title="ヨノワール型 7/46">7</span><span class="seg c3" style="--n:15" title="ハンマー型 15/46">15</span><span class="seg c4 dark" style="--n:5" title="ノココッチ型 5/46">5</span><span class="seg c0" style="--n:1" title="そのほか 1/46"></span></span></div><details class="more"><summary>割合の表と、型の分け方</summary><table class="weeks" aria-label="ドラパルトexの型の内訳" style="--name:46%"><thead><tr><th class="name" scope=col>型</th><th scope=col>11/30〜</th></tr></thead><tbody><tr><th scope=row>バシャーモ型</th><td style="--a:0.16"><b>39%</b><span>18/46</span></td></tr><tr><th scope=row>ヨノワール型</th><td style="--a:0.06"><b>15%</b><span>7/46</span></td></tr><tr><th scope=row>ハンマー型</th><td style="--a:0.14"><b>33%</b><span>15/46</span></td></tr><tr><th scope=row>ノココッチ型</th><td style="--a:0.05"><b>11%</b><span>5/46</span></td></tr><tr><th scope=row>そのほか</th><td style="--a:0.01"><b>2%</b><span>1/46</span></td></tr></tbody></table><p class="small">上から順に当てはめている: バシャーモ型＝バシャーモex入り、ヨノワール型＝ヨノワール入り、ハンマー型＝クラッシュハンマー3枚以上入り、ノココッチ型＝ノココッチ入り。どれにも合わなければ「そのほか」。</p></details><h4>入れるかどうかが分かれているカード</h4><table class="weeks" style="--name:46%"><thead><tr><th class="name" scope=col>カード</th><th scope=col>11/30〜</th></tr></thead><tbody><tr><th scope=row>ヒカリ</th><td style="--a:0.21"><b>50%</b><span>23/46</span></td></tr><tr><th scope=row>ふしぎなアメ</th><td style="--a:0.22"><b>52%</b><span>24/46</span></td></tr><tr><th scope=row>メイのはげまし</th><td style="--a:0.24"><b>57%</b><span>26/46</span></td></tr><tr><th scope=row>スペシャルレッドカード</th><td style="--a:0.17"><b>41%</b><span>19/46</span></td></tr><tr><th scope=row>ファイヤー</th><td style="--a:0.25"><b>59%</b><span>27/46</span></td></tr><tr><th scope=row>バシャーモex<br><small>アチャモ・ワカシャモも一緒</small></th><td style="--a:0.16"><b>39%</b><span>18/46</span></td></tr><tr><th scope=row>ノココッチ<br><small>ノコッチも一緒</small></th><td style="--a:0.16"><b>37%</b><span>17/46</span></td></tr></tbody></table><h4>この環境の決勝: 14勝18敗（ほかに同じデッキどうしが7回）</h4><p>型ごとに見ると、バシャーモ型 6勝8敗、ヨノワール型 3勝2敗、ハンマー型 4勝3敗、ノココッチ型 0勝5敗、そのほか 1勝0敗。</p><ul class="points"><li><b>勝ち越し</b>: メガルカリオex 2勝1敗</li><li><b>負け越し</b>: シロナのガブリアスex 1勝3敗、メガルカリオZex 0勝3敗、メガレックウザex 0勝3敗</li></ul><h4>見本</h4><p class=small>一番新しい優勝デッキ（12/6（日） 長崎 遊ING浜町店 優勝）</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="ドラパルトexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/3yRRMy-lD0MmM-yMMypS.png"><div class="actions"><a class="btn" href="consult.html#code=3yRRMy-lD0MmM-yMMypS">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/3yRRMy-lD0MmM-yMMypS/" target="_blank" rel="noopener">公式で見る</a></div></div></details>
-<details class=deck><summary><b>メガルカリオZex</b><small>11件・8%・うち優勝4</small></summary><div class="inside"><h4>型の内訳</h4><ul class=legend><li><i class="c1"></i>メガドリュウズ型</li><li><i class="c0"></i>そのほか</li></ul><div class="split" role="img" aria-label="メガルカリオZexの型の内訳。数字は下の表と同じ"><span class="w">11/30〜</span><span class="bar"><span class="seg c1" style="--n:4" title="メガドリュウズ型 4/11">4</span><span class="seg c0" style="--n:7" title="そのほか 7/11">7</span></span></div><details class="more"><summary>割合の表と、型の分け方</summary><table class="weeks" aria-label="メガルカリオZexの型の内訳" style="--name:46%"><thead><tr><th class="name" scope=col>型</th><th scope=col>11/30〜</th></tr></thead><tbody><tr><th scope=row>メガドリュウズ型</th><td style="--a:0.15"><b>36%</b><span>4/11</span></td></tr><tr><th scope=row>そのほか</th><td style="--a:0.27"><b>64%</b><span>7/11</span></td></tr></tbody></table><p class="small">上から順に当てはめている: メガドリュウズ型＝メガドリュウズex入り、メガエアームド型＝メガエアームドex入り。どれにも合わなければ「そのほか」。</p></details><h4>入れるかどうかが分かれているカード</h4><table class="weeks" style="--name:46%"><thead><tr><th class="name" scope=col>カード</th><th scope=col>11/30〜</th></tr></thead><tbody><tr><th scope=row>メガドリュウズex<br><small>エネルギーリサイクル・スペシャルレッドカード・プレシャスキャリーほかも一緒</small></th><td style="--a:0.15"><b>36%</b><span>4/11</span></td></tr><tr><th scope=row>ヒーローマント</th><td style="--a:0.19"><b>45%</b><span>5/11</span></td></tr><tr><th scope=row>からておうの稽古<br><small>ミツルの思いやりも一緒</small></th><td style="--a:0.27"><b>64%</b><span>7/11</span></td></tr><tr><th scope=row>ふうせん</th><td style="--a:0.15"><b>36%</b><span>4/11</span></td></tr><tr><th scope=row>ジプソ</th><td style="--a:0.15"><b>36%</b><span>4/11</span></td></tr><tr><th scope=row>夜のタンカ</th><td style="--a:0.15"><b>36%</b><span>4/11</span></td></tr><tr><th scope=row>キチキギスex</th><td style="--a:0.11"><b>27%</b><span>3/11</span></td></tr></tbody></table><h4>この環境の決勝: 4勝7敗</h4><p>型ごとに見ると、メガドリュウズ型 1勝3敗、そのほか 3勝4敗。</p><ul class="points"><li><b>勝ち越し</b>: ドラパルトex 3勝0敗</li></ul><h4>見本</h4><p class=small>一番新しい優勝デッキ（12/6（日） 山口 ドラグーン周南 優勝）</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="メガルカリオZexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/kFkkvb-StnzL9-Vf5Vfv.png"><div class="actions"><a class="btn" href="consult.html#code=kFkkvb-StnzL9-Vf5Vfv">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/kFkkvb-StnzL9-Vf5Vfv/" target="_blank" rel="noopener">公式で見る</a></div></div></details>
-<details class=deck><summary><b>メガルカリオex</b><small>9件・6%・うち優勝5</small></summary><div class="inside"><h4>型の内訳</h4><ul class=legend><li><i class="c1"></i>ノココッチ型</li><li><i class="c2"></i>ニャースex型</li><li><i class="c0"></i>そのほか</li></ul><div class="split" role="img" aria-label="メガルカリオexの型の内訳。数字は下の表と同じ"><span class="w">11/30〜</span><span class="bar"><span class="seg c1" style="--n:4" title="ノココッチ型 4/9">4</span><span class="seg c2" style="--n:3" title="ニャースex型 3/9">3</span><span class="seg c0" style="--n:2" title="そのほか 2/9">2</span></span></div><details class="more"><summary>割合の表と、型の分け方</summary><table class="weeks" aria-label="メガルカリオexの型の内訳" style="--name:46%"><thead><tr><th class="name" scope=col>型</th><th scope=col>11/30〜</th></tr></thead><tbody><tr><th scope=row>ノココッチ型</th><td style="--a:0.19"><b>44%</b><span>4/9</span></td></tr><tr><th scope=row>ニャースex型</th><td style="--a:0.14"><b>33%</b><span>3/9</span></td></tr><tr><th scope=row>そのほか</th><td style="--a:0.09"><b>22%</b><span>2/9</span></td></tr></tbody></table><p class="small">上から順に当てはめている: ノココッチ型＝ノココッチ入り、ニャースex型＝ニャースex入り。どれにも合わなければ「そのほか」。</p></details><h4>入れるかどうかが分かれているカード</h4><table class="weeks" style="--name:46%"><thead><tr><th class="name" scope=col>カード</th><th scope=col>11/30〜</th></tr></thead><tbody><tr><th scope=row>ノココッチ<br><small>なかよしポフィン・ノコッチも一緒</small></th><td style="--a:0.19"><b>44%</b><span>4/9</span></td></tr><tr><th scope=row>ニャースex</th><td style="--a:0.23"><b>56%</b><span>5/9</span></td></tr><tr><th scope=row>ハリテヤマ<br><small>マクノシタも一緒</small></th><td style="--a:0.19"><b>44%</b><span>4/9</span></td></tr><tr><th scope=row>ロック闘エネルギー</th><td style="--a:0.19"><b>44%</b><span>4/9</span></td></tr><tr><th scope=row>マキシマムベルト</th><td style="--a:0.28"><b>67%</b><span>6/9</span></td></tr><tr><th scope=row>夜のタンカ</th><td style="--a:0.28"><b>67%</b><span>6/9</span></td></tr><tr><th scope=row>シークレットボックス</th><td style="--a:0.09"><b>22%</b><span>2/9</span></td></tr></tbody></table><h4>この環境の決勝: 4勝3敗（ほかに同じデッキどうしが1回）</h4><p>型ごとに見ると、ノココッチ型 1勝2敗、ニャースex型 2勝0敗、そのほか 1勝1敗。</p><ul class="points"><li><b>負け越し</b>: ドラパルトex 1勝2敗</li></ul><h4>見本</h4><p class=small>一番新しい優勝デッキ（12/6（日） 山形 シーガル 嶋北店 優勝）</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="メガルカリオexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/Vdk5bv-0JWEjj-FffkVk.png"><div class="actions"><a class="btn" href="consult.html#code=Vdk5bv-0JWEjj-FffkVk">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/Vdk5bv-0JWEjj-FffkVk/" target="_blank" rel="noopener">公式で見る</a></div></div></details>
-<details class=deck><summary><b>シロナのガブリアスex</b><small>6件・4%・うち優勝5</small></summary><div class="inside"><h4>この環境の決勝: 5勝1敗</h4><ul class="points"><li><b>勝ち越し</b>: ドラパルトex 3勝1敗</li></ul><h4>見本</h4><p class=small>一番新しい優勝デッキ（12/6（日） 神奈川 ブックオフ 相模大野店 優勝）</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="シロナのガブリアスexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/5VFvVf-AjHwlU-Fk5bkk.png"><div class="actions"><a class="btn" href="consult.html#code=5VFvVf-AjHwlU-Fk5bkk">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/5VFvVf-AjHwlU-Fk5bkk/" target="_blank" rel="noopener">公式で見る</a></div></div></details>
-<details class=deck><summary><b>メガレックウザex</b><small>6件・4%・うち優勝5</small></summary><div class="inside"><h4>型の内訳</h4><ul class=legend><li><i class="c2"></i>テツノイバラ型</li><li><i class="c0"></i>そのほか</li></ul><div class="split" role="img" aria-label="メガレックウザexの型の内訳。数字は下の表と同じ"><span class="w">11/30〜</span><span class="bar"><span class="seg c2" style="--n:2" title="テツノイバラ型 2/6">2</span><span class="seg c0" style="--n:4" title="そのほか 4/6">4</span></span></div><details class="more"><summary>割合の表と、型の分け方</summary><table class="weeks" aria-label="メガレックウザexの型の内訳" style="--name:46%"><thead><tr><th class="name" scope=col>型</th><th scope=col>11/30〜</th></tr></thead><tbody><tr><th scope=row>テツノイバラ型</th><td style="--a:0.14"><b>33%</b><span>2/6</span></td></tr><tr><th scope=row>そのほか</th><td style="--a:0.28"><b>67%</b><span>4/6</span></td></tr></tbody></table><p class="small">上から順に当てはめている: レシラム型＝レシラムex入り、テツノイバラ型＝テツノイバラex入り。どれにも合わなければ「そのほか」。</p></details><h4>この環境の決勝: 5勝1敗</h4><p>型ごとに見ると、テツノイバラ型 2勝0敗、そのほか 3勝1敗。</p><ul class="points"><li><b>勝ち越し</b>: ドラパルトex 3勝0敗</li></ul><h4>見本</h4><p class=small>一番新しい優勝デッキ（12/6（日） 兵庫 ラフテリア 優勝）</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="メガレックウザexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/LLnQgn-YLLTOA-9gHnLQ.png"><div class="actions"><a class="btn" href="consult.html#code=LLnQgn-YLLTOA-9gHnLQ">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/LLnQgn-YLLTOA-9gHnLQ/" target="_blank" rel="noopener">公式で見る</a></div></div></details>
-<details class=deck><summary><b>ヤドキング</b><small>6件・4%・うち優勝4</small></summary><div class="inside"><h4>型の内訳</h4><ul class=legend><li><i class="c1"></i>アンノーン型</li><li><i class="c2"></i>パーモット型</li><li><i class="c0"></i>そのほか</li></ul><div class="split" role="img" aria-label="ヤドキングの型の内訳。数字は下の表と同じ"><span class="w">11/30〜</span><span class="bar"><span class="seg c1" style="--n:2" title="アンノーン型 2/6">2</span><span class="seg c2" style="--n:1" title="パーモット型 1/6">1</span><span class="seg c0" style="--n:3" title="そのほか 3/6">3</span></span></div><details class="more"><summary>割合の表と、型の分け方</summary><table class="weeks" aria-label="ヤドキングの型の内訳" style="--name:46%"><thead><tr><th class="name" scope=col>型</th><th scope=col>11/30〜</th></tr></thead><tbody><tr><th scope=row>アンノーン型</th><td style="--a:0.14"><b>33%</b><span>2/6</span></td></tr><tr><th scope=row>パーモット型</th><td style="--a:0.07"><b>17%</b><span>1/6</span></td></tr><tr><th scope=row>そのほか</th><td style="--a:0.21"><b>50%</b><span>3/6</span></td></tr></tbody></table><p class="small">上から順に当てはめている: アンノーン型＝アンノーン入り、パーモット型＝パーモット入り。どれにも合わなければ「そのほか」。</p></details><h4>この環境の決勝: 4勝2敗</h4><p>型ごとに見ると、アンノーン型 1勝1敗、パーモット型 1勝0敗、そのほか 2勝1敗。</p><h4>見本</h4><p class=small>一番新しい優勝デッキ（12/6（日） 愛知 竜星の嵐 名古屋店 優勝）</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="ヤドキングの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/Vvk5kk-Q9Gbfl-kFvbkV.png"><div class="actions"><a class="btn" href="consult.html#code=Vvk5kk-Q9Gbfl-kFvbkV">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/Vvk5kk-Q9Gbfl-kFvbkV/" target="_blank" rel="noopener">公式で見る</a></div></div></details>
-<details class=deck><summary><b>おまつりおんど</b><small>5件・3%・うち優勝3</small></summary><div class="inside"><h4>型の内訳</h4><ul class=legend><li><i class="c1"></i>ベラカス型</li><li><i class="c0"></i>そのほか</li></ul><div class="split" role="img" aria-label="おまつりおんどの型の内訳。数字は下の表と同じ"><span class="w">11/30〜</span><span class="bar"><span class="seg c1" style="--n:3" title="ベラカス型 3/5">3</span><span class="seg c0" style="--n:2" title="そのほか 2/5">2</span></span></div><details class="more"><summary>割合の表と、型の分け方</summary><table class="weeks" aria-label="おまつりおんどの型の内訳" style="--name:46%"><thead><tr><th class="name" scope=col>型</th><th scope=col>11/30〜</th></tr></thead><tbody><tr><th scope=row>ベラカス型</th><td style="--a:0.25"><b>60%</b><span>3/5</span></td></tr><tr><th scope=row>そのほか</th><td style="--a:0.17"><b>40%</b><span>2/5</span></td></tr></tbody></table><p class="small">上から順に当てはめている: ベラカス型＝ベラカス入り。どれにも合わなければ「そのほか」。</p></details><h4>この環境の決勝: 3勝2敗</h4><p>型ごとに見ると、ベラカス型 1勝2敗、そのほか 2勝0敗。</p><h4>見本</h4><p class=small>一番新しい優勝デッキ（12/6（日） 宮崎 カードショップ＠ほ～む。 優勝）</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="おまつりおんどの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/Vbb5Ff-JWkq4m-k5kvbF.png"><div class="actions"><a class="btn" href="consult.html#code=Vbb5Ff-JWkq4m-k5kvbF">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/Vbb5Ff-JWkq4m-k5kvbF/" target="_blank" rel="noopener">公式で見る</a></div></div></details>
-<details class=deck><summary><b>タケルライコex</b><small>5件・3%・うち優勝5</small></summary><div class="inside"><h4>型の内訳</h4><ul class=legend><li><i class="c2"></i>いどのめん型</li><li><i class="c0"></i>そのほか</li></ul><div class="split" role="img" aria-label="タケルライコexの型の内訳。数字は下の表と同じ"><span class="w">11/30〜</span><span class="bar"><span class="seg c2" style="--n:3" title="いどのめん型 3/5">3</span><span class="seg c0" style="--n:2" title="そのほか 2/5">2</span></span></div><details class="more"><summary>割合の表と、型の分け方</summary><table class="weeks" aria-label="タケルライコexの型の内訳" style="--name:46%"><thead><tr><th class="name" scope=col>型</th><th scope=col>11/30〜</th></tr></thead><tbody><tr><th scope=row>いどのめん型</th><td style="--a:0.25"><b>60%</b><span>3/5</span></td></tr><tr><th scope=row>そのほか</th><td style="--a:0.17"><b>40%</b><span>2/5</span></td></tr></tbody></table><p class="small">上から順に当てはめている: メガアブソルZ型＝メガアブソルZex入り、いどのめん型＝オーガポン いどのめんex入り。どれにも合わなければ「そのほか」。</p></details><h4>この環境の決勝: 5勝0敗</h4><p>型ごとに見ると、いどのめん型 3勝0敗、そのほか 2勝0敗。</p><h4>見本</h4><p class=small>一番新しい優勝デッキ（12/6（日） 栃木 Wonder GOO 足利店 優勝）</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="タケルライコexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/cxx8Y8-zKRG1a-8c8YxG.png"><div class="actions"><a class="btn" href="consult.html#code=cxx8Y8-zKRG1a-8c8YxG">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/cxx8Y8-zKRG1a-8c8YxG/" target="_blank" rel="noopener">公式で見る</a></div></div></details>
-<details class=deck><summary><b>フーディン</b><small>5件・3%・うち優勝1</small></summary><div class="inside"><h4>この環境の決勝: 1勝4敗</h4><h4>見本</h4><p class=small>一番新しい優勝デッキ（12/6（日） 新潟 トイニティ長岡E・PLAZA店 優勝）</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="フーディンの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/2yRMSy-5NdTey-py3XEM.png"><div class="actions"><a class="btn" href="consult.html#code=2yRMSy-5NdTey-py3XEM">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/2yRMSy-5NdTey-py3XEM/" target="_blank" rel="noopener">公式で見る</a></div></div></details>
-<h2>初めて入賞した工夫</h2>
-<p class="sub">今シーズン、同じデッキの入賞リストに一度も入っていなかったカードを入れて入賞したデッキ。まだ1件なので「強い」とは言えない。流行る前の工夫も、偶然勝っただけの工夫も混ざっている。</p>
-<div class="card"><h3 style="margin-top:0">フーディン</h3><p class="small">12/5（土） 埼玉 トレカショップKCC 準優勝</p><ul class="fresh"><li>アクロマの執念 ×2</li><li>ムチュール ×2</li><li>メガアブソルZex ×2</li><li>ユカリ ×2</li><li>伝説の溶岩洞 ×2</li></ul><p class="small" style="margin-top:8px">これまでの27件には入っていなかった。これまでで一番近い入賞リストとは48枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="フーディンの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/kkFkk5-yjyEfB-vkVbvd.png"><div class="actions"><a class="btn" href="consult.html#code=kkFkk5-yjyEfB-vkVbvd">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/kkFkk5-yjyEfB-vkVbvd/" target="_blank" rel="noopener">公式で見る</a></div></div>
-<div class="card"><h3 style="margin-top:0">ドラパルトex <span class="tag first">優勝</span></h3><p class="small">12/6（日） 長崎 遊ING浜町店 優勝</p><ul class="fresh"><li>エネルギーつけかえ ×1</li><li>暗号マニアの解読 ×1</li></ul><p class="small" style="margin-top:8px">これまでの339件には入っていなかった。これまでで一番近い入賞リストとは45枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="ドラパルトexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/3yRRMy-lD0MmM-yMMypS.png"><div class="actions"><a class="btn" href="consult.html#code=3yRRMy-lD0MmM-yMMypS">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/3yRRMy-lD0MmM-yMMypS/" target="_blank" rel="noopener">公式で見る</a></div></div>
-<div class="card"><h3 style="margin-top:0">プリズムバレット</h3><p class="small">12/6（日） 茨城 Duel Stade Ganryu ひたち野うしく店 準優勝</p><ul class="fresh"><li>メガアブソルZex ×1</li><li>ロケット団のミミッキュ ×1</li></ul><p class="small" style="margin-top:8px">これまでの31件には入っていなかった。これまでで一番近い入賞リストとは48枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="プリズムバレットの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/HgNnLn-TAFZXS-9g9Nn6.png"><div class="actions"><a class="btn" href="consult.html#code=HgNnLn-TAFZXS-9g9Nn6">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/HgNnLn-TAFZXS-9g9Nn6/" target="_blank" rel="noopener">公式で見る</a></div></div>
-<div class="card"><h3 style="margin-top:0">ボムフーディン</h3><p class="small">12/6（日） 千葉 BOOKOFF東千葉祐光店 準優勝</p><ul class="fresh"><li>ノココッチ ×2</li><li>ノコッチ ×2</li><li>ノココッチex ×1</li><li>リッチエネルギー ×1</li></ul><p class="small" style="margin-top:8px">これまでの9件には入っていなかった。これまでで一番近い入賞リストとは52枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="ボムフーディンの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/c8GcYD-F2yq8Y-x888xG.png"><div class="actions"><a class="btn" href="consult.html#code=c8GcYD-F2yq8Y-x888xG">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/c8GcYD-F2yq8Y-x888xG/" target="_blank" rel="noopener">公式で見る</a></div></div>
-<div class="card"><h3 style="margin-top:0">メガレックウザex</h3><p class="small">12/5（土） 埼玉 BOOKOFF大宮ステラタウン店 準優勝</p><ul class="fresh"><li>Nの筋書き ×1</li><li>オーガポン かまどのめんex ×1</li></ul><p class="small" style="margin-top:8px">これまでの28件には入っていなかった。これまでで一番近い入賞リストとは51枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="メガレックウザexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/5kFdkw-DVxLPL-kkbvfV.png"><div class="actions"><a class="btn" href="consult.html#code=5kFdkw-DVxLPL-kkbvfV">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/5kFdkw-DVxLPL-kkbvfV/" target="_blank" rel="noopener">公式で見る</a></div></div>
-<details class="more"><summary>残り18件を見る</summary><div class="card"><h3 style="margin-top:0">メガルカリオex <span class="tag first">優勝</span></h3><p class="small">12/5（土） 静岡 TSUTAYA富士八幡町店 優勝</p><ul class="fresh"><li>伝説の溶岩洞 ×4</li><li>シークレットボックス ×1</li></ul><p class="small" style="margin-top:8px">これまでの45件には入っていなかった。これまでで一番近い入賞リストとは53枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="メガルカリオexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/RyppMp-jYbDIh-y2SEyy.png"><div class="actions"><a class="btn" href="consult.html#code=RyppMp-jYbDIh-y2SEyy">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/RyppMp-jYbDIh-y2SEyy/" target="_blank" rel="noopener">公式で見る</a></div></div><div class="card"><h3 style="margin-top:0">ドラパルトex</h3><p class="small">12/5（土） 福岡 オレタン福岡天神店 準優勝</p><ul class="fresh"><li>ダークベル ×2</li><li>モモワロウ ×2</li></ul><p class="small" style="margin-top:8px">これまでの339件には入っていなかった。これまでで一番近い入賞リストとは55枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="ドラパルトex＋バシャーモexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/pRRUMM-V3Cqoi-y2MMy2.png"><div class="actions"><a class="btn" href="consult.html#code=pRRUMM-V3Cqoi-y2MMy2">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/pRRUMM-V3Cqoi-y2MMy2/" target="_blank" rel="noopener">公式で見る</a></div></div><div class="card"><h3 style="margin-top:0">メガミミロップex <span class="tag first">優勝</span></h3><p class="small">12/5（土） 大阪 GIRAFULLなんば店-1 優勝</p><ul class="fresh"><li>キチキギスex ×1</li><li>セイジ ×1</li></ul><p class="small" style="margin-top:8px">これまでの14件には入っていなかった。これまでで一番近い入賞リストとは54枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="メガミミロップexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/xDY844-xbzizu-88GxcD.png"><div class="actions"><a class="btn" href="consult.html#code=xDY844-xbzizu-88GxcD">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/xDY844-xbzizu-88GxcD/" target="_blank" rel="noopener">公式で見る</a></div></div><div class="card"><h3 style="margin-top:0">メガルカリオex <span class="tag first">優勝</span></h3><p class="small">12/6（日） 山形 シーガル 嶋北店 優勝</p><ul class="fresh"><li>サーファー ×1</li></ul><p class="small" style="margin-top:8px">これまでの45件には入っていなかった。これまでで一番近い入賞リストとは57枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="メガルカリオexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/Vdk5bv-0JWEjj-FffkVk.png"><div class="actions"><a class="btn" href="consult.html#code=Vdk5bv-0JWEjj-FffkVk">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/Vdk5bv-0JWEjj-FffkVk/" target="_blank" rel="noopener">公式で見る</a></div></div><div class="card"><h3 style="margin-top:0">メガルカリオex <span class="tag first">優勝</span></h3><p class="small">12/6（日） 神奈川 BOOKOFFノースポート・モール店 優勝</p><ul class="fresh"><li>コルニの本気 ×1</li></ul><p class="small" style="margin-top:8px">これまでの45件には入っていなかった。これまでで一番近い入賞リストとは56枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="メガルカリオexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/cxc8cG-WoMQvM-YaGa8x.png"><div class="actions"><a class="btn" href="consult.html#code=cxc8cG-WoMQvM-YaGa8x">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/cxc8cG-WoMQvM-YaGa8x/" target="_blank" rel="noopener">公式で見る</a></div></div><div class="card"><h3 style="margin-top:0">メガルカリオex <span class="tag first">優勝</span></h3><p class="small">12/6（日） 沖縄 カードスタジアム小禄店 優勝</p><ul class="fresh"><li>シークレットボックス ×1</li></ul><p class="small" style="margin-top:8px">これまでの45件には入っていなかった。これまでで一番近い入賞リストとは54枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="メガルカリオexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/nQnLLH-thZTBC-9gnnn6.png"><div class="actions"><a class="btn" href="consult.html#code=nQnLLH-thZTBC-9gnnn6">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/nQnLLH-thZTBC-9gnnn6/" target="_blank" rel="noopener">公式で見る</a></div></div><div class="card"><h3 style="margin-top:0">ドラパルトex</h3><p class="small">12/6（日） 愛知 カードショップホビビ 準優勝</p><ul class="fresh"><li>ポケモンいれかえ ×1</li></ul><p class="small" style="margin-top:8px">これまでの339件には入っていなかった。これまでで一番近い入賞リストとは55枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="ドラパルトex＋バシャーモexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/9LnnNH-ypFDjp-QnLngH.png"><div class="actions"><a class="btn" href="consult.html#code=9LnnNH-ypFDjp-QnLngH">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/9LnnNH-ypFDjp-QnLngH/" target="_blank" rel="noopener">公式で見る</a></div></div><div class="card"><h3 style="margin-top:0">メガルカリオex</h3><p class="small">12/6（日） 埼玉 TSUTAYAレイクタウン 準優勝</p><ul class="fresh"><li>セイジ ×1</li></ul><p class="small" style="margin-top:8px">これまでの45件には入っていなかった。これまでで一番近い入賞リストとは55枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="メガルカリオexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/Qn9gQQ-tB7aJm-NLnQgQ.png"><div class="actions"><a class="btn" href="consult.html#code=Qn9gQQ-tB7aJm-NLnQgQ">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/Qn9gQQ-tB7aJm-NLnQgQ/" target="_blank" rel="noopener">公式で見る</a></div></div><div class="card"><h3 style="margin-top:0">Nのゾロアークex</h3><p class="small">12/6（日） 新潟 トイニティ長岡E・PLAZA店 準優勝</p><ul class="fresh"><li>危ない廃墟 ×1</li></ul><p class="small" style="margin-top:8px">これまでの50件には入っていなかった。これまでで一番近い入賞リストとは55枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="Nのゾロアークexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/XyRypR-6c4rEA-RSXpME.png"><div class="actions"><a class="btn" href="consult.html#code=XyRypR-6c4rEA-RSXpME">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/XyRypR-6c4rEA-RSXpME/" target="_blank" rel="noopener">公式で見る</a></div></div><div class="card"><h3 style="margin-top:0">カミツオロチex</h3><p class="small">12/6（日） 大阪 トイコンプ岸和田店 準優勝</p><ul class="fresh"><li>エネルギーつけかえ ×1</li></ul><p class="small" style="margin-top:8px">これまでの44件には入っていなかった。これまでで一番近い入賞リストとは56枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="カミツオロチexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/ppMyyp-OvtkS6-RyRMSX.png"><div class="actions"><a class="btn" href="consult.html#code=ppMyyp-OvtkS6-RyRMSX">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/ppMyyp-OvtkS6-RyRMSX/" target="_blank" rel="noopener">公式で見る</a></div></div><div class="card"><h3 style="margin-top:0">タケルライコex <span class="tag first">優勝</span></h3><p class="small">12/5（土） 東京 BOOKOFF町田中央通り店 優勝</p><ul class="fresh"><li>パルデア ケンタロス ×1</li></ul><p class="small" style="margin-top:8px">これまでの38件には入っていなかった。これまでで一番近い入賞リストとは57枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="タケルライコexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/9Nnngn-CHmx2J-QgLgP9.png"><div class="actions"><a class="btn" href="consult.html#code=9Nnngn-CHmx2J-QgLgP9">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/9Nnngn-CHmx2J-QgLgP9/" target="_blank" rel="noopener">公式で見る</a></div></div><div class="card"><h3 style="margin-top:0">メガレックウザex <span class="tag first">優勝</span></h3><p class="small">12/5（土） 東京 Card Secret 優勝</p><ul class="fresh"><li>テツノイバラex ×1</li></ul><p class="small" style="margin-top:8px">これまでの28件には入っていなかった。これまでで一番近い入賞リストとは57枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="メガレックウザexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/pMp2Xy-RzXT1u-EpRSMy.png"><div class="actions"><a class="btn" href="consult.html#code=pMp2Xy-RzXT1u-EpRSMy">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/pMp2Xy-RzXT1u-EpRSMy/" target="_blank" rel="noopener">公式で見る</a></div></div><div class="card"><h3 style="margin-top:0">メガレックウザex <span class="tag first">優勝</span></h3><p class="small">12/6（日） 兵庫 ラフテリア 優勝</p><ul class="fresh"><li>ジャンボアイス ×2</li></ul><p class="small" style="margin-top:8px">これまでの28件には入っていなかった。これまでで一番近い入賞リストとは55枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="メガレックウザexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/LLnQgn-YLLTOA-9gHnLQ.png"><div class="actions"><a class="btn" href="consult.html#code=LLnQgn-YLLTOA-9gHnLQ">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/LLnQgn-YLLTOA-9gHnLQ/" target="_blank" rel="noopener">公式で見る</a></div></div><div class="card"><h3 style="margin-top:0">メガレックウザex <span class="tag first">優勝</span></h3><p class="small">12/6（日） 北海道 バトロコミニ苫小牧バイパス店 優勝</p><ul class="fresh"><li>テツノイバラex ×1</li></ul><p class="small" style="margin-top:8px">これまでの28件には入っていなかった。これまでで一番近い入賞リストとは57枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="メガレックウザexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/p2Rpy2-S3MhZy-yyMRXp.png"><div class="actions"><a class="btn" href="consult.html#code=p2Rpy2-S3MhZy-yyMRXp">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/p2Rpy2-S3MhZy-yyMRXp/" target="_blank" rel="noopener">公式で見る</a></div></div><div class="card"><h3 style="margin-top:0">ばけがくれ</h3><p class="small">12/5（土） 愛知 宝島 高蔵寺店-2 準優勝</p><ul class="fresh"><li>マツバの確信 ×1</li></ul><p class="small" style="margin-top:8px">これまでの26件には入っていなかった。これまでで一番近い入賞リストとは55枚が同じ。</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="ばけがくれの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/RppyMp-K4ml63-pE2Xyp.png"><div class="actions"><a class="btn" href="consult.html#code=RppyMp-K4ml63-pE2Xyp">相談室で開く</a><a class="btn" href="https://www.pokemon-card.com/deck/confirm.html/deckID/RppyMp-K4ml63-pE2Xyp/" target="_blank" rel="noopener">公式で見る</a></div></div></details>
-<h2>決勝の直接対決</h2><p class="sub">優勝と準優勝は決勝で当たっている。この環境の73試合を数えた。同じデッキどうしは除く。決勝まで残ったデッキだけの記録なので、普段の相性とは限らない。相手ごとの成績は、上の「デッキごとに見る」の中にある。</p><div class="duel"><span class="n">ドラパルトex</span><span class="bar" aria-hidden="true"><i class="won" style="--n:14"></i><i class="lost" style="--n:18"></i></span><span class="v">14勝18敗</span></div><div class="duel"><span class="n">メガルカリオZex</span><span class="bar" aria-hidden="true"><i class="won" style="--n:4"></i><i class="lost" style="--n:7"></i></span><span class="v">4勝7敗</span></div><div class="duel"><span class="n">メガルカリオex</span><span class="bar" aria-hidden="true"><i class="won" style="--n:4"></i><i class="lost" style="--n:3"></i></span><span class="v">4勝3敗</span></div><div class="duel"><span class="n">シロナのガブリアスex</span><span class="bar" aria-hidden="true"><i class="won" style="--n:5"></i><i class="lost" style="--n:1"></i></span><span class="v">5勝1敗</span></div><div class="duel"><span class="n">メガレックウザex</span><span class="bar" aria-hidden="true"><i class="won" style="--n:5"></i><i class="lost" style="--n:1"></i></span><span class="v">5勝1敗</span></div><div class="duel"><span class="n">ヤドキング</span><span class="bar" aria-hidden="true"><i class="won" style="--n:4"></i><i class="lost" style="--n:2"></i></span><span class="v">4勝2敗</span></div><div class="duel"><span class="n">おまつりおんど</span><span class="bar" aria-hidden="true"><i class="won" style="--n:3"></i><i class="lost" style="--n:2"></i></span><span class="v">3勝2敗</span></div><div class="duel"><span class="n">タケルライコex</span><span class="bar" aria-hidden="true"><i class="won" style="--n:5"></i><i class="lost" style="--n:0"></i></span><span class="v">5勝0敗</span></div><div class="duel"><span class="n">フーディン</span><span class="bar" aria-hidden="true"><i class="won" style="--n:1"></i><i class="lost" style="--n:4"></i></span><span class="v">1勝4敗</span></div>
-<h2>この週報の読み方</h2><div class="card"><ul class="points"><li><b>集めているのは優勝と準優勝だけ。</b>何人が使って何人が負けたかは分からないので、勝率は出せない。</li><li><b>比べるのは同じ環境の中だけ。</b>新しいセットが出た日で区切り、またいで「増えた」とは言わない。</li><li><b>「動いた」の基準。</b>採用率が20ポイント以上変わり、偶然では20回に1回も出ない差だったもの。それでも数百枚を一度に調べているので、偶然で基準に達するものが必ず混ざる。その平均件数を必ず書いている。</li><li><b>デッキ名は中身から決めている。</b>シティリーグの結果には名前が付いていないため、同じシーズンのジムバトルのデッキと比べて名前を付けている。</li></ul></div>
-<h2>ほかの週</h2>
-<p class="small" style="margin:10px 0 4px">ハドウシーカー 発売後</p><ul class="weeklist"><li><a href="report-2026-12-21.html">12/21〜</a></li><li><a href="report.html">12/14〜</a></li><li><a href="report-2026-12-07.html">12/7〜</a></li><li><b>11/30〜</b></li></ul><p class="small" style="margin:10px 0 4px">30th CELEBRATION 発売後</p><ul class="weeklist"><li><a href="report-2026-11-09.html">11/9〜</a></li><li><a href="report-2026-11-02.html">11/2〜</a></li><li><a href="report-2026-10-26.html">10/26〜</a></li><li><a href="report-2026-10-19.html">10/19〜</a></li><li><a href="report-2026-10-12.html">10/12〜</a></li><li><a href="report-2026-10-05.html">10/5〜</a></li><li><a href="report-2026-09-28.html">9/28〜</a></li><li><a href="report-2026-09-21.html">9/21〜</a></li></ul>
-<footer>データの元は<a href="https://pokecabook.com/" target="_blank" rel="noopener">ポケカブック</a>と<a href="https://www.pokemon-card.com/" target="_blank" rel="noopener">ポケモンカードゲーム公式サイト</a>。デッキの画像は公式サイトのものをその場で読み込んでいる。家族用の個人的なまとめで、公式とは関係ない。</footer>
+<h1>シティリーグ週報</h1>
+<div class="switch"><a href="report-2026-11-09.html" aria-label="前の週">‹</a><b>11/30〜12/6</b><a href="report-2026-12-07.html" aria-label="次の週">›</a></div>
+<p class="lead"><span class="nb">ドラパルトex</span>が1位。</p>
+<h2>入賞が多かったデッキ</h2><p class="hint">優勝と準優勝の146件。押すとデッキが見られます。</p><ol class="rank"><li class=first><details><summary><span class="art"><img src="https://www.pokemon-card.com/assets/images/card_images/large/SV6/045772_P_DORAPARUTOEX.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="no">1</span><span class="name">ドラパルトex</span><span class="pct">32<small>%</small></span></summary><div class="inside"><p>12/6 長崎 優勝</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="ドラパルトexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/3yRRMy-lD0MmM-yMMypS.png"><a class="go" href="https://www.pokemon-card.com/deck/confirm.html/deckID/3yRRMy-lD0MmM-yMMypS/" target="_blank" rel="noopener">レシピ（60枚）を見る →</a></div></details></li><li><details><summary><span class="art"><img src="https://www.pokemon-card.com/assets/images/card_images/large/M7/050912_P_MRUKARIOZETTOIEKKUSU.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="no">2</span><span class="name">メガルカリオZex</span><span class="pct">8<small>%</small></span></summary><div class="inside"><p>12/6 山口 優勝</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="メガルカリオZexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/kFkkvb-StnzL9-Vf5Vfv.png"><a class="go" href="https://www.pokemon-card.com/deck/confirm.html/deckID/kFkkvb-StnzL9-Vf5Vfv/" target="_blank" rel="noopener">レシピ（60枚）を見る →</a></div></details></li><li><details><summary><span class="art"><img src="https://www.pokemon-card.com/assets/images/card_images/large/M1L/047762_P_MRUKARIOEX.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="no">3</span><span class="name">メガルカリオex</span><span class="pct">6<small>%</small></span></summary><div class="inside"><p>12/6 山形 優勝</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="メガルカリオexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/Vdk5bv-0JWEjj-FffkVk.png"><a class="go" href="https://www.pokemon-card.com/deck/confirm.html/deckID/Vdk5bv-0JWEjj-FffkVk/" target="_blank" rel="noopener">レシピ（60枚）を見る →</a></div></details></li><li><details><summary><span class="art"><img src="https://www.pokemon-card.com/assets/images/card_images/large/SV9a/047339_P_SHIRONANOGABURIASUEX.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="no">4</span><span class="name">シロナの<wbr>ガブリアスex</span><span class="pct">4<small>%</small></span></summary><div class="inside"><p>12/6 神奈川 優勝</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="シロナのガブリアスexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/5VFvVf-AjHwlU-Fk5bkk.png"><a class="go" href="https://www.pokemon-card.com/deck/confirm.html/deckID/5VFvVf-AjHwlU-Fk5bkk/" target="_blank" rel="noopener">レシピ（60枚）を見る →</a></div></details></li><li><details><summary><span class="art"><img src="https://www.pokemon-card.com/assets/images/card_images/large/M6/050396_P_MREKKUUZAIEKKUSU.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="no">4</span><span class="name">メガレックウザex</span><span class="pct">4<small>%</small></span></summary><div class="inside"><p>12/6 兵庫 優勝</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="メガレックウザexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/LLnQgn-YLLTOA-9gHnLQ.png"><a class="go" href="https://www.pokemon-card.com/deck/confirm.html/deckID/LLnQgn-YLLTOA-9gHnLQ/" target="_blank" rel="noopener">レシピ（60枚）を見る →</a></div></details></li><li><details><summary><span class="art"><img src="https://www.pokemon-card.com/assets/images/card_images/large/SV7/045978_P_YADOKINGU.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="no">4</span><span class="name">ヤドキング</span><span class="pct">4<small>%</small></span></summary><div class="inside"><p>12/6 愛知 優勝</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="ヤドキングの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/Vvk5kk-Q9Gbfl-kFvbkV.png"><a class="go" href="https://www.pokemon-card.com/deck/confirm.html/deckID/Vvk5kk-Q9Gbfl-kFvbkV/" target="_blank" rel="noopener">レシピ（60枚）を見る →</a></div></details></li><li><details><summary><span class="art"><img src="https://www.pokemon-card.com/assets/images/card_images/large/SV6/045703_P_KAMITCHIXYU.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="no">7</span><span class="name">おまつりおんど</span><span class="pct">3<small>%</small></span></summary><div class="inside"><p>12/6 宮崎 優勝</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="おまつりおんどの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/Vbb5Ff-JWkq4m-k5kvbF.png"><a class="go" href="https://www.pokemon-card.com/deck/confirm.html/deckID/Vbb5Ff-JWkq4m-k5kvbF/" target="_blank" rel="noopener">レシピ（60枚）を見る →</a></div></details></li><li><details><summary><span class="art"><img src="https://www.pokemon-card.com/assets/images/card_images/large/MC/049270_P_TAKERURAIKOEX.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="no">7</span><span class="name">タケルライコex</span><span class="pct">3<small>%</small></span></summary><div class="inside"><p>12/6 栃木 優勝</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="タケルライコexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/cxx8Y8-zKRG1a-8c8YxG.png"><a class="go" href="https://www.pokemon-card.com/deck/confirm.html/deckID/cxx8Y8-zKRG1a-8c8YxG/" target="_blank" rel="noopener">レシピ（60枚）を見る →</a></div></details></li><li><details><summary><span class="art"><img src="https://www.pokemon-card.com/assets/images/card_images/large/M1S/047834_P_FUDEIN.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="no">7</span><span class="name">フーディン</span><span class="pct">3<small>%</small></span></summary><div class="inside"><p>12/6 新潟 優勝</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="フーディンの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/2yRMSy-5NdTey-py3XEM.png"><a class="go" href="https://www.pokemon-card.com/deck/confirm.html/deckID/2yRMSy-5NdTey-py3XEM/" target="_blank" rel="noopener">レシピ（60枚）を見る →</a></div></details></li><li><details><summary><span class="art"><img src="https://www.pokemon-card.com/assets/images/card_images/large/M5/050282_P_MDORIXYUUZUEX.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="no">7</span><span class="name">メガドリュウズex</span><span class="pct">3<small>%</small></span></summary><div class="inside"><p>12/6 福井 優勝</p><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="メガドリュウズexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/kbkwVV-ppFYin-bFFkFk.png"><a class="go" href="https://www.pokemon-card.com/deck/confirm.html/deckID/kbkwVV-ppFYin-bFFkFk/" target="_blank" rel="noopener">レシピ（60枚）を見る →</a></div></details></li></ol>
+<h2>ドラパルトexが負け越している相手</h2><p class="hint">12/5からの、決勝で当たったときの成績です。</p><ul class="versus"><li><span class="art"><img src="https://www.pokemon-card.com/assets/images/card_images/large/M7/050912_P_MRUKARIOZETTOIEKKUSU.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="name">メガルカリオZex</span><span class="score">0勝3敗</span></li><li><span class="art"><img src="https://www.pokemon-card.com/assets/images/card_images/large/M6/050396_P_MREKKUUZAIEKKUSU.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="name">メガレックウザex</span><span class="score">0勝3敗</span></li></ul>
+<h2>初めて入賞した組み合わせ</h2><article><span class="badge r1">優勝</span><span class="when">12/6 長崎</span><h3>ドラパルトex</h3><p class="label">このデッキで初めて入賞したカード</p><ul class="fresh"><li><img src="https://www.pokemon-card.com/assets/images/card_images/large/MC/049354_T_ENERUGITSUKEKAE.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span>エネルギーつけかえ</span><b>×1</b></li><li><img src="https://www.pokemon-card.com/assets/images/card_images/large/MC/049414_T_ANGOUMANIANOKAIDOKU.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span>暗号マニアの解読</span><b>×1</b></li></ul><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="ドラパルトexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/3yRRMy-lD0MmM-yMMypS.png"><a class="go" href="https://www.pokemon-card.com/deck/confirm.html/deckID/3yRRMy-lD0MmM-yMMypS/" target="_blank" rel="noopener">レシピ（60枚）を見る →</a></article><article><span class="badge r1">優勝</span><span class="when">12/5 静岡</span><h3>メガルカリオex</h3><p class="label">このデッキで初めて入賞したカード</p><ul class="fresh"><li><img src="https://www.pokemon-card.com/assets/images/card_images/large/M6/050411_T_DENSETSUNOYOUGANDOU.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span>伝説の溶岩洞</span><b>×4</b></li><li><img src="https://www.pokemon-card.com/assets/images/card_images/large/SV6/045783_T_SHIKURETTOBOKKUSU.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span>シークレットボックス</span><b>×1</b></li></ul><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="メガルカリオexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/RyppMp-jYbDIh-y2SEyy.png"><a class="go" href="https://www.pokemon-card.com/deck/confirm.html/deckID/RyppMp-jYbDIh-y2SEyy/" target="_blank" rel="noopener">レシピ（60枚）を見る →</a></article><article><span class="badge r1">優勝</span><span class="when">12/5 大阪</span><h3>メガミミロップex</h3><p class="label">このデッキで初めて入賞したカード</p><ul class="fresh"><li><img src="https://www.pokemon-card.com/assets/images/card_images/large/MC/049205_P_KICHIKIGISUEX.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span>キチキギスex</span><b>×1</b></li><li><img src="https://www.pokemon-card.com/assets/images/card_images/large/MC/049430_T_SEIJI.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span>セイジ</span><b>×1</b></li></ul><img class="shot" loading="lazy" decoding="async" onerror="this.remove()" alt="メガミミロップexの60枚" src="https://www.pokemon-card.com/deck/deckView.php/deckID/xDY844-xbzizu-88GxcD.png"><a class="go" href="https://www.pokemon-card.com/deck/confirm.html/deckID/xDY844-xbzizu-88GxcD/" target="_blank" rel="noopener">レシピ（60枚）を見る →</a></article>
+<div class="switch"><a href="report-2026-11-09.html" aria-label="前の週">‹</a><b>11/30〜12/6</b><a href="report-2026-12-07.html" aria-label="次の週">›</a></div>
+<footer>結果は<a href="https://pokecabook.com/" target="_blank" rel="noopener">ポケカブック</a>から集めています。カードとデッキの画像は<a href="https://www.pokemon-card.com/" target="_blank" rel="noopener">公式サイト</a>のものです。家族用の個人的なまとめで、公式とは関係ありません。</footer>
 </main>
 </body>
 </html>

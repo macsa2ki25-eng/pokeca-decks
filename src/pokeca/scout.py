@@ -20,7 +20,6 @@ import difflib
 import json
 import re
 import unicodedata
-from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
@@ -370,20 +369,16 @@ def follow(note: Note, week: meta.Week) -> Check | None:
     return Check(verdict, label, _what(note), history)
 
 
-def hit_rate(notes: list[Note], week: meta.Week) -> Counter:
-    """前に集めた話の、当たり・はずれの数。"""
-    return Counter(
-        c.verdict for n in notes if (c := follow(n, week)) is not None
-    )
-
-
 # ------------------------------------------------------------------
-# 人が書いた「読みどころ」
+# Claude が書く一言と注目デッキ
 # ------------------------------------------------------------------
 
 
 def load_readings(folder: Path | None = None) -> dict[str, dict]:
-    """週 (月曜日) → {"by", "date", "text": [段落]}。"""
+    """週 (月曜日) → {"headline", "picks", "memo"}。
+
+    headline と picks は週報に出る。memo は人には見せず、AI向けの資料に載せる。
+    """
     folder = folder or READINGS_DIR
     out: dict[str, dict] = {}
     if not folder.exists():
@@ -396,6 +391,6 @@ def load_readings(folder: Path | None = None) -> dict[str, dict]:
             data = read_yaml(path.read_text(encoding="utf-8"))
         except yaml.YAMLError:
             continue
-        if isinstance(data, dict) and data.get("text"):
+        if isinstance(data, dict) and any(data.get(k) for k in ("headline", "picks", "memo")):
             out[week] = data
     return out

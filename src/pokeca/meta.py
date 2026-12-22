@@ -1,6 +1,6 @@
 """シティリーグの環境を、数字だけで読む。
 
-週報 (report.py) と相談室 (consult.py) が使う計算をここに集めてある。
+週報 (report.py) とAI向けの資料 (brief.py) が使う計算をここに集めてある。
 文章は作らない。ここが返すのは、かならず「何件中の何件か」が付いた事実だけ。
 
 ## 分かること・分からないこと
@@ -48,7 +48,6 @@ MIN_BEFORE = 8
 #   0.10 でも試したが、週をでたらめに入れ替えた場合と件数が変わらず、
 #   並べる意味がなかった
 SIGNAL_P = 0.05
-STRONG_P = 0.01
 #   割合の差が小さいものは、本当でも役に立たない
 SIGNAL_GAP = 0.20
 
@@ -381,10 +380,6 @@ class Move:
     @property
     def up(self) -> bool:
         return self.gap > 0
-
-    @property
-    def strong(self) -> bool:
-        return self.p < STRONG_P
 
     @property
     def key(self) -> tuple[str, str]:
@@ -910,39 +905,6 @@ def type_duels(
                 table.setdefault(type_of(deck.counts, rules), [0, 0])[slot] += 1
     order = [str(r["name"]) for r in rules] + ["そのほか"]
     return [(n, *table[n]) for n in order if n in table]
-
-
-def key_cards(
-    week: Week, family: str, limit: int = 7
-) -> list[tuple[str, list[str], list[tuple[int, int]]]]:
-    """入れるかどうかで分かれているカードと、週ごとの採用。半々に近い順。
-
-    Returns:
-        (カード名, いつも一緒に入るカード, 週ごとの (採用, 件数))
-    """
-    groups = [[d for d in g if d.family == family] for g in week.by_week()]
-    pool = [d for g in groups for d in g]
-    if len(pool) < MIN_BEFORE:
-        return []
-    uses = Counter(c for d in pool for c in d.counts if not c.startswith("基本"))
-    total = len(pool)
-    split = [c for c, n in uses.items() if 0.15 <= n / total <= 0.85]
-    split.sort(key=lambda c: (abs(uses[c] / total - 0.5), c))
-    bundle = bundles(pool)
-    together: dict[int, list[str]] = defaultdict(list)
-    for c in split:
-        together[bundle[c]].append(c)
-    out = []
-    for same in together.values():
-        lead = _leader(same)
-        out.append(
-            (
-                lead,
-                [c for c in same if c != lead],
-                [(sum(1 for d in g if lead in d.counts), len(g)) for g in groups],
-            )
-        )
-    return out[:limit]
 
 
 # ------------------------------------------------------------------

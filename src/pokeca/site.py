@@ -64,6 +64,9 @@ def _recent_by_event(results: list[DeckResult], max_rows: int) -> list[DeckResul
     return selected
 
 
+# Claudeに相談するページ。書いて送ると Claude に届く (docs/ASK.md)
+ASK_URL = "https://claude.ai/artifact/Jy9GPhqmAyE1MaF269dC4S"
+
 # カード画像のURLは長く、1枚ぶんの半分以上を占める。
 # 共通部分を落として持ち、表示するときに組み立て直す。
 CARD_IMAGE_BASE = "https://www.pokemon-card.com/assets/images/card_images/large/"
@@ -85,19 +88,20 @@ MIN_DECKS_FOR_CONTENTS = 5
 
 # YAML の折り返しは行を空白でつなぐので、日本語の文の途中に空白が入る。
 #   「320を 削り切るしかない」
-# 日本語どうしに挟まれた空白だけを消す。英数字の前後の空白は残す。
-_JOIN_SPACE = re.compile(r"(?<=[^\x00-\x7F])[ \t]+(?=[^\x00-\x7F])")
+# 日本語どうしに挟まれた空白と、句読点のあとの空白だけを消す。
+# 英数字の前後の空白は残す。
+_JOIN_SPACE = re.compile(r"(?<=[^\x00-\x7F])[ \t]+(?=[^\x00-\x7F])|(?<=[。、）])[ \t]+")
 
 
-def _tidy(value):
+def tidy(value):
     """ノートの文字列から、折り返しで入った余分な空白を取る。"""
     if isinstance(value, str):
         return _JOIN_SPACE.sub("", value.strip())
     if isinstance(value, list):
-        return [_tidy(v) for v in value]
+        return [tidy(v) for v in value]
     if isinstance(value, dict):
         # 引用はカードの原文そのままなので、整形しない
-        return {k: (v if k == "引用" else _tidy(v)) for k, v in value.items()}
+        return {k: (v if k == "引用" else tidy(v)) for k, v in value.items()}
     return value
 
 
@@ -180,7 +184,7 @@ def build_contents(
                 reach_rules,
             ),
             # そのデッキの「読み方」。数字からは出てこない部分。
-            "note": _tidy(notes.get(decks[0].deck_name) or notes.get(key) or {}),
+            "note": tidy(notes.get(decks[0].deck_name) or notes.get(key) or {}),
             "groups": groups,
             "variants": [
                 {"cards": v["cards"], "decks": v["decks"], "share": round(v["share"], 2)}
@@ -1405,7 +1409,7 @@ BODY = """
   <nav class="adult" aria-label="大人向けのページ">
     <span>大人向け</span>
     <a href="report.html">シティリーグ週報</a>
-    <a href="consult.html">デッキ相談室</a>
+    <a href="__ASK_URL__">Claudeに相談</a>
   </nav>
 
   <div class="sample" id="sample" style="display:none">
@@ -1480,7 +1484,7 @@ def build_html(data: dict, *, standalone: bool = True) -> str:
     payload = json.dumps(data, ensure_ascii=False)
     script = SCRIPT.replace("__DATA__", payload)
     inner = (
-        f"{BODY}\n<style>{STYLE}</style>\n<script>{script}</script>"
+        f"{BODY.replace('__ASK_URL__', ASK_URL)}\n<style>{STYLE}</style>\n<script>{script}</script>"
     )
     if not standalone:
         return f"<title>きょうのポケカ</title>\n{inner}\n"

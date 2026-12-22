@@ -30,12 +30,12 @@ Settings > Pages を有効にすると、ここに公開される。
 
 | ページ | できること |
 |---|---|
-| [シティリーグ週報](https://macsa2ki25-eng.github.io/pokeca-decks/report.html) | 1週間の入賞の分布、デッキごとの型と採用、初めて入賞した工夫、何度も入賞している60枚、決勝の勝敗 |
-| [デッキ相談室](https://macsa2ki25-eng.github.io/pokeca-decks/consult.html) | 60枚を入賞デッキと見くらべる、引ける確率を出す、AIに渡す相談文を作る、AIが返した60枚を確かめる |
-| [AI向けの資料](https://macsa2ki25-eng.github.io/pokeca-decks/ai/latest.md) | 週報と主なデッキの採用枚数を、1つの文書にまとめたもの |
+| [シティリーグ週報](https://macsa2ki25-eng.github.io/pokeca-decks/report.html) | 1週間に入賞が多かったデッキ、負け越している相手、注目デッキ。カードの絵で見る |
+| [Claudeに相談](https://claude.ai/artifact/Jy9GPhqmAyE1MaF269dC4S) | 書いて送ると、Claudeの答えが同じページに出る（持ち主だけが開ける） |
+| [AI向けの資料](https://macsa2ki25-eng.github.io/pokeca-decks/ai/latest.md) | 細かい数字をすべて並べた文書。Claudeとmuseが読む |
 
-週報の数字は、すべて結果から計算している。「増えた」と書くのは、週をでたらめに
-入れ替えても出てしまう件数より、はっきり多いときだけ。
+週報には大きな数字だけを出し、細かい数字と注意書きはAI向けの資料に置いてある。
+相談が届いたときに Claude がすることは **[docs/ASK.md](./docs/ASK.md)** に書いてある。
 
 だれが何を受け持つか（自動・muse・Claude・人）は **[docs/MUSE.md](./docs/MUSE.md)** に書いてある。
 
@@ -58,6 +58,8 @@ python -m src.pokeca.cli cards ドラパルト        # 確定枠と選択枠を
 python -m src.pokeca.cli variants ドラパルト     # 型に分ける
 python -m src.pokeca.cli decks-with マシマシラ   # そのカードを使うデッキ
 python -m src.pokeca.cli check <デッキコード>    # 自分のデッキと見比べる
+python -m src.pokeca.cli deck-link --code <デッキコード> --out "カード 1" --in "カード 1"
+                                                 # 入れかえを確かめて、絵で見せるリンクを出す
 ```
 
 毎朝8時 (JST) に GitHub Actions が自動で収集・公開する。

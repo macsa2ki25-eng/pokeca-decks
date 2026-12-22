@@ -3,6 +3,7 @@
     python -m src.pokeca.cli collect          # 収集して results.json を更新
     python -m src.pokeca.cli build            # site/ のページを全部作る
     python -m src.pokeca.cli scout-check      # muse が集めた話の形を確かめる
+    python -m src.pokeca.cli deck-link        # 60枚を確かめて、絵で見せるリンクを出す
     python -m src.pokeca.cli list --rank 1    # 親がターミナルで確認する用
     python -m src.pokeca.cli rank --days 7    # ランキングを表示
     python -m src.pokeca.cli sample           # サンプルデータを入れて動作確認
@@ -353,28 +354,29 @@ def _load_scout(results, cards):
 
 
 def build_adult_pages(results, decklists, cards, folder: Path) -> dict[str, str]:
-    """週報・デッキ相談室・AI向けの資料を作って書き出す。
+    """週報・相談の入口・AI向けの資料を作って書き出す。
 
     Returns:
         {folder からの道: 中身}。シティリーグの中身がまだ1件も無ければ空
     """
-    from src.pokeca import brief, consult, report, scout
+    from src.pokeca import ask, brief, facts, report, scout
 
-    updated = _last_updated()
     notes, problems = _load_scout(results, cards)
     for text in problems:
         console.print(f"  [yellow]scout[/yellow] {escape(text)}")
-    pages, facts = report.build(
-        results, decklists, cards,
-        today=now_jst().date().isoformat(), updated=updated,
-        notes=notes, readings=scout.load_readings(),
-    )
-    if not facts:
+    weeks = facts.load(results, decklists, cards, today=now_jst().date().isoformat())
+    if not weeks:
         return {}
+    decks = [d for f in weeks for d in f.week.decks]
+    readings = scout.load_readings()
     files = {
-        **pages,
-        **consult.build(results, decklists, cards, facts, updated=updated),
-        "ai/latest.md": brief.build(facts, cards, updated=updated, notes=notes, problems=problems),
+        **report.build(
+            weeks, report.Pictures.load(decks, decklists, cards), notes=notes, readings=readings
+        ),
+        **ask.build(decklists, cards),
+        "ai/latest.md": brief.build(
+            weeks, cards, updated=_last_updated(), notes=notes, problems=problems, readings=readings
+        ),
     }
     for name, text in files.items():
         target = folder / name
@@ -430,14 +432,14 @@ def cmd_build(out: Path | None, body_only: bool) -> None:
             # 週報が作れなくても、子ども向けページの公開は止めない。
             # 前の日のページが残り、healthcheck が日時のずれを見つけて知らせる
             console.print_exception()
-            console.print("[red]週報と相談室を作れませんでした。前のページのままです。[/red]")
+            console.print("[red]週報を作れませんでした。前のページのままです。[/red]")
         else:
             size = sum(len(text.encode("utf-8")) for text in files.values())
-            console.print(f"  週報・相談室・AI向けの資料 {len(files)} 個 ({size:,} バイト)")
+            console.print(f"  週報・AI向けの資料など {len(files)} 個 ({size:,} バイト)")
 
 
 def _adult_pages_behind() -> bool:
-    """週報と相談室が、いまの結果から作られたものになっていないか。"""
+    """週報とAI向けの資料が、いまの結果から作られたものになっていないか。"""
     brief_file = SITE_DIR / "ai" / "latest.md"
     if not brief_file.exists():
         return False
@@ -753,6 +755,57 @@ def cmd_check(deck_code: str, against: str) -> None:
             "[dim]勝っているデッキに無いから弱い、ということではない。"
             "何のために入れたのかを説明できるかどうかが大事。[/dim]"
         )
+
+
+@main.command("deck-link")
+@click.option("--code", default="", help="もとにするデッキのコード")
+@click.option("--list", "list_file", type=click.Path(exists=True, path_type=Path), default=None,
+              help="60枚を1行に1種類ずつ書いたファイル (--code の代わり)")
+@click.option("--out", "out_", multiple=True, help="抜くカード。例: --out 'クラッシュハンマー 3'")
+@click.option("--in", "in_", multiple=True, help="入れるカード。例: --in 'ユキワラシ 2'")
+@click.option("--title", default="", help="ページの見出し")
+def cmd_deck_link(code: str, list_file: Path | None, out_, in_, title: str) -> None:
+    """60枚を組みかえ、決まりに合うかを確かめて、絵で見せるリンクを出す。
+
+    Claude が相談に答えるときに使う (docs/ASK.md)。
+    名前が同じでワザのちがうカードは、名前の代わりにカードIDで書ける。
+    """
+    from src.pokeca import ask
+    from src.pokeca.cardstore import load_cards, load_decklists
+    from src.pokeca.sources import official_deck
+
+    cards, decklists = load_cards(), load_decklists()
+    unseen: dict[str, dict] = {}  # まだだれも入賞していないカード
+    try:
+        entries = decklists.get(code, {}).get("cards")
+        if code and not entries:
+            fetched, reason = official_deck.fetch_decklist(code)
+            if not fetched:
+                raise ValueError(f"デッキを読めなかった: {reason}")
+            unseen = {str(c["id"]): c for c in fetched["cards"] if str(c["id"]) not in cards}
+            entries = [[c["id"], c["count"]] for c in fetched["cards"]]
+        versions = ask.Versions({**cards, **unseen}, decklists)
+        if list_file:
+            lines = list_file.read_text(encoding="utf-8").splitlines()
+            deck: Counter[int] = Counter()
+            for number, count in (ask.read_line(x, versions) for x in lines if x.strip()):
+                deck[number] += count
+        else:
+            deck = ask.numbered(entries or [], versions)
+        out = [ask.read_line(x, versions) for x in out_]
+        into = [ask.read_line(x, versions) for x in in_]
+        deck = ask.swap(deck, out, into, versions)
+    except ValueError as error:
+        console.print(f"[red]{escape(str(error))}[/red]")
+        sys.exit(1)
+    for number, count in sorted(deck.items(), key=lambda kv: (versions.rows[kv[0]]["s"], kv[0])):
+        click.echo(f"{versions.name(number)} {count}")
+    wrong = ask.problems(deck, versions)
+    for text in wrong:
+        console.print(f"[red]{escape(text)}[/red]")
+    if wrong:
+        sys.exit(1)
+    click.echo("\n" + ask.link(deck, versions, title=title, out=out, into=into, unseen=set(unseen)))
 
 
 # ------------------------------------------------------------------
@@ -1327,7 +1380,7 @@ def cmd_healthcheck(max_age_days: int) -> None:
         sys.exit(1)
     if _adult_pages_behind():
         console.print(
-            "[red]週報と相談室が、集めた結果より古いままです。"
+            "[red]週報が、集めた結果より古いままです。"
             "build のログに出ているエラーを確かめてください。[/red]"
         )
         sys.exit(1)

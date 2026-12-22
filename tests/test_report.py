@@ -6,7 +6,7 @@ import re
 
 import pytest
 
-from src.pokeca import brief, meta, report, scout
+from src.pokeca import brief, facts, meta, report, scout
 from src.pokeca.meta import Environment
 from tests.kit import CARDS, HAMMER, PLAIN, RAGING, League
 
@@ -41,8 +41,16 @@ def season(now=(18, 40), before=(16, 40)):
 
 
 def make(league, **more):
-    return report.build(
-        league.results, league.decklists, CARDS, today=TODAY, updated="2026/12/21 10:42", **more
+    weeks = facts.load(league.results, league.decklists, CARDS, today=TODAY)
+    decks = [d for f in weeks for d in f.week.decks]
+    art = report.Pictures.load(decks, league.decklists, CARDS)
+    return report.build(weeks, art, **more), weeks
+
+
+def paper(weeks, *, notes=(), problems=(), readings=None) -> str:
+    """AI向けの資料。"""
+    return brief.build(
+        weeks, CARDS, updated="2026/12/21 10:42", notes=list(notes), problems=list(problems), readings=readings
     )
 
 
@@ -56,65 +64,134 @@ def words(html: str) -> str:
 
 
 def test_週ごとのページと最新のページができる():
-    pages, facts = make(season())
+    pages, weeks = make(season())
     assert set(pages) == {"report.html", "report-2026-12-07.html", "report-2026-12-14.html"}
     assert pages["report.html"] == pages["report-2026-12-14.html"]
-    assert [f.week.start for f in facts] == ["2026-12-07", "2026-12-14"]
+    assert [f.week.start for f in weeks] == ["2026-12-07", "2026-12-14"]
 
 
-def test_途中の週は最新にしないで案内だけ出す():
+def test_途中の週は最新にしないで集計中と出す():
     league = season()
     league.add("2026-12-22", "ドラパルトex", HAMMER, 1, "平日の店")
     pages, _ = make(league)
     assert pages["report.html"] == pages["report-2026-12-14.html"]
     assert "report-2026-12-21.html" in pages["report.html"]
-    assert "まだ途中の週" in pages["report-2026-12-21.html"]
-
-
-def test_動いていない週に増えたとは書かない():
-    pages, facts = make(season())
-    assert facts[-1].moves == []
-    text = words(pages["report.html"])
-    assert "採用が動いたと言えるカードは無い" in text
-    assert "増えてきた" not in text
-
-
-def test_大きく動いた週は偶然の件数と並べて書く():
-    pages, facts = make(season(now=(36, 40), before=(4, 40)))
-    assert facts[-1].moves
-    text = words(pages["report.html"])
-    assert "クラッシュハンマー" in text
-    assert re.search(r"平均\s*\d+\.\d\s*件", text)
-
-
-def test_デッキの画像と相談室へのリンクが付く():
-    pages, _ = make(season())
-    html = pages["report.html"]
-    assert "deckView.php/deckID/" in html
-    assert "consult.html#code=" in html
-    # 画像が出せないときに、壊れた絵のしるしを残さない
-    assert html.count('class="shot"') == html.count("this.remove()")
+    assert "集計中" in words(pages["report-2026-12-21.html"])
+    assert "いまのところ" in words(pages["report-2026-12-21.html"])
+    assert "集計中" not in words(pages["report.html"])
 
 
 def test_結果が無ければページを作らない():
-    assert report.build([], {}, CARDS, today=TODAY, updated="") == ({}, [])
+    assert facts.load([], {}, CARDS, today=TODAY) == []
+    assert report.build([], report.Pictures()) == {}
 
 
-def test_読みどころは文のあいだの空白を消して載せる():
-    reading = {"2026-12-14": {"by": "Claude", "date": "2026-12-22", "text": ["1つめ。 2つめ。 3% → 9%"]}}
-    pages, _ = make(season(), readings=reading)
-    assert "1つめ。2つめ。3% → 9%" in pages["report.html"]
-    assert "読みどころ" not in pages["report-2026-12-07.html"]
+def test_絵と大きな数字だけで見せる():
+    """前の週報は表と注意書きばかりで「激しく見にくい」と言われた。もどさない。"""
+    pages, _ = make(season(now=(36, 40), before=(4, 40)))
+    for html in pages.values():
+        text = words(html)
+        assert "<table" not in html
+        assert not re.search("偶然|検定|基準に達した|採用率", text)
+        assert len(text) < 1500
+        # 画像が出せないときに、壊れた絵のしるしを残さない
+        assert html.count("<img") == html.count("this.remove()") > 0
+
+
+def test_順位は見えている数字で付ける():
+    league = League()
+    for i in range(20):
+        league.add("2026-12-19", "ドラパルトex", HAMMER, 1 + i % 2, f"店{i // 2}")
+    for name, count in (("タケルライコex", 10), ("メガルカリオex", 10), ("ヤドキング", 5)):
+        for i in range(count):
+            league.add("2026-12-19", name, RAGING, 1 + i % 2, f"{name}{i // 2}")
+    html = make(league)[0]["report.html"]
+    assert re.findall(r'class="no">(\d+)<', html) == ["1", "2", "2", "4"]
+    assert re.findall(r'class="pct">(\d+)<small>%', html) == ["44", "22", "22", "11"]
+
+
+def test_先週とくらべるのは動いたときだけ目立たせる():
+    calm = make(season())[0]["report.html"]
+    assert "先週80%" in calm and "↑" not in calm and "↓" not in calm
+    league = season()
+    for i in range(30):
+        league.add("2026-12-19", "タケルライコex", RAGING, 1 + i % 2, f"もっと別の店{i // 2}")
+    moved = make(league)[0]["report.html"]
+    assert 'class="was up">先週20%↑' in moved and 'class="was down">先週80%↓' in moved
+
+
+def test_件数の少ない週は割合を出さない():
+    league = League()
+    for i in range(6):
+        league.add("2026-12-19", "ドラパルトex", HAMMER, 1 + i % 2, f"店{i // 2}")
+    html = make(league)[0]["report.html"]
+    assert 'class="pct">6<small>件' in html and "%" not in words(html)
+
+
+def test_実物の60枚と公式のレシピを見せる():
+    pages, weeks = make(season())
+    html = pages["report.html"]
+    code = weeks[-1].copied[0].deck.code
+    assert f"deckView.php/deckID/{code}.png" in html
+    assert f'href="https://www.pokemon-card.com/deck/confirm.html/deckID/{code}/"' in html
+    assert "同じ60枚で" in html
+
+
+def test_負け越している相手は差がはっきりしたものだけ():
+    def against(lost, won):
+        league = League()
+        for i in range(lost):
+            league.final("2026-12-19", f"店{i}", ("タケルライコex", RAGING), ("ドラパルトex", HAMMER))
+        for i in range(won):
+            league.final("2026-12-18", f"店{i}", ("ドラパルトex", HAMMER), ("タケルライコex", RAGING))
+        # ドラパルトexを一番多くする
+        league.final("2026-12-17", "店", ("ドラパルトex", HAMMER), ("ドラパルトex", PLAIN))
+        return words(make(league)[0]["report.html"])
+
+    assert "ドラパルトexが負け越している相手" in against(5, 2) and "2勝5敗" in against(5, 2)
+    assert "負け越している" not in against(4, 3)
+
+
+def test_人が書いた一言と注目デッキを載せる():
+    league = season()
+    code = league.add("2026-12-19", "ドラパルトex", {**PLAIN, "ユキメノコ": 1}, 1, "店")
+    reading = {
+        "headline": "1つめ。 2つめ。",
+        "picks": [
+            {"code": code, "text": "ユキメノコが 入った形。"},
+            {"code": "この週に無いコード", "text": "出してはいけない。"},
+        ],
+    }
+    pages, _ = make(league, readings={"2026-12-14": reading})
+    text = words(pages["report.html"])
+    assert "1つめ。2つめ。" in text and "ユキメノコが入った形。" in text
+    assert "今週の注目デッキ" in text and "出してはいけない" not in text
+    assert "今週の注目デッキ" not in words(pages["report-2026-12-07.html"])
+
+
+def test_人が書かない週は初めての組み合わせを出す():
+    league = season()
+    league.add("2026-12-19", "ドラパルトex", {**PLAIN, "危ない廃墟": 0, "ユキメノコ": 4}, 1, "店")
+    text = words(make(league)[0]["report.html"])
+    assert "初めて入賞した組み合わせ" in text and "ユキメノコ ×4" in text
+    assert "ドラパルトex が今週も1位。" in text
+
+
+def test_カード名の空白は消さない():
+    names = ["オーガポン いどのめんex", "ユキメノコ"]
+    assert report.wording("オーガポン いどのめんexと ユキメノコ。", names) == "オーガポン いどのめんexとユキメノコ。"
+    assert report.wording(None, names) == ""
 
 
 def test_文字はそのままHTMLにしない():
-    note = {**NOTE, "claim": "<script>alert(1)</script>"}
+    note = {**NOTE, "expect": "new", "claim": "<script>alert(1)</script>"}
     good, _ = scout.read_note(
         note, week="2026-12-14", by="muse", cards=["クラッシュハンマー"], decks=["ドラパルトex"], today=TODAY
     )
-    pages, _ = make(season(), notes=[good])
-    assert "<script>alert" not in pages["report.html"]
-    assert "&lt;script&gt;" in pages["report.html"]
+    reading = {"headline": "<b>ドラパルトex</b>の週"}
+    html = make(season(), notes=[good], readings={"2026-12-14": reading})[0]["report.html"]
+    assert "<script>alert" not in html and "&lt;script&gt;" in html
+    assert "<b>ドラパルトex" not in html
 
 
 # ------------------------------------------------------------------
@@ -145,8 +222,8 @@ def test_まだ入賞していないカードも載せて確認だけ頼む():
     note, problems = read(card="だれも使っていないカード", expect="new")
     assert note.unseen == ("だれも使っていないカード",)
     assert len(problems) == 1 and problems[0].startswith("確認:")
-    _, facts = make(season())
-    assert scout.check(note, facts[-1].week).verdict == "まだ"
+    _, weeks = make(season())
+    assert scout.check(note, weeks[-1].week).verdict == "まだ"
 
 
 def with_newcomer(day, event="city", rank=1):
@@ -157,29 +234,39 @@ def with_newcomer(day, event="city", rank=1):
 
 
 @pytest.mark.parametrize(
-    "day, event, verdict, words_, link",
+    "day, event, verdict, label, state",
     [
-        ("2026-12-19", "city", "合っている", "この環境で1件が入賞", "consult.html#code="),
-        ("2026-09-27", "city", "合っている", "前の環境で1件が入賞していた", "consult.html#code="),
-        ("2026-10-18", "gym", "まだ", "ジムバトルで1件が優勝", "deckID/"),
+        ("2026-12-19", "city", "合っている", "この環境で1件が入賞", "12/19 東京 優勝"),
+        ("2026-09-27", "city", "合っている", "前の環境で1件が入賞していた", "9/27 東京 優勝"),
+        ("2026-10-18", "gym", "まだ", "ジムバトルで1件が優勝", "10/18 ジムバトル優勝"),
     ],
 )
-def test_新しい工夫は前の環境とジムバトルまで調べる(day, event, verdict, words_, link):
+def test_新しい工夫は前の環境とジムバトルまで調べる(day, event, verdict, label, state):
     note, _ = read(card="ユキメノコ", expect="new")
     code, league = with_newcomer(day, event)
-    pages, facts = make(league, notes=[note])
-    found = scout.check(note, facts[-1].week)
-    assert found.verdict == verdict and words_ in found.label
+    pages, weeks = make(league, notes=[note])
+    found = scout.check(note, weeks[-1].week)
+    assert found.verdict == verdict and label in found.label
     assert [d.code for d in found.found] == [code]
-    assert f"{link}{code}" in pages["report.html"]
+    text = words(pages["report.html"])
+    assert "よそで話題の組み合わせ" in text and state in text
+    assert 'href="https://example.com/a"' in pages["report.html"]
 
 
 def test_だれも入賞していない工夫はそう書く():
     note, _ = read(card="ユキメノコ", expect="new")
-    pages, facts = make(season(), notes=[note])
-    found = scout.check(note, facts[-1].week)
+    pages, weeks = make(season(), notes=[note])
+    found = scout.check(note, weeks[-1].week)
     assert found.label == "今シーズンまだ1件も入賞していない" and found.found == []
-    assert "入賞した60枚" not in pages["report.html"]
+    assert "入賞はまだ" in words(pages["report.html"])
+
+
+def test_週報に出す話は新しい工夫だけ():
+    """増えた・減ったの話と、このサイト自身を出典にした話は、AI向けの資料にだけ載せる。"""
+    up, _ = read()
+    own, _ = read(card="ユキメノコ", expect="new", source={**NOTE["source"], "url": facts.SITE_URL + "x.html"})
+    pages, _ = make(season(), notes=[up, own])
+    assert "よそで話題" not in words(pages["report.html"])
 
 
 def test_ジムバトルは週報の件数に入れない():
@@ -229,9 +316,9 @@ def test_前の週の話は次の週に答え合わせする(tmp_path):
     )
     notes, problems = scout.load(["クラッシュハンマー"], ["ドラパルトex"], today=TODAY, folder=folder)
     assert problems == []
-    pages, facts = make(season(now=(36, 40), before=(4, 40)), notes=notes)
-    assert scout.follow(notes[0], facts[-1].week).verdict == "合っている"
-    assert "その後" in pages["report.html"]
+    _, weeks = make(season(now=(36, 40), before=(4, 40)))
+    assert scout.follow(notes[0], weeks[-1].week).verdict == "合っている"
+    assert "（12/7の週の話）" in paper(weeks, notes=notes)
 
 
 def scouted(tmp_path, text, name="2026-12-14.yaml"):
@@ -302,11 +389,33 @@ def test_週は月曜日で書く(tmp_path):
 
 
 def test_AI向けの資料に件数と注意と連絡がのる():
-    _, facts = make(season(now=(36, 40), before=(4, 40)))
-    text = brief.build(facts, CARDS, updated="2026/12/21 10:42", notes=[], problems=["x.yaml: 直す"])
+    _, weeks = make(season(now=(36, 40), before=(4, 40)))
+    text = paper(weeks, problems=["x.yaml: 直す"])
     assert "勝率は出せない" in text
     assert "| ドラパルトex |" in text and "(40/50)" in text
     assert "x.yaml: 直す" in text
     # 「ポケギア3.0」が1枚、のように数字がつながって読めなくならないように
     assert "ドラメシヤ×4" in text
-    assert "<b>" not in text
+
+
+def test_週報から外した細かい数字はAI向けの資料に残す():
+    _, weeks = make(season(now=(36, 40), before=(4, 40)))
+    assert weeks[-1].moves
+    text = paper(weeks)
+    assert re.search(r"基準に達したのは\d+件。何も変わっていなくても平均\d+\.\d件は出る", text)
+    assert re.search(r"ドラパルトex / クラッシュハンマー.*: 4/40 → 36/40 増", text)
+    assert "ハンマー型の週ごとの件数: 4 → 36" in text
+
+
+def test_動いていない週に増えたとは書かない():
+    _, weeks = make(season())
+    assert weeks[-1].moves == []
+    text = paper(weeks)
+    assert "採用が動いたと言えるカードは無い" in text and "増えてきた" not in text
+
+
+def test_Claudeのメモは週報に出さずAI向けの資料にだけ載せる():
+    readings = {"2026-12-14": {"memo": ["来週は ここを見る。"]}}
+    pages, weeks = make(season(), readings=readings)
+    assert "来週" not in words(pages["report.html"])
+    assert "- 来週はここを見る。" in paper(weeks, readings=readings)
