@@ -11,6 +11,7 @@ fixture を差し替えてからコードを直すこと。
 
 from __future__ import annotations
 
+import re
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -1029,6 +1030,44 @@ def test_何度やってもつながらなければ専用の例外(monkeypatch):
 
     with pytest.raises(http.Unreachable):
         http.get("https://example.test/a")
+
+
+def test_相手のサイトに個人の情報を送らない(monkeypatch):
+    """アカウント名とリポジトリのアドレスを、毎日名乗っていたことがある。"""
+    from types import SimpleNamespace
+    from urllib.parse import urlparse
+
+    from src.pokeca import facts, http
+
+    sent = {}
+
+    def answer(url, headers, **kwargs):
+        sent.update(headers)
+        return SimpleNamespace(raise_for_status=lambda: None)
+
+    monkeypatch.setattr(http.requests, "get", answer)
+    monkeypatch.setattr(http, "can_fetch", lambda url: True)
+    http.get("https://example.test/a")
+
+    account = urlparse(facts.SITE_URL).hostname.split(".")[0]
+    assert set(sent) == {"User-Agent", "Accept-Language"}
+    assert not re.search(rf"://|@|github|{re.escape(account)}", " ".join(sent.values()), re.IGNORECASE)
+    assert "non-commercial" in sent["User-Agent"]
+
+
+def test_robotsで断られたページは取りに行かない(monkeypatch):
+    from urllib.robotparser import RobotFileParser
+
+    from src.pokeca import http
+
+    robots = RobotFileParser()
+    robots.parse(["User-agent: *", "Disallow: /wp-admin/", "", "User-agent: ExampleBot", "Disallow: /"])
+    monkeypatch.setitem(http._robots_cache, "https://example.test", robots)
+    monkeypatch.setattr(http.requests, "get", lambda *a, **k: pytest.fail("断られたのに取りに行った"))
+
+    assert http.can_fetch("https://example.test/archives/1")
+    with pytest.raises(http.FetchBlocked):
+        http.get("https://example.test/wp-admin/a")
 
 
 def test_つながらないだけの日は失敗あつかいにしない():

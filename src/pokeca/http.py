@@ -4,7 +4,7 @@
 
 - robots.txt を必ず確認し、禁止されているパスは取りに行かない
 - 同一ホストへの連続アクセスは既定 1.5 秒あける
-- User-Agent に用途と連絡先を明示する
+- User-Agent に用途を書く。アカウント名やアドレスなど、個人の情報は入れない
 - つながらないときだけ、間をあけて数回やり直す
   (相手が落ちているのか、こちらの読み方が壊れたのかを区別するため)
 """
@@ -17,11 +17,8 @@ from urllib.robotparser import RobotFileParser
 
 import requests
 
-USER_AGENT = (
-    "SpecialAigent-PokecaBot/1.0 "
-    "(personal, non-commercial; 1 request/1.5s; "
-    "+https://github.com/macsa2ki25-eng/SpecialAigent)"
-)
+# robots.txt の判定は「/」より前の名前で決まる。変えると、読んでよいページが変わることがある
+USER_AGENT = "PokecaBot/1.0 (personal, non-commercial; 1 request/1.5s)"
 
 # ホストごとの最終アクセス時刻
 _last_access: dict[str, float] = {}
