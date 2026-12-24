@@ -1,5 +1,5 @@
 {
- "count": 2821,
+ "count": 2822,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -1269,6 +1269,16 @@
    "section": "エネルギー",
    "image": "/assets/images/card_images/large/XYP/031078_E_KIHONKAMINARIENERUGI.jpg",
    "id": "31078",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
+  "31079": {
+   "name": "基本鋼エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/XYP/031079_E_KIHONKOUENERUGI.jpg",
+   "id": "31079",
    "type": "",
    "abilities": [],
    "attacks": [],
