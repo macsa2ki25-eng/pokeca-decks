@@ -1,5 +1,5 @@
 {
- "count": 2822,
+ "count": 2823,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -584,6 +584,17 @@
    "abilities": [],
    "attacks": [],
    "text": "自分の山札から基本エネルギーを1枚選び、相手に見せてから、手札に加える。そして山札を切る。",
+   "detail": true
+  },
+  "27242": {
+   "name": "ポケモンいれかえ",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/BKt/027242_T_POKEMONIREKAE.jpg",
+   "id": "27242",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分のバトルポケモンをベンチポケモンと入れ替える。",
    "detail": true
   },
   "27284": {
