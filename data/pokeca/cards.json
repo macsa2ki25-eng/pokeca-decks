@@ -1,5 +1,5 @@
 {
- "count": 2823,
+ "count": 2824,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -60076,6 +60076,41 @@
      ],
      "damage": "140",
      "effect": "このポケモンについているエネルギーを1個選び、ベンチポケモンにつけ替える。"
+    }
+   ],
+   "weakness": "悪×2",
+   "resistance": "闘－30",
+   "retreat": 1,
+   "detail": true
+  },
+  "50887": {
+   "name": "メロエッタ",
+   "set": "M7",
+   "number": "032/078",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M7/050887_P_MEROETTA.jpg",
+   "id": "50887",
+   "stage": "たね",
+   "hp": 90,
+   "type": "超",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "かんげいソング",
+     "cost": [
+      "無"
+     ],
+     "damage": "",
+     "effect": "自分の山札からたねポケモンを3枚まで選び、ベンチに出す。そして山札を切る。"
+    },
+    {
+     "name": "まどわす",
+     "cost": [
+      "超",
+      "無"
+     ],
+     "damage": "30",
+     "effect": "相手のバトルポケモンをこんらんにする。"
     }
    ],
    "weakness": "悪×2",
