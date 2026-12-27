@@ -1,5 +1,5 @@
 {
- "count": 2824,
+ "count": 2834,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -841,6 +841,16 @@
    "text": "おたがいの場のポケモンについている「ポケモンのどうぐ」を2枚まで選び、トラッシュする。",
    "detail": true
   },
+  "28091": {
+   "name": "基本草エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/BWP/028091_E_KIHONKUSAENERUGI.jpg",
+   "id": "28091",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "28093": {
    "name": "基本超エネルギー",
    "section": "エネルギー",
@@ -1043,6 +1053,16 @@
    "text": "コインを1回投げオモテなら、相手のポケモンについているエネルギーを1個選び、トラッシュする。",
    "detail": true
   },
+  "28903": {
+   "name": "基本闘エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/BWP/028903_E_KIHONTOUENERUGI.jpg",
+   "id": "28903",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "30040": {
    "name": "基本草エネルギー",
    "section": "エネルギー",
@@ -1094,6 +1114,27 @@
    "abilities": [],
    "attacks": [],
    "text": "自分のバトルポケモンをベンチポケモンと入れ替える。",
+   "detail": true
+  },
+  "30206": {
+   "name": "エネルギーつけかえ",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/XYP/030206_T_ENERUGITSUKEKAE.jpg",
+   "id": "30206",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分の場のポケモンについている基本エネルギーを1個選び、自分の別のポケモンにつけ替える。",
+   "detail": true
+  },
+  "30219": {
+   "name": "基本炎エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/XYP/030219_E_KIHONHONOOENERUGI.jpg",
+   "id": "30219",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
    "detail": true
   },
   "30223": {
@@ -1228,6 +1269,16 @@
    "section": "エネルギー",
    "image": "/assets/images/card_images/large/XYD/030952_E_KIHONHONOOENERUGI.jpg",
    "id": "30952",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
+  "30966": {
+   "name": "基本草エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/XYP/030966_E_KIHONKUSAENERUGI.jpg",
+   "id": "30966",
    "type": "",
    "abilities": [],
    "attacks": [],
@@ -1535,6 +1586,17 @@
    "text": "このカードは、自分の手札を2枚トラッシュしなければ使えない。自分の山札からポケモンを1枚選び、相手に見せてから、手札に加える。そして山札を切る。",
    "section": "グッズ",
    "image": "/assets/images/card_images/large/XYG/031822_T_HAIPABORU.jpg",
+   "detail": true
+  },
+  "31823": {
+   "name": "ポケモンいれかえ",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/XYG/031823_T_POKEMONIREKAE.jpg",
+   "id": "31823",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分のバトルポケモンをベンチポケモンと入れ替える。",
    "detail": true
   },
   "31832": {
@@ -3872,6 +3934,16 @@
    "attacks": [],
    "detail": true
   },
+  "40093": {
+   "name": "基本水エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/S8a/040093_E_KIHONMIZUENERUGI.jpg",
+   "id": "40093",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "40095": {
    "name": "基本超エネルギー",
    "section": "エネルギー",
@@ -5676,6 +5748,17 @@
    "abilities": [],
    "attacks": [],
    "text": "このカードは、自分の手札を2枚トラッシュしなければ使えない。自分の山札からポケモンを1枚選び、相手に見せて、手札に加える。そして山札を切る。",
+   "detail": true
+  },
+  "44012": {
+   "name": "ポケモンいれかえ",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/WCS23/044012_T_POKEMONIREKAE.jpg",
+   "id": "44012",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分のバトルポケモンをベンチポケモンと入れ替える。",
    "detail": true
   },
   "44017": {
@@ -49382,6 +49465,41 @@
    "image": "/assets/images/card_images/large/M2a/049793_P_RIORU.jpg",
    "detail": true
   },
+  "49801": {
+   "name": "ロケット団のヤミカラス",
+   "set": "M2a",
+   "number": "102/193",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M2a/049801_P_ROKETTODANNOYAMIKARASU.jpg",
+   "id": "49801",
+   "stage": "たね",
+   "hp": 80,
+   "type": "悪",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "たぶらかす",
+     "cost": [
+      "無"
+     ],
+     "damage": "",
+     "effect": "自分の山札からサポートを1枚選び、相手に見せて、手札に加える。そして山札を切る。"
+    },
+    {
+     "name": "いちゃもん",
+     "cost": [
+      "悪",
+      "無"
+     ],
+     "damage": "30",
+     "effect": "相手のバトルポケモンが持つワザを1つ選ぶ。次の相手の番、このワザを受けたポケモンは、選ばれたワザが使えない。"
+    }
+   ],
+   "weakness": "雷×2",
+   "resistance": "闘－30",
+   "retreat": 1,
+   "detail": true
+  },
   "49802": {
    "id": "49802",
    "name": "ロケット団のドンカラス",
@@ -49447,6 +49565,32 @@
      ],
      "damage": "",
      "effect": "相手のベンチポケモン1匹に、そのポケモンにのっているダメカンの数×20ダメージ。［ベンチは弱点・抵抗力を計算しない。］"
+    }
+   ],
+   "weakness": "草×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
+  "49807": {
+   "name": "シロナのミカルゲ",
+   "set": "M2a",
+   "number": "108/193",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M2a/049807_P_SHIRONANOMIKARUGE.jpg",
+   "id": "49807",
+   "stage": "たね",
+   "hp": 70,
+   "type": "悪",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "レイジングカース",
+     "cost": [
+      "無"
+     ],
+     "damage": "10×",
+     "effect": "自分のベンチの「シロナのポケモン」全員にのっているダメカンの数×10ダメージ。このワザのダメージは弱点を計算しない。"
     }
    ],
    "weakness": "草×2",
