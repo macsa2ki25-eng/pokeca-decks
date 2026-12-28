@@ -1,5 +1,5 @@
 {
- "count": 2834,
+ "count": 2837,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -29518,6 +29518,40 @@
    "image": "/assets/images/card_images/large/M1S/047814_P_MYUKINOOEX.jpg",
    "detail": true
   },
+  "47819": {
+   "name": "インテレオン",
+   "set": "M1S",
+   "number": "023/063",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M1S/047819_P_INTEREON.jpg",
+   "id": "47819",
+   "stage": "2 進化",
+   "hp": 150,
+   "type": "水",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "しとめる",
+     "cost": [
+      "水"
+     ],
+     "damage": "",
+     "effect": "おたがいの場のポケモン（このポケモンをのぞく）の中から、残りHPが一番少ないポケモンを1匹選び、きぜつさせる。"
+    },
+    {
+     "name": "ウォーターショット",
+     "cost": [
+      "水"
+     ],
+     "damage": "110",
+     "effect": "このポケモンについているエネルギーを1個選び、トラッシュする。"
+    }
+   ],
+   "weakness": "雷×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
   "47821": {
    "id": "47821",
    "name": "モスノウ",
@@ -50874,6 +50908,44 @@
    "retreat": 2,
    "detail": true
   },
+  "49938": {
+   "name": "Nのレシラム",
+   "set": "M2a",
+   "number": "128/193",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M2a/049938_P_NNORESHIRAMU.jpg",
+   "id": "49938",
+   "stage": "たね",
+   "hp": 130,
+   "type": "竜",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "パワーレイジ",
+     "cost": [
+      "炎",
+      "雷"
+     ],
+     "damage": "20×",
+     "effect": "このポケモンにのっているダメカンの数×20ダメージ。"
+    },
+    {
+     "name": "イノセントフレイム",
+     "cost": [
+      "炎",
+      "炎",
+      "雷",
+      "無"
+     ],
+     "damage": "170",
+     "effect": ""
+    }
+   ],
+   "weakness": "",
+   "resistance": "",
+   "retreat": 2,
+   "detail": true
+  },
   "49939": {
    "name": "Nのゼクロム",
    "set": "M2a",
@@ -59491,6 +59563,34 @@
     }
    ],
    "weakness": "水×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
+  "50808": {
+   "name": "メッソン",
+   "set": "M-P",
+   "number": "124/M-P",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/M-P/050808_P_MESSON.jpg",
+   "id": "50808",
+   "stage": "たね",
+   "hp": 70,
+   "type": "水",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "みずでっぽう",
+     "cost": [
+      "水",
+      "無",
+      "無"
+     ],
+     "damage": "40",
+     "effect": ""
+    }
+   ],
+   "weakness": "雷×2",
    "resistance": "",
    "retreat": 1,
    "detail": true
