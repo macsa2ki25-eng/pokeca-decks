@@ -1,5 +1,5 @@
 {
- "count": 2837,
+ "count": 2842,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -584,6 +584,17 @@
    "abilities": [],
    "attacks": [],
    "text": "自分の山札から基本エネルギーを1枚選び、相手に見せてから、手札に加える。そして山札を切る。",
+   "detail": true
+  },
+  "27229": {
+   "name": "ポケモンキャッチャー",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/BKv/027229_T_POKEMONKYACCHA.jpg",
+   "id": "27229",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "相手のベンチポケモンを1匹選び、バトルポケモンと入れ替える。",
    "detail": true
   },
   "27242": {
@@ -5953,6 +5964,16 @@
    "attacks": [],
    "detail": true
   },
+  "44223": {
+   "name": "基本悪エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/SV-P/044223_E_KIHONAKUENERUGI.jpg",
+   "id": "44223",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
   "44227": {
    "id": "44227",
    "name": "基本草エネルギー",
@@ -10655,6 +10676,39 @@
    "image": "/assets/images/card_images/large/SV6/045849_P_MASHIMASHIRA.jpg",
    "detail": true
   },
+  "45850": {
+   "name": "キチキギス",
+   "set": "SV6",
+   "number": "108/101",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/SV6/045850_P_KICHIKIGISU.jpg",
+   "id": "45850",
+   "stage": "たね",
+   "hp": 120,
+   "type": "超",
+   "abilities": [
+    {
+     "name": "アドレナフェロモン",
+     "cost": [],
+     "damage": "",
+     "effect": "このポケモンに悪エネルギーがついているなら、このポケモンがワザのダメージを受けるとき、自分はコインを1回投げる。オモテなら、このポケモンはそのダメージを受けない。"
+    }
+   ],
+   "attacks": [
+    {
+     "name": "エナジーフェザー",
+     "cost": [
+      "超"
+     ],
+     "damage": "30×",
+     "effect": "このポケモンについているエネルギーの数×30ダメージ。"
+    }
+   ],
+   "weakness": "鋼×2",
+   "resistance": "",
+   "retreat": 1,
+   "detail": true
+  },
   "45852": {
    "id": "45852",
    "name": "イイネイヌ",
@@ -15126,6 +15180,33 @@
    "number": "012/106",
    "section": "ポケモン",
    "image": "/assets/images/card_images/large/SV8/046352_P_BIKUTEINI.jpg",
+   "detail": true
+  },
+  "46357": {
+   "name": "ホゲータ",
+   "set": "SV8",
+   "number": "017/106",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/SV8/046357_P_HOGETA.jpg",
+   "id": "46357",
+   "stage": "たね",
+   "hp": 80,
+   "type": "炎",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ねつでこがす",
+     "cost": [
+      "炎",
+      "無"
+     ],
+     "damage": "20",
+     "effect": "相手のバトルポケモンをやけどにする。"
+    }
+   ],
+   "weakness": "水×2",
+   "resistance": "",
+   "retreat": 2,
    "detail": true
   },
   "46359": {
@@ -22877,6 +22958,42 @@
    "number": "234/187",
    "section": "ポケモン",
    "image": "/assets/images/card_images/large/SV8a/047155_P_OGAPONMIDORINOMENEX.jpg",
+   "detail": true
+  },
+  "47163": {
+   "name": "ジュラルドン",
+   "set": "SV-P",
+   "number": "195/SV-P",
+   "section": "ポケモン",
+   "image": "/assets/images/card_images/large/SV-P/047163_P_JIXYURARUDON.jpg",
+   "id": "47163",
+   "stage": "たね",
+   "hp": 130,
+   "type": "鋼",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "ぶちかます",
+     "cost": [
+      "鋼"
+     ],
+     "damage": "30",
+     "effect": ""
+    },
+    {
+     "name": "レイジングハンマー",
+     "cost": [
+      "鋼",
+      "鋼",
+      "無"
+     ],
+     "damage": "80＋",
+     "effect": "このポケモンにのっているダメカンの数×10ダメージ追加。"
+    }
+   ],
+   "weakness": "炎×2",
+   "resistance": "草－30",
+   "retreat": 2,
    "detail": true
   },
   "47165": {
