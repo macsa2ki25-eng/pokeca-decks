@@ -1,5 +1,5 @@
 {
- "count": 2842,
+ "count": 2844,
  "cards": {
   "1": {
    "name": "基本草エネルギー",
@@ -13209,6 +13209,17 @@
    "text": "自分の手札から2進化ポケモンを1枚選び、そのポケモンへと進化する自分の場のたねポケモンにのせ、1進化をとばして進化させる。（最初の自分の番や、出したばかりのポケモンには使えない。）",
    "section": "グッズ",
    "image": "/assets/images/card_images/large/SVK/046092_T_FUSHIGINAAME.jpg",
+   "detail": true
+  },
+  "46093": {
+   "name": "ポケモンいれかえ",
+   "section": "グッズ",
+   "image": "/assets/images/card_images/large/SVK/046093_T_POKEMONIREKAE.jpg",
+   "id": "46093",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "text": "自分のバトルポケモンをベンチポケモンと入れ替える。",
    "detail": true
   },
   "46094": {
@@ -57832,6 +57843,16 @@
    "section": "エネルギー",
    "image": "/assets/images/card_images/large/M-P/050483_E_KIHONAKUENERUGI.jpg",
    "id": "50483",
+   "type": "",
+   "abilities": [],
+   "attacks": [],
+   "detail": true
+  },
+  "50484": {
+   "name": "基本鋼エネルギー",
+   "section": "エネルギー",
+   "image": "/assets/images/card_images/large/M-P/050484_E_KIHONHAGANEENERUGI.jpg",
+   "id": "50484",
    "type": "",
    "abilities": [],
    "attacks": [],
