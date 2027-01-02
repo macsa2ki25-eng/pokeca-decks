@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T12:22:49+09:00",
-  "count": 2754,
+  "updated_at": "2027-01-02T11:59:27+09:00",
+  "count": 2756,
   "results": [
     {
       "date": "2026-12-30",
@@ -2217,6 +2217,24 @@
       "store_key": ""
     },
     {
+      "date": "2026-12-26",
+      "store": "",
+      "rank": 1,
+      "deck_name": "メガサーナイトex",
+      "event_type": "gym",
+      "prefecture": "",
+      "league": "",
+      "deck_code": "S3yMEy-EhIyU5-py2y3R",
+      "image_url": "https://pokecabook.com/wp-content/uploads/2026/12/image-225.png",
+      "source": "deckindex",
+      "source_url": "https://pokecabook.com/archives/33500",
+      "event_url": "",
+      "collected_at": "2027-01-02T11:59:21+09:00",
+      "deck_name_guessed": false,
+      "deck_key": "メガサーナイトex",
+      "store_key": ""
+    },
+    {
       "date": "2026-12-25",
       "store": "ドラゴンスター池袋店",
       "rank": 2,
@@ -2304,6 +2322,24 @@
       "collected_at": "2027-01-01T12:22:19+09:00",
       "deck_name_guessed": false,
       "deck_key": "ボムファイアロー",
+      "store_key": ""
+    },
+    {
+      "date": "2026-12-25",
+      "store": "",
+      "rank": 1,
+      "deck_name": "ホップのザシアンex",
+      "event_type": "gym",
+      "prefecture": "",
+      "league": "",
+      "deck_code": "xD8G8x-FjwuPW-8xx8GG",
+      "image_url": "https://pokecabook.com/wp-content/uploads/2026/12/image-214.png",
+      "source": "deckindex",
+      "source_url": "https://pokecabook.com/archives/187335",
+      "event_url": "",
+      "collected_at": "2027-01-02T11:59:21+09:00",
+      "deck_name_guessed": false,
+      "deck_key": "ホップのザシアンex",
       "store_key": ""
     },
     {
